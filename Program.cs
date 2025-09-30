@@ -18,8 +18,6 @@ public class GameTable
         
         // 창 바로 꺼지지 말아라
         Console.ReadKey();
-        ///
-        /// 
     }
 
 
