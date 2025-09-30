@@ -77,7 +77,7 @@
         {
             Console.Clear();
             Console.WriteLine("========================================");
-            Console.WriteLine("  <★>     🥰You with TextMon😘   <☆>  ");
+            Print.ColorText("    ★     🥰You with TextMon😘   ☆   ",ConsoleColor.Yellow);
             Console.WriteLine("========================================");
             Console.WriteLine(" Enter 를 눌러 시작합니다. ");
             
@@ -103,7 +103,7 @@
         Console.Clear();
 
         Console.WriteLine($"안녕하세요! {player.name}! 당신의 직업은 무엇인가요?");
-
+        
         while (true)
         {
             Console.WriteLine("1. 트레이너 2. 아티스트 3. 브리더 4. 닥터");
@@ -127,7 +127,7 @@
             {
                 player.SetJob(Job.Doctor);
                 break;
-            }
+            } 
             else
             {
                 Console.Clear();

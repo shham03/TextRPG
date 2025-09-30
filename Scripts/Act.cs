@@ -17,7 +17,7 @@ public static class Act
             {
                 break;
             }
-            PrintWrongKey();
+            Print.WrongKey();
             
         }
         return inputKeyNum;
@@ -46,7 +46,7 @@ public static class Act
         {
             // 현재 가능한 행동들
             List<InputAction> ableActions = GetAbleInputMenu(gameState);
-            PrintAbleInputMenu(ableActions);
+            Print.AbleInputMenu(ableActions);
             
             // 키 받기
             int inputKeyNum = GetInputKey();
@@ -54,7 +54,7 @@ public static class Act
             // 선택할 수 있는 키 확인
             if (inputKeyNum > ableActions.Count || inputKeyNum < 1)
             {
-                PrintWrongNumKey(ableActions.Count);
+                Print.WrongNumKey(ableActions.Count);
                 continue;
             }
             
@@ -72,13 +72,9 @@ public static class Act
         int inputKey = -1;
         do
         {
-            PrintItemListWithEquipment(player);
-            
-            Console.WriteLine("------------------------------");
-            Console.WriteLine("장비 및 장비 해제 할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
-            Console.WriteLine("0.뒤로가기");
-            Console.WriteLine("------------------------------");
-            
+            Print.ItemListWithEquipment(player);
+            Print.EquipInput();
+      
             inputKey = GetInputKeyWithEnter();
 
             if (inputKey == 0)
@@ -86,7 +82,7 @@ public static class Act
             
             if (inputKey > player.items.Count || inputKey < 1)
             {
-                PrintWrongNumKey(player.items.Count);
+                Print.WrongNumKey(player.items.Count);
             }
             else
             {
@@ -96,11 +92,11 @@ public static class Act
                Console.Clear();
                if (isEquip)
                {
-                   Console.WriteLine($"{player.items[inputKey - 1].name} 을(를) 장착했습니다.");    
+                   Print.Equip(player.items[inputKey - 1].name,true);
                }
                else
                {
-                   Console.WriteLine($"{player.items[inputKey - 1].name} 을(를) 해제했습니다.");    
+                   Print.Equip(player.items[inputKey - 1].name,false);
                }
                
             }
@@ -111,83 +107,15 @@ public static class Act
     }
     
     
-    // 프린트만 하는 클래스도 분리하기
-    public static void PrintAbleInputMenu(List<InputAction> inputActions, bool clear = false)
-    {
-        string ableActions = "| ";
-        
-        Console.WriteLine("------------------------------");
-        Console.WriteLine("행동을 선택해 주세요.");
-        // 많아도 1~0까지만 쓸거야 너무 커지지만 마
-        for (int i = 0; i < inputActions.Count; i++)
-        {
-            ableActions = ableActions + (i + 1).ToString() + "." + GetAbleActionString(inputActions[i]) + " | ";
-        }
-
-        if (clear)
-            Console.Clear();   
-        Console.WriteLine(ableActions);
-        Console.WriteLine("------------------------------");
-    }
-    
-    // 그냥 아이템 리스트만 보여주는 거
-    public static void PrintItemList(List<Item> itemList)
-    {
-        Console.Clear();
-
-        if (itemList.Count == 0)
-        {
-            Console.WriteLine("가진 아이템이 없습니다.");
-        }
-        else
-        {
-            Console.WriteLine("[아이템 목록]");
-            for (int i = 0; i < itemList.Count; i++)
-            {
-                string itemInfo =  $"({i+1}) " + itemList[i].name.PadRight(5) + "|".PadRight(5);
-                itemInfo += itemList[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
-                itemInfo += " " + itemList[i].infoMsg;
-                
-                Console.WriteLine($"{itemInfo}");
-                
-            }
-        }
-    }
-    
-    // 장비된 아이템 보여주는 거
-    public static void PrintItemListWithEquipment(Player player)
-    {
-        Console.Clear();
-
-        if (player.items.Count == 0)
-        {
-            Console.WriteLine("가진 아이템이 없습니다.");
-        }
-        else
-        {
-            Console.WriteLine("[아이템 목록]");
-            for (int i = 0; i < player.items.Count; i++)
-            {
-                string itemInfo =  $"({i+1}) " + player.items[i].name;
-
-                if (player.items[i] == player.equippedArmor || player.items[i] == player.equippedWeapon)
-                    itemInfo += "[E]".PadRight(5);
-                
-                itemInfo+= "|".PadRight(5);
-                itemInfo += player.items[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
-                itemInfo += " " + player.items[i].infoMsg;
-                
-                Console.WriteLine($"{itemInfo}");
-                
-            }
-        }
-    }
-    
     public static List<InputAction> GetAbleInputMenu(GameState nowState)
     {   
         List<InputAction> ableInput = new List<InputAction>();
         switch (nowState)
         {
+            case GameState.Title:
+                
+                break;
+            
             case GameState.None:
                 ableInput.Add(InputAction.ShowPlayerInfo);
                 ableInput.Add(InputAction.ShowInventory);
@@ -206,69 +134,15 @@ public static class Act
                 ableInput.Add(InputAction.Attack);
                 ableInput.Add(InputAction.Deffence);
                 ableInput.Add(InputAction.Patting);
-                //ableInput.Add(InputAction.ShowInventory);
                 ableInput.Add(InputAction.Run);
                 break;
         }
-        
         return ableInput;
     }
     
-    public static string GetAbleActionString(InputAction inputAction)
-    {
-        switch (inputAction)
-        {
-            case  InputAction.ExitGame:
-                return "게임 종료";
-            
-            case InputAction.ShowPlayerInfo:
-                return "내 정보";
-            
-            case InputAction.ShowInventory:
-                return "인벤토리";
-            
-            case InputAction.PrevAction:
-                return "이전으로";
-            
-            case InputAction.Attack:
-                return "공격";
-            
-            case InputAction.Deffence:
-                return "방어";
-            
-            case InputAction.Patting:
-                return "쓰담쓰담";
-            
-            case InputAction.Run:
-                return "도망";
-            
-            case InputAction.Equip:
-                return "장비";
-            
-            default:
-                return "";
-        }
-    }
+    
 
-    public static void PrintWrongNumKey(int maxNum)
-    {
-        string wrongString = "잘못 입력하였습니다.";
-        if (maxNum == 1)
-        {
-            wrongString += "1번을 입력해 주세요.";
-        }
-        else
-        {
-            wrongString += $" 1~{maxNum}번을 입력해 주세요.";
-        }
-        
-        Console.WriteLine($"\n{wrongString}" );
-    }
-
-    public static void PrintWrongKey()
-    {
-        Console.WriteLine("숫자 키를 입력해 주세요.");
-    }
+    
     
 }
 
@@ -284,13 +158,16 @@ public enum InputAction
     Run, 
     Equip,
     SelectPlace,
+    Save,
+    CreatePlayer,
     None,
 }
 
 // FSM (finite state machine) 까지 하면 과할까,,,?
 public enum GameState
 {
-    None=0, // 최상위 상황
+    Title,
+    None, // 최상위 상황
     PlayerInfo,
     Inventory,
     Equip,

@@ -64,7 +64,7 @@ public class Player : Character
 
     public void ShowInventory()
     {
-        Act.PrintItemListWithEquipment(this);
+        Print.ItemListWithEquipment(this);
     }
 
     // 진짜 inventory 만들어야겠다... 이대로 쓰고 싶지 않아...

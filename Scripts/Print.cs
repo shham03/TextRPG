@@ -1,5 +1,161 @@
 ﻿
 public static class Print
 {
+    // 현재 가능한 행동 목록 출력
+    public static void AbleInputMenu(List<InputAction> inputActions, bool clear = false)
+    {
+        string ableActions = "| ";
+        
+        Console.WriteLine("------------------------------");
+        Console.WriteLine("행동을 선택해 주세요.");
+        // 많아도 1~0까지만 쓸거야 너무 커지지만 마
+        for (int i = 0; i < inputActions.Count; i++)
+        {
+            ableActions = ableActions + (i + 1).ToString() + "." + GetAbleActionString(inputActions[i]) + " | ";
+        }
+
+        if (clear)
+            Console.Clear();   
+        Console.WriteLine(ableActions);
+        Console.WriteLine("------------------------------");
+    }
     
+    
+    // 그냥 아이템 리스트만 보여주는 거
+    // 필요할 때가 있겠지...
+    public static void ItemList(List<Item> itemList)
+    {
+        Console.Clear();
+
+        if (itemList.Count == 0)
+        {
+            Console.WriteLine("가진 아이템이 없습니다.");
+        }
+        else
+        {
+            Console.WriteLine("[아이템 목록]");
+            for (int i = 0; i < itemList.Count; i++)
+            {
+                string itemInfo =  $"({i+1}) " + itemList[i].name.PadRight(5) + "|".PadRight(5);
+                itemInfo += itemList[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
+                itemInfo += " " + itemList[i].infoMsg;
+                
+                Console.WriteLine($"{itemInfo}");
+                
+            }
+        }
+    }
+    
+    // 장비된 아이템 보여주는 거
+    public static void ItemListWithEquipment(Player player)
+    {
+        Console.Clear();
+
+        if (player.items.Count == 0)
+        {
+            Console.WriteLine("가진 아이템이 없습니다.");
+        }
+        else
+        {
+            Console.WriteLine("[아이템 목록]");
+            for (int i = 0; i < player.items.Count; i++)
+            {
+                string itemInfo =  $"({i+1}) " + player.items[i].name;
+
+                if (player.items[i] == player.equippedArmor || player.items[i] == player.equippedWeapon)
+                    itemInfo += "[E]".PadRight(5);
+                
+                itemInfo+= "|".PadRight(5);
+                itemInfo += player.items[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
+                itemInfo += " " + player.items[i].infoMsg;
+                
+                Console.WriteLine($"{itemInfo}");
+                
+            }
+        }
+    }
+    
+    // 선택 불가능한 숫자 입력
+    public static void WrongNumKey(int maxNum)
+    {
+        string wrongString = "잘못 입력하였습니다.";
+        if (maxNum == 1)
+        {
+            wrongString += "1번을 입력해 주세요.";
+        }
+        else
+        {
+            wrongString += $" 1~{maxNum}번을 입력해 주세요.";
+        }
+        
+        Console.WriteLine($"\n{wrongString}" );
+    }
+    
+    // 숫자키가 입력되지 않았을 경우
+    public static void WrongKey()
+    {
+        Console.WriteLine("숫자 키를 입력해 주세요.");
+    }
+    
+    
+    // InputAction 의 프린트 이름
+    public static string GetAbleActionString(InputAction inputAction)
+    {
+        switch (inputAction)
+        {
+            case  InputAction.ExitGame:
+                return "게임 종료";
+            
+            case InputAction.ShowPlayerInfo:
+                return "내 정보";
+            
+            case InputAction.ShowInventory:
+                return "인벤토리";
+            
+            case InputAction.PrevAction:
+                return "이전으로";
+            
+            case InputAction.Attack:
+                return "공격";
+            
+            case InputAction.Deffence:
+                return "방어";
+            
+            case InputAction.Patting:
+                return "쓰담쓰담";
+            
+            case InputAction.Run:
+                return "도망";
+            
+            case InputAction.Equip:
+                return "장비";
+            
+            default:
+                return "";
+        }
+    }
+
+    public static void EquipInput()
+    {
+        Console.WriteLine("------------------------------");
+        Console.WriteLine("장비 및 장비 해제 할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
+        Console.WriteLine("0.뒤로가기");
+        Console.WriteLine("------------------------------");
+    }
+
+    public static void Equip(string equipment, bool isEquip=true)
+    {
+        if(isEquip == true)
+            Console.WriteLine($"{equipment} 을(를) 장착했습니다.");
+        else
+            
+            Console.WriteLine($"{equipment} 을(를) 해제했습니다.");    
+    }
+
+    public static void ColorText(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.Write(text);
+        Console.ResetColor();
+    }
 }

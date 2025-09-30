@@ -12,3 +12,4 @@ E:\sura\coding\TextRPG\obj\Debug\net9.0\refint\TextRPG.dll
 E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.pdb
 E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.genruntimeconfig.cache
 E:\sura\coding\TextRPG\obj\Debug\net9.0\ref\TextRPG.dll
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.sourcelink.json
