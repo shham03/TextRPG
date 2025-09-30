@@ -1,0 +1,14 @@
+E:\sura\coding\TextRPG\bin\Debug\net9.0\TextRPG.exe
+E:\sura\coding\TextRPG\bin\Debug\net9.0\TextRPG.deps.json
+E:\sura\coding\TextRPG\bin\Debug\net9.0\TextRPG.runtimeconfig.json
+E:\sura\coding\TextRPG\bin\Debug\net9.0\TextRPG.dll
+E:\sura\coding\TextRPG\bin\Debug\net9.0\TextRPG.pdb
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.GeneratedMSBuildEditorConfig.editorconfig
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.AssemblyInfoInputs.cache
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.AssemblyInfo.cs
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.csproj.CoreCompileInputs.cache
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.dll
+E:\sura\coding\TextRPG\obj\Debug\net9.0\refint\TextRPG.dll
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.pdb
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.genruntimeconfig.cache
+E:\sura\coding\TextRPG\obj\Debug\net9.0\ref\TextRPG.dll
