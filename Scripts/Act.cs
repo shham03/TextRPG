@@ -38,14 +38,14 @@ public static class Act
         }
         return inputKeyNum;
     }
-    public static InputAction SelectBasicAction(GameState gameState)
+    public static InputAction SelectBasicAction(EGameState eGameState)
     {
         InputAction action = InputAction.None;
 
         do
         {
             // 현재 가능한 행동들
-            List<InputAction> ableActions = GetAbleInputMenu(gameState);
+            List<InputAction> ableActions = GetAbleInputMenu(eGameState);
             Print.AbleInputMenu(ableActions);
             
             // 키 받기
@@ -107,30 +107,31 @@ public static class Act
     }
     
     
-    public static List<InputAction> GetAbleInputMenu(GameState nowState)
+    public static List<InputAction> GetAbleInputMenu(EGameState nowState)
     {   
         List<InputAction> ableInput = new List<InputAction>();
         switch (nowState)
         {
-            case GameState.Title:
-                
+            case EGameState.Title:
+                ableInput.Add(InputAction.NewGame);
+                ableInput.Add(InputAction.Load);
                 break;
             
-            case GameState.None:
+            case EGameState.None:
                 ableInput.Add(InputAction.ShowPlayerInfo);
                 ableInput.Add(InputAction.ShowInventory);
                 break;
             
-            case GameState.Inventory:
+            case EGameState.Inventory:
                 ableInput.Add(InputAction.PrevAction);
                 ableInput.Add(InputAction.Equip);
                 
                 break;
-            case GameState.PlayerInfo:
+            case EGameState.PlayerInfo:
                 ableInput.Add(InputAction.PrevAction);
                 break;
             
-            case GameState.Encounter:
+            case EGameState.Encounter:
                 ableInput.Add(InputAction.Attack);
                 ableInput.Add(InputAction.Deffence);
                 ableInput.Add(InputAction.Patting);
@@ -149,6 +150,10 @@ public static class Act
 public enum InputAction
 {
     ExitGame = 0,
+    NewGame = 1,
+    Save,
+    Load,
+    
     ShowPlayerInfo,
     ShowInventory,
     PrevAction,
@@ -158,20 +163,21 @@ public enum InputAction
     Run, 
     Equip,
     SelectPlace,
-    Save,
-    CreatePlayer,
     None,
 }
 
 // FSM (finite state machine) 까지 하면 과할까,,,?
-public enum GameState
+public enum EGameState
 {
     Title,
-    None, // 최상위 상황
+    SelectLoad, // 캐릭터 만들거나 불러오기
+    
+    None, // 게임 시작 후 최상위 상황
     PlayerInfo,
     Inventory,
     Equip,
     Encounter,
+    
     
     
 }

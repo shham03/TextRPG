@@ -3,87 +3,83 @@
     public Player player;
     
     // 현재 게임 상태
-    public GameState nowGameState = GameState.None;
+    public EGameState nowEGameState = EGameState.None;
     
     // 이전으로 돌아갈 수 있는 행동을 했을 때만 넣도록 해
-    Stack<GameState> prevGameState = new Stack<GameState>();    
+    Stack<EGameState> prevGameState = new Stack<EGameState>();    
+    
+    GameState gameState;
     
     public void Run()
     {
+        gameState = new GameState();
+        nowEGameState = EGameState.Title;
+        
+        
         while (true)
         {
             // 게임 상태에 따른 화면
-            switch (nowGameState)
+            switch (nowEGameState)
             {
-                case GameState.None:
+                case EGameState.Title:
+                    Print.Title();
                     break;
-                case GameState.Inventory:
+                
+                case EGameState.None:
+                    break;
+                
+                case EGameState.Inventory:
                     player.ShowInventory();
                     break;
-                case GameState.PlayerInfo:
+                
+                case EGameState.PlayerInfo:
                     player.ShowInfo();
                     break;
-                case GameState.Equip:
+                
+                case EGameState.Equip:
                     break;
             }
             
             // 입력
-            InputAction action = Act.SelectBasicAction(nowGameState);
+            InputAction action = Act.SelectBasicAction(nowEGameState);
 
-            // 아직 필요없어 위치도 여긴 아닐 듯
-            // if (action == 0)
-            // {   
-            //     Console.Clear();
-            //     Console.WriteLine("게임 종료");
-            //     break;
-            // }
             
             switch (action)
             {
+                case InputAction.NewGame:
+                    prevGameState.Push(EGameState.Title);
+                    CreateCustomPlayer();
+                    break;
+                
                 case InputAction.ShowPlayerInfo:
-                    prevGameState.Push(nowGameState);
-                    nowGameState = GameState.PlayerInfo;
+                    prevGameState.Push(nowEGameState);
+                    nowEGameState = EGameState.PlayerInfo;
                     break;
                 
                 case InputAction.ShowInventory:
-                    prevGameState.Push(nowGameState);
-                    nowGameState = GameState.Inventory;
+                    prevGameState.Push(nowEGameState);
+                    nowEGameState = EGameState.Inventory;
                     break;
                 
                 case InputAction.Equip:
-                    prevGameState.Push(nowGameState);
-                    nowGameState = GameState.Equip;
+                    prevGameState.Push(nowEGameState);
+                    nowEGameState = EGameState.Equip;
                     
                     // 장비 모드로 들어가
                     // 일단 0이면 pop 해도 되는데 그냥 함수 끝나면 pop 해도 되는 구조인 상태...
                     Act.SelectEquipmentItem(player);
                     
-                    nowGameState = prevGameState.Pop();
+                    nowEGameState = prevGameState.Pop();
                     break;
                 
                 case InputAction.PrevAction:
-                    nowGameState = prevGameState.Pop();
+                    nowEGameState = prevGameState.Pop();
                     Console.Clear();
                     break;
              
             }
 
         }
-    }
-    
-    public void Title()
-    {
-        do
-        {
-            Console.Clear();
-            Console.WriteLine("========================================");
-            Print.ColorText("    ★     🥰You with TextMon😘   ☆   ",ConsoleColor.Yellow);
-            Console.WriteLine("========================================");
-            Console.WriteLine(" Enter 를 눌러 시작합니다. ");
-            
-        } while (Console.ReadKey().Key != ConsoleKey.Enter);
-
-        Console.Clear();
     }
     
     
@@ -95,7 +91,16 @@
     
     public Player CreateCustomPlayer()
     {
-        Console.Write("당신의 이름은? : ");
+        Console.Clear();
+        
+        List<string> createPlayerScript= new List<string>();
+        
+        Console.WriteLine("안녕하세요?");
+        
+        //while()
+        
+        
+        Console.WriteLine("이름이 어떻게 되나요? : ");
         string name = Console.ReadLine();
 
         player = new Player(name);

@@ -6,7 +6,7 @@ public static class Print
     {
         string ableActions = "| ";
         
-        Console.WriteLine("------------------------------");
+        Console.WriteLine();
         Console.WriteLine("행동을 선택해 주세요.");
         // 많아도 1~0까지만 쓸거야 너무 커지지만 마
         for (int i = 0; i < inputActions.Count; i++)
@@ -17,7 +17,7 @@ public static class Print
         if (clear)
             Console.Clear();   
         Console.WriteLine(ableActions);
-        Console.WriteLine("------------------------------");
+        //Console.WriteLine("------------------------------");
     }
     
     
@@ -93,8 +93,9 @@ public static class Print
     
     // 숫자키가 입력되지 않았을 경우
     public static void WrongKey()
-    {
-        Console.WriteLine("숫자 키를 입력해 주세요.");
+    {   
+        ColorText("\n숫자 키",ConsoleColor.Red);
+        Console.Write("를 입력해 주세요.\n");
     }
     
     
@@ -104,31 +105,40 @@ public static class Print
         switch (inputAction)
         {
             case  InputAction.ExitGame:
-                return "게임 종료";
+                return "🔌게임 종료";
+            
+            case InputAction.Load:
+                return "🔖이어서...";
+            
+            case InputAction.NewGame:
+                return "🎮새 게임";
+            
+            case InputAction.Save:
+                return "💾저장";
             
             case InputAction.ShowPlayerInfo:
-                return "내 정보";
+                return "🧑내 정보";
             
             case InputAction.ShowInventory:
-                return "인벤토리";
+                return "🎒인벤토리";
             
             case InputAction.PrevAction:
-                return "이전으로";
+                return "⬅️이전으로";
             
             case InputAction.Attack:
-                return "공격";
+                return "⚔️공격";
             
             case InputAction.Deffence:
-                return "방어";
+                return "🛡️방어";
             
             case InputAction.Patting:
-                return "쓰담쓰담";
+                return "🥹쓰담쓰담";
             
             case InputAction.Run:
-                return "도망";
+                return "🏃도망";
             
             case InputAction.Equip:
-                return "장비";
+                return "👕장비";
             
             default:
                 return "";
@@ -157,5 +167,13 @@ public static class Print
         Console.ForegroundColor = color;
         Console.Write(text);
         Console.ResetColor();
+    }
+
+    public static void Title()
+    {
+        Console.Clear();
+        Console.WriteLine("========================================");
+        ColorText("    ⭐     🥰You with TextMon😘   ⭐           ",ConsoleColor.Yellow);
+        Console.WriteLine("\n========================================");
     }
 }

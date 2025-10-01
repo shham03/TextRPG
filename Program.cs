@@ -8,10 +8,9 @@ public class GameTable
         Game game = new Game();
         
         // 캐릭터 생성
-        game.CreateCommonPlayer();
+        //game.CreateCustomPlayer();
         
         // 타이틀 출력
-        game.Title();
         
         // 넘어오면 시작
         game.Run();
