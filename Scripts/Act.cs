@@ -80,23 +80,23 @@ public static class Act
             if (inputKey == 0)
                 break;
             
-            if (inputKey > player.items.Count || inputKey < 1)
+            if (inputKey > player.inventory.Count || inputKey < 1)
             {
-                Print.WrongNumKey(player.items.Count);
+                Print.WrongNumKey(player.inventory.Count);
             }
             else
             {
                // 장비 번호 잘 눌렀을 때
-               bool isEquip = player.Equip(player.items[inputKey - 1]);
+               bool isEquip = player.Equip(player.inventory[inputKey - 1]);
 
                Console.Clear();
                if (isEquip)
                {
-                   Print.Equip(player.items[inputKey - 1].name,true);
+                   Print.Equip(player.inventory[inputKey - 1].name,true);
                }
                else
                {
-                   Print.Equip(player.items[inputKey - 1].name,false);
+                   Print.Equip(player.inventory[inputKey - 1].name,false);
                }
                
             }
@@ -120,6 +120,7 @@ public static class Act
             case EGameState.None:
                 ableInput.Add(InputAction.ShowPlayerInfo);
                 ableInput.Add(InputAction.ShowInventory);
+                ableInput.Add(InputAction.Save);
                 break;
             
             case EGameState.Inventory:
@@ -142,9 +143,9 @@ public static class Act
     }
 
 
-    public static void AnyKeyInput()
+    public static void EnterKeyInput()
     {
-        Print.AnyKeyInput();
+        Print.EnterKeyInput();
         Console.ReadLine();
     }
 

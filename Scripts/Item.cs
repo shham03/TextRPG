@@ -1,7 +1,8 @@
-﻿public class Item
+﻿[Serializable]
+public class Item
 {
-    public string name;
-    public string infoMsg;
+    public string name{get;set;}
+    public string infoMsg{get;set;}
 
     public Item()
     {
@@ -20,6 +21,7 @@
     }
 }
 
+[Serializable]
 public class Weapon : Item
 {
     public int atk { get; private set; }
@@ -36,6 +38,7 @@ public class Weapon : Item
     }
 }
 
+[Serializable]
 public class Armor : Item
 {
     public int def{get; private set;}
@@ -51,6 +54,7 @@ public class Armor : Item
     }
 }
 
+[Serializable]
 public class Potion : Item
 {
     //  어떤 포션인지, 양은 얼마나 되는지...

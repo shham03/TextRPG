@@ -1,5 +1,8 @@
-﻿using System.Drawing;
-using TextRPG.Scripts;
+﻿using System.Text.Encodings.Web;
+
+// 상속된 class 들의 정보도 같이 저장하기 위해서 Newtonsoft 라이브러리 필요
+using Newtonsoft.Json;
+
 
 public class Game
 {
@@ -25,21 +28,40 @@ public class Game
         
     }
     
+    void SaveGame()
+    {
+        SaveData saveData = new SaveData();
+
+        var options = new JsonSerializerSettings
+        {
+            Formatting = Formatting.Indented,
+            TypeNameHandling = TypeNameHandling.Auto,
+            StringEscapeHandling = StringEscapeHandling.Default
+        };
+
+        // save slot 까지 만들 필요는 없겠지? 필요하면 언젠가 해봐
+        string json = JsonConvert.SerializeObject(player, options);
+        File.WriteAllText("save.json", json);
+        
+    }
+
+    void LoadGame()
+    {
+        string json = File.ReadAllText("save.json");
+        
+        var options = new JsonSerializerSettings
+        {
+            Formatting = Formatting.Indented,
+            TypeNameHandling = TypeNameHandling.Auto,
+            StringEscapeHandling = StringEscapeHandling.Default
+        };
+        
+        player = JsonConvert.DeserializeObject<Player>(json, options);
+    }
+    
     public void Run()
     {
-        
-        
-        // enum class 로 바꾸기 작업 고고
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+        // enum class 로 바꾸기 작업 필요
         
         while (true)
         {
@@ -101,7 +123,21 @@ public class Game
                     nowEGameState = prevGameState.Pop();
                     Console.Clear();
                     break;
-             
+                
+                case InputAction.Load:
+                    LoadGame();
+                    Print.ColorText($"\n돌아와서 기뻐! {player.name}!", ConsoleColor.Green, true);
+                    Act.EnterKeyInput();
+                    nowEGameState = EGameState.None;
+                    Console.Clear();
+                    break;
+                
+                case InputAction.Save:
+                    SaveGame();
+                    Print.ColorText("\n저장완료💾", ConsoleColor.Green, true);
+                    Act.EnterKeyInput();
+                    Console.Clear();
+                    break;
             }
 
         }
@@ -124,7 +160,7 @@ public class Game
         {
             Console.Clear();
             Print.TextData(textData.createPlayer["Intro"][i]);
-            Act.AnyKeyInput();
+            Act.EnterKeyInput();
         }
 
         Console.WriteLine();
@@ -138,7 +174,7 @@ public class Game
             if (name.Length == 0)
             {
                 Console.WriteLine("뭐라고...? 잘 안들려. \n다시 알려줘.");
-                Act.AnyKeyInput();
+                Act.EnterKeyInput();
             }
             else
             {
@@ -154,7 +190,7 @@ public class Game
         {
             Console.Clear();
             Print.TextData(textData.createPlayer["AskJob"][i]);
-            Act.AnyKeyInput();
+            Act.EnterKeyInput();
         }
 
         int selectJob = 0;
@@ -164,6 +200,7 @@ public class Game
             string[] jobName = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
             string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
             
+            Print.ColorText("> 원하는 직업의 번호를 입력해 주세요.", ConsoleColor.DarkGray);
             Print.AbleInputMenu(jobName);
             
             int inputKey = Act.GetInputKey();
@@ -172,6 +209,7 @@ public class Game
             if (inputKey >= 1 && inputKey <= 4)
             {
                 Console.Clear();
+                
                 Print.ColorText(jobName[inputKey - 1], ConsoleColor.Yellow, true);
                 Console.WriteLine(textData.createPlayerJobInfo[jobNameEng[inputKey - 1]]);
                 
@@ -212,9 +250,16 @@ public class Game
         {
             Console.Clear();
             Print.TextData(textData.createPlayer["Farewell"][i]);
-            Act.AnyKeyInput();
+            Act.EnterKeyInput();
         }
         
+        Console.Clear();
         return player;
     }
+
+
+
+
+    
+    
 }

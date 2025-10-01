@@ -13,3 +13,6 @@ E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.pdb
 E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.genruntimeconfig.cache
 E:\sura\coding\TextRPG\obj\Debug\net9.0\ref\TextRPG.dll
 E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.sourcelink.json
+E:\sura\coding\TextRPG\bin\Debug\net9.0\Newtonsoft.Json.dll
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.csproj.AssemblyReference.cache
+E:\sura\coding\TextRPG\obj\Debug\net9.0\TextRPG.csproj.Up2Date

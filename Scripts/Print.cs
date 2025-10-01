@@ -73,23 +73,23 @@ public static class Print
     {
         Console.Clear();
 
-        if (player.items.Count == 0)
+        if (player.inventory.Count == 0)
         {
             Console.WriteLine("가진 아이템이 없습니다.");
         }
         else
         {
             Console.WriteLine("[아이템 목록]");
-            for (int i = 0; i < player.items.Count; i++)
+            for (int i = 0; i < player.inventory.Count; i++)
             {
-                string itemInfo =  $"({i+1}) " + player.items[i].name;
+                string itemInfo =  $"({i+1}) " + player.inventory[i].name;
 
-                if (player.items[i] == player.equippedArmor || player.items[i] == player.equippedWeapon)
+                if (player.inventory[i] == player.equippedArmor || player.inventory[i] == player.equippedWeapon)
                     itemInfo += "[E]".PadRight(5);
                 
                 itemInfo+= "|".PadRight(5);
-                itemInfo += player.items[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
-                itemInfo += " " + player.items[i].infoMsg;
+                itemInfo += player.inventory[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
+                itemInfo += " " + player.inventory[i].infoMsg;
                 
                 Console.WriteLine($"{itemInfo}");
                 
@@ -185,7 +185,11 @@ public static class Print
             
             Console.WriteLine($"{equipment} 을(를) 해제했습니다.");    
     }
-
+    
+    /// <summary>
+    /// 줄바꿈을 하지 않으니 필요 시 출력 문자 내 \n 먼저 입력 필요 
+    /// </summary>
+    /// <param name="lineBreak">출력 후 줄바꿈 할 건지. 기본 false</param>
     public static void ColorText(string text, ConsoleColor color,bool lineBreak=false)
     {
         Console.ForegroundColor = color;
@@ -237,17 +241,10 @@ public static class Print
         TextData(text,false);   // 이미 지웠으니까 내용만 넘겨줘
     }
 
-    public static void AnyKeyInput()
+    public static void EnterKeyInput()
     {
         Console.WriteLine();
         ColorText("> Enter", ConsoleColor.DarkGray,true);
     }
 
-    public static bool EnterKeyInput()
-    {
-        if (Console.ReadKey(true).Key == ConsoleKey.Enter)
-            return true;
-        
-        return false;
-    }
 }
