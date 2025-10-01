@@ -55,4 +55,9 @@ public class Potion : Item
 {
     //  어떤 포션인지, 양은 얼마나 되는지...
     public int amount{get; private set;}
+
+    public Potion(string _name, string _infoMsg, int _amount) : base(_name, _infoMsg)
+    {
+        amount = _amount;
+    }
 }

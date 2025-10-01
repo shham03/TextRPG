@@ -2,10 +2,13 @@
 public static class Print
 {
     public static string playerName = "";
-    
+
     // 현재 가능한 행동 목록 출력
     public static void AbleInputMenu(List<InputAction> inputActions, bool clear = false)
     {
+        if (clear)
+            Console.Clear();   
+        
         string ableActions = "| ";
         
         Console.WriteLine();
@@ -17,8 +20,23 @@ public static class Print
             ableActions = ableActions + (i + 1).ToString() + "." + GetAbleActionString(inputActions[i]) + " | ";
         }
 
+        Console.WriteLine(ableActions);
+        Console.WriteLine("----------------------------------------");
+        Console.WriteLine();
+    }
+
+    public static void AbleInputMenu(string[] inputActions, bool clear = false)
+    {
+        string ableActions = "| ";
+        
         if (clear)
             Console.Clear();   
+        Console.WriteLine();
+        Console.WriteLine("----------------------------------------");
+        for (int i = 0; i < inputActions.Length ; i++)
+        {
+            ableActions = ableActions + (i + 1).ToString() + ". " +inputActions[i] + " | ";
+        }
         Console.WriteLine(ableActions);
         Console.WriteLine("----------------------------------------");
         Console.WriteLine();
@@ -152,6 +170,7 @@ public static class Print
 
     public static void EquipInput()
     {
+        Console.WriteLine();
         Console.WriteLine("------------------------------");
         Console.WriteLine("장비 및 장비 해제 할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
         Console.WriteLine("0.뒤로가기");
@@ -191,7 +210,7 @@ public static class Print
             Console.Clear();
 
         // 플레이어 이름 들어가야 하는 부분이면 교체
-        text.Replace("#", playerName);
+        text = text.Replace("#", playerName);
         string[] splitText = text.Split(new char[] { '[', ']' });
         
         
@@ -221,6 +240,14 @@ public static class Print
     public static void AnyKeyInput()
     {
         Console.WriteLine();
-        ColorText("> 아무 키나 입력", ConsoleColor.DarkGray,true);
+        ColorText("> Enter", ConsoleColor.DarkGray,true);
+    }
+
+    public static bool EnterKeyInput()
+    {
+        if (Console.ReadKey(true).Key == ConsoleKey.Enter)
+            return true;
+        
+        return false;
     }
 }

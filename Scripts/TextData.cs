@@ -6,6 +6,8 @@ public class TextData
     public Dictionary<string,List<string>> createPlayer { get; set; }
     public Dictionary<string, string> createPlayerJobInfo { get; set; }
     
+    public Dictionary<string, string> jobName { get; set; }
+    
     public void LoadTextData()
     {
         // 배포기준 경로 추가 필요

@@ -1,4 +1,5 @@
-﻿using TextRPG.Scripts;
+﻿using System.Drawing;
+using TextRPG.Scripts;
 
 public class Game
 {
@@ -26,6 +27,19 @@ public class Game
     
     public void Run()
     {
+        
+        
+        // enum class 로 바꾸기 작업 고고
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
         while (true)
         {
@@ -58,8 +72,8 @@ public class Game
             switch (action)
             {
                 case InputAction.NewGame:
-                    prevGameState.Push(EGameState.Title);
                     CreateCustomPlayer();
+                    nowEGameState = EGameState.None;
                     break;
                 
                 case InputAction.ShowPlayerInfo:
@@ -136,8 +150,6 @@ public class Game
         Print.playerName = name;    // 불러오기 할 때에도 해야함. 스크립트의 특정 문자를 이름으로 교체할 수 있음.
         
         
-        Console.Clear();
-        
         for (int i = 0; i < textData.createPlayer["AskJob"].Count; ++i)
         {
             Console.Clear();
@@ -145,42 +157,62 @@ public class Game
             Act.AnyKeyInput();
         }
 
-        
+        int selectJob = 0;
         while (true)
         {
             Console.Clear();
+            string[] jobName = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
+            string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
             
-            Console.WriteLine("| 1. 🚴‍♂️트레이너 | 2. 🖌️아티스트 | 3. 🐯브리더 | 4. 🩺닥터 |");
+            Print.AbleInputMenu(jobName);
             
+            int inputKey = Act.GetInputKey();
+            selectJob = inputKey;
             
-            ConsoleKeyInfo keyInfo = Console.ReadKey();
-            if (keyInfo.Key == ConsoleKey.D1)
-            {
-                player.SetJob(Job.Trainer);
-                break;
-            }
-            else if (keyInfo.Key == ConsoleKey.D2)
-            {
-                player.SetJob(Job.Artist);
-                break;
-            }
-            else if (keyInfo.Key == ConsoleKey.D3)
-            {
-                player.SetJob(Job.Breeder);
-                break;
-            }
-            else if (keyInfo.Key == ConsoleKey.D4)
-            {
-                player.SetJob(Job.Doctor);
-                break;
-            } 
-            else
+            if (inputKey >= 1 && inputKey <= 4)
             {
                 Console.Clear();
-                Console.WriteLine("올바른 번호를 입력하세요.");
+                Print.ColorText(jobName[inputKey - 1], ConsoleColor.Yellow, true);
+                Console.WriteLine(textData.createPlayerJobInfo[jobNameEng[inputKey - 1]]);
+                
+                Print.AbleInputMenu(new string[] {"결정", "다시 선택"});
+
+                while (true)
+                {   
+                    inputKey = Act.GetInputKey();
+                    if (inputKey == 1 || inputKey == 2)
+                    {
+                        break;
+                    }
+                    Print.WrongNumKey(2);
+                }
+
+                if (inputKey == 1)
+                {
+                    break;
+                }
+                else if (inputKey == 2)
+                {
+                    continue;
+                }
+                
+            }
+            else
+            {
+                Print.WrongNumKey(jobName.Length);
+                continue;
             }
             
-            
+        }
+        
+        player.SetJob(selectJob);
+        
+        
+        for (int i = 0; i < textData.createPlayer["Farewell"].Count; ++i)
+        {
+            Console.Clear();
+            Print.TextData(textData.createPlayer["Farewell"][i]);
+            Act.AnyKeyInput();
         }
         
         return player;

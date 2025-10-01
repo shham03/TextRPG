@@ -32,14 +32,14 @@ public class Player : Character
         items = new List<Item>();
         
         // 기본템 맞춰놓기
-        items.Add(new Armor("무쇠갑옷", "무쇠로 만들어진 튼튼한 갑옷",5));
-        items.Add(new Weapon("낡은 검", "쉽게 볼 수 있는 낡은 검 입니다.",2));
-        items.Add(new Weapon("연습용 창", "검보다는 그대로 창이 다루기 쉽죠.",3));
+        items.Add(new Armor("앞치마", "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.",2));
+        items.Add(new Potion("츄르", "누구나 좋아하는 간식. 내가 먹을 수는 없다.",10));
+        items.Add(new Weapon("다용도 가위", "이걸 어떻게 쓰는지는 내 몫이다.",5));
     }
 
-    public void SetJob(Job _job)
+    public void SetJob(int _job)
     {
-        job = _job;
+        job = (Job)_job;
         // 직업별 스탯 추가하고 설정하기
     }
 
@@ -102,7 +102,7 @@ public class Player : Character
 public enum Job
 {
     None,
-    Trainer,
+    Trainer=1,
     Artist,
     Breeder,
     Doctor,
