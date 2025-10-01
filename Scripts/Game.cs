@@ -100,32 +100,59 @@ public class Game
         return player;
     }
     
+    // 튜토리얼, 이름짓기.. 이런 건... 이럴 수 밖에...
     public Player CreateCustomPlayer()
     {
         Console.Clear();
-
-
-        for (int i = 0; i < textData.createPlayer.Count; ++i)
+        
+        
+        for (int i = 0; i < textData.createPlayer["Intro"].Count; ++i)
         {
-            Console.Write(textData.createPlayer[i]);
+            Console.Clear();
+            Print.TextData(textData.createPlayer["Intro"][i]);
+            Act.AnyKeyInput();
+        }
+
+        Console.WriteLine();
+        string name = ""; 
+        while (true)
+        {
+            Console.Clear();
+            Console.Write("이름 : ");
+            name = Console.ReadLine();
             
+            if (name.Length == 0)
+            {
+                Console.WriteLine("뭐라고...? 잘 안들려. \n다시 알려줘.");
+                Act.AnyKeyInput();
+            }
+            else
+            {
+                break;
+            }
         }
         
-        Console.WriteLine("안녕하세요?");
-        
-        
-        Console.WriteLine("이름이 어떻게 되나요? : ");
-        string name = Console.ReadLine();
-
         player = new Player(name);
-
+        Print.playerName = name;    // 불러오기 할 때에도 해야함. 스크립트의 특정 문자를 이름으로 교체할 수 있음.
+        
+        
         Console.Clear();
+        
+        for (int i = 0; i < textData.createPlayer["AskJob"].Count; ++i)
+        {
+            Console.Clear();
+            Print.TextData(textData.createPlayer["AskJob"][i]);
+            Act.AnyKeyInput();
+        }
 
-        Console.WriteLine($"안녕하세요! {player.name}! 당신의 직업은 무엇인가요?");
         
         while (true)
         {
-            Console.WriteLine("1. 트레이너 2. 아티스트 3. 브리더 4. 닥터");
+            Console.Clear();
+            
+            Console.WriteLine("| 1. 🚴‍♂️트레이너 | 2. 🖌️아티스트 | 3. 🐯브리더 | 4. 🩺닥터 |");
+            
+            
             ConsoleKeyInfo keyInfo = Console.ReadKey();
             if (keyInfo.Key == ConsoleKey.D1)
             {

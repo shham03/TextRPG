@@ -1,12 +1,15 @@
 ﻿
 public static class Print
 {
+    public static string playerName = "";
+    
     // 현재 가능한 행동 목록 출력
     public static void AbleInputMenu(List<InputAction> inputActions, bool clear = false)
     {
         string ableActions = "| ";
         
         Console.WriteLine();
+        Console.WriteLine("----------------------------------------");
         Console.WriteLine("행동을 선택해 주세요.");
         // 많아도 1~0까지만 쓸거야 너무 커지지만 마
         for (int i = 0; i < inputActions.Count; i++)
@@ -17,7 +20,8 @@ public static class Print
         if (clear)
             Console.Clear();   
         Console.WriteLine(ableActions);
-        //Console.WriteLine("------------------------------");
+        Console.WriteLine("----------------------------------------");
+        Console.WriteLine();
     }
     
     
@@ -78,14 +82,14 @@ public static class Print
     // 선택 불가능한 숫자 입력
     public static void WrongNumKey(int maxNum)
     {
-        string wrongString = "잘못 입력하였습니다.";
+        string wrongString = "";
         if (maxNum == 1)
         {
             wrongString += "1번을 입력해 주세요.";
         }
         else
         {
-            wrongString += $" 1~{maxNum}번을 입력해 주세요.";
+            wrongString += $"1~{maxNum}번을 입력해 주세요.";
         }
         
         Console.WriteLine($"\n{wrongString}" );
@@ -94,6 +98,7 @@ public static class Print
     // 숫자키가 입력되지 않았을 경우
     public static void WrongKey()
     {   
+        Console.Write("\n잘못 입력하였습니다.");
         ColorText("\n숫자 키",ConsoleColor.Red);
         Console.Write("를 입력해 주세요.\n");
     }
@@ -162,11 +167,14 @@ public static class Print
             Console.WriteLine($"{equipment} 을(를) 해제했습니다.");    
     }
 
-    public static void ColorText(string text, ConsoleColor color)
+    public static void ColorText(string text, ConsoleColor color,bool lineBreak=false)
     {
         Console.ForegroundColor = color;
         Console.Write(text);
         Console.ResetColor();
+
+        if (lineBreak)
+            Console.WriteLine();
     }
 
     public static void Title()
@@ -181,8 +189,24 @@ public static class Print
     {
         if(clear)
             Console.Clear();
+
+        // 플레이어 이름 들어가야 하는 부분이면 교체
+        text.Replace("#", playerName);
+        string[] splitText = text.Split(new char[] { '[', ']' });
         
-        Console.WriteLine(text);
+        
+        if(splitText.Length == 1)
+            Console.WriteLine(text);
+        else
+        {
+            switch (splitText[1])
+            {
+                case "g":
+                    ColorText(splitText[2], ConsoleColor.DarkGray,true);
+                    break;
+                
+            }
+        }
     }
 
     public static void TextData(string text, string name, bool clear = true)
@@ -191,6 +215,12 @@ public static class Print
             Console.Clear();
         
         Console.WriteLine($"[{name}]");
-        Console.WriteLine(text);
+        TextData(text,false);   // 이미 지웠으니까 내용만 넘겨줘
+    }
+
+    public static void AnyKeyInput()
+    {
+        Console.WriteLine();
+        ColorText("> 아무 키나 입력", ConsoleColor.DarkGray,true);
     }
 }

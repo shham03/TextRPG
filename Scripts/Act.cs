@@ -140,8 +140,13 @@ public static class Act
         }
         return ableInput;
     }
-    
-    
+
+
+    public static void AnyKeyInput()
+    {
+        Print.AnyKeyInput();
+        Console.ReadLine();
+    }
 
     
     

@@ -3,7 +3,7 @@ using System.Text.Json;
 
 public class TextData
 {
-    public List<List<string>> createPlayer { get; set; }
+    public Dictionary<string,List<string>> createPlayer { get; set; }
     public Dictionary<string, string> createPlayerJobInfo { get; set; }
     
     public void LoadTextData()
