@@ -173,7 +173,24 @@ public static class Print
     {
         Console.Clear();
         Console.WriteLine("========================================");
-        ColorText("    ⭐     🥰You with TextMon😘   ⭐           ",ConsoleColor.Yellow);
+        ColorText("    ⭐     🥰You with TextMon😘   ⭐           ", ConsoleColor.Yellow);
         Console.WriteLine("\n========================================");
+    }
+
+    public static void TextData(string text, bool clear = true)
+    {
+        if(clear)
+            Console.Clear();
+        
+        Console.WriteLine(text);
+    }
+
+    public static void TextData(string text, string name, bool clear = true)
+    {
+        if(clear)
+            Console.Clear();
+        
+        Console.WriteLine($"[{name}]");
+        Console.WriteLine(text);
     }
 }

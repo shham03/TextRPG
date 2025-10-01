@@ -1,4 +1,6 @@
-﻿public class Game
+﻿using TextRPG.Scripts;
+
+public class Game
 {
     public Player player;
     
@@ -10,11 +12,20 @@
     
     GameState gameState;
     
-    public void Run()
+    TextData textData;
+
+    public Game()
     {
+        textData = new TextData();
+        textData.LoadTextData();
+        
         gameState = new GameState();
         nowEGameState = EGameState.Title;
         
+    }
+    
+    public void Run()
+    {
         
         while (true)
         {
@@ -92,12 +103,15 @@
     public Player CreateCustomPlayer()
     {
         Console.Clear();
-        
-        List<string> createPlayerScript= new List<string>();
+
+
+        for (int i = 0; i < textData.createPlayer.Count; ++i)
+        {
+            Console.Write(textData.createPlayer[i]);
+            
+        }
         
         Console.WriteLine("안녕하세요?");
-        
-        //while()
         
         
         Console.WriteLine("이름이 어떻게 되나요? : ");
