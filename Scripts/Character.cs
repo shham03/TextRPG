@@ -10,6 +10,8 @@ public class Character
     public int stamina { get; set; }
     public int exp { get; set; }
 
+    public int fp { get; set; } // friendly point~
+
 
     // 플레이어면 골드, 몬스터면 전리품골드, NPC면 소지골드 등...
     public int gold;

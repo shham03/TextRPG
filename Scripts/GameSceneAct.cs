@@ -49,7 +49,7 @@ public static class GameSceneAct
         for (int i = 0; i < createPlayer["Intro"].Count; ++i)
         {
             Console.Clear();
-            Print.TextData(createPlayer["Intro"][i]);
+            Print.OutputScript(createPlayer["Intro"][i]);
             Act.EnterKeyInput();
         }
 
@@ -79,7 +79,7 @@ public static class GameSceneAct
         for (int i = 0; i < createPlayer["AskJob"].Count; ++i)
         {
             Console.Clear();
-            Print.TextData(createPlayer["AskJob"][i]);
+            Print.OutputScript(createPlayer["AskJob"][i]);
             Act.EnterKeyInput();
         }
 
@@ -139,7 +139,7 @@ public static class GameSceneAct
         for (int i = 0; i < createPlayer["Farewell"].Count; ++i)
         {
             Console.Clear();
-            Print.TextData(createPlayer["Farewell"][i]);
+            Print.OutputScript(createPlayer["Farewell"][i]);
             Act.EnterKeyInput();
         }
         

@@ -20,5 +20,19 @@
     "Artist": "친구들이 널 정말 좋아할거야.",
     "Breeder": "많은 친구들을 만날 수 있을거야.",
     "Doctor": "친구들을 더 잘 돌볼 수 있을거야."
+  },
+  "ActionName": {
+    "ExitGame": "🔌게임 종료",
+    "Load": "🔖이어서...",
+    "NewGame": "🎮새 게임",
+    "Save": "💾저장",
+    "ShowPlayerInfo": "🧑내 정보",
+    "ShowInventory": "🎒인벤토리",
+    "PrevScene": "⬅️이전으로",
+    "Attack": "⚔️공격",
+    "Deffence": "🛡️방어",
+    "Patting": "🥹쓰담쓰담",
+    "Run": "🏃도망",
+    "Equip": "👕장비"
   }
 }

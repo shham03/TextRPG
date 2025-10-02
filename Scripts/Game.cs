@@ -14,7 +14,7 @@ public class Game
     
     // 이전으로 돌아갈 수 있는 행동을 했을 때만 넣도록 해
     // 현재 필요성이 없어서 지워야할 듯
-    Stack<GameScene> prevGameState = new Stack<GameScene>();    
+    Stack<GameScene> prevGameScene = new Stack<GameScene>();    
     
     GameState gameState;
     
@@ -98,23 +98,23 @@ public class Game
                     break;
                 
                 case InputAction.ShowPlayerInfo:
-                    prevGameState.Push(nowGameScene);
+                    prevGameScene.Push(nowGameScene);
                     nowGameScene = GameScene.PlayerInfo;
                     break;
                 
                 case InputAction.ShowInventory:
-                    prevGameState.Push(nowGameScene);
+                    prevGameScene.Push(nowGameScene);
                     nowGameScene = GameScene.Inventory;
                     break;
                 
                 case InputAction.Equip:
-                    prevGameState.Push(nowGameScene);
+                    prevGameScene.Push(nowGameScene);
                     GameSceneAct.SelectEquipScene(player);
-                    nowGameScene = prevGameState.Pop();
+                    nowGameScene = prevGameScene.Pop();
                     break;
                 
-                case InputAction.PrevAction:
-                    nowGameScene = prevGameState.Pop();
+                case InputAction.PrevScene:
+                    nowGameScene = prevGameScene.Pop();
                     Console.Clear();
                     break;
                 

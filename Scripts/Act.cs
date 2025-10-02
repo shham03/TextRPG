@@ -81,16 +81,17 @@ public static class Act
             case GameScene.Base:
                 ableInput.Add(InputAction.ShowPlayerInfo);
                 ableInput.Add(InputAction.ShowInventory);
+                ableInput.Add(InputAction.SelectPlace);
                 ableInput.Add(InputAction.Save);
                 break;
             
             case GameScene.Inventory:
-                ableInput.Add(InputAction.PrevAction);
+                ableInput.Add(InputAction.PrevScene);
                 ableInput.Add(InputAction.Equip);
                 
                 break;
             case GameScene.PlayerInfo:
-                ableInput.Add(InputAction.PrevAction);
+                ableInput.Add(InputAction.PrevScene);
                 break;
             
             case GameScene.Encounter:
@@ -99,6 +100,15 @@ public static class Act
                 ableInput.Add(InputAction.Patting);
                 ableInput.Add(InputAction.Run);
                 break;
+            
+            case GameScene.SelectPlace:
+                ableInput.Add(InputAction.Town);
+                ableInput.Add(InputAction.RandomExplore);
+                ableInput.Add(InputAction.TownPatrol);
+                ableInput.Add(InputAction.Dungeon);
+                ableInput.Add(InputAction.Trainning);
+                ableInput.Add(InputAction.PrevScene);
+                break; 
         }
         return ableInput;
     }
@@ -124,7 +134,7 @@ public enum InputAction
     ShowPlayerInfo,
     ShowInventory,
     
-    PrevAction,
+    PrevScene,
     
     Attack,
     Deffence,
@@ -132,13 +142,15 @@ public enum InputAction
     Run, 
     Equip,
     
-    RandomExplore,
+    Trainning,
+    
+    SelectPlace,    // 이동
     Town,
     TownPatrol,
-    Trainning,
     Dungeon,
+    RandomExplore,  // 랜덤 모험
     
-    SelectPlace,    //?
+    
     None,
 }
 
@@ -151,6 +163,8 @@ public enum GameScene
     Inventory,
     
     Encounter,
+    
+    SelectPlace,
     RandomExplore,
     Town,   // 마을을 찾아 떠나기
     TownPatrol,
@@ -162,6 +176,15 @@ public enum GameScene
 public enum InventoryScene
 {
     Equip,
+    Sort,
+}
+
+public enum SortType
+{
+    Atk,
+    Def,
+    Abc,
+    Type,
 }
 
 public enum TownScene

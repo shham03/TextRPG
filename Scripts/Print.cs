@@ -17,7 +17,7 @@ public static class Print
         // 많아도 1~0까지만 쓸거야 너무 커지지만 마
         for (int i = 0; i < inputActions.Count; i++)
         {
-            ableActions = ableActions + (i + 1).ToString() + "." + GetAbleActionString(inputActions[i]) + " | ";
+            ableActions = ableActions + (i + 1).ToString() + "." + GetAbleActionName(inputActions[i]) + " | ";
         }
 
         Console.WriteLine(ableActions);
@@ -168,50 +168,21 @@ public static class Print
         ColorText("> Enter", ConsoleColor.DarkGray,true);
     }
     
+    
+    
+    
     // InputAction 의 프린트 이름
-    public static string GetAbleActionString(InputAction inputAction)
+    public static string GetAbleActionName(InputAction inputAction)
     {
-        switch (inputAction)
+        // 액션 이름 가져오기
+        string actionName;
+        if (TextData.Table.actionName.TryGetValue(inputAction.ToString(), out actionName))
         {
-            case  InputAction.ExitGame:
-                return "🔌게임 종료";
-            
-            case InputAction.Load:
-                return "🔖이어서...";
-            
-            case InputAction.NewGame:
-                return "🎮새 게임";
-            
-            case InputAction.Save:
-                return "💾저장";
-            
-            case InputAction.ShowPlayerInfo:
-                return "🧑내 정보";
-            
-            case InputAction.ShowInventory:
-                return "🎒인벤토리";
-            
-            case InputAction.PrevAction:
-                return "⬅️이전으로";
-            
-            case InputAction.Attack:
-                return "⚔️공격";
-            
-            case InputAction.Deffence:
-                return "🛡️방어";
-            
-            case InputAction.Patting:
-                return "🥹쓰담쓰담";
-            
-            case InputAction.Run:
-                return "🏃도망";
-            
-            case InputAction.Equip:
-                return "👕장비";
-            
-            default:
-                return "";
+            return actionName;
         }
+
+        return "";
+        
     }
 
     // 장비 번호 입력 문구 출력
@@ -259,7 +230,7 @@ public static class Print
     }
 
     // TextData 의 스크립트 출력
-    public static void TextData(string text, bool clear = true)
+    public static void OutputScript(string text, bool clear = true)
     {
         if(clear)
             Console.Clear();
@@ -283,13 +254,13 @@ public static class Print
         }
     }
 
-    public static void TextData(string name, string text, bool clear = true)
+    public static void OutputScript(string name, string text, bool clear = true)
     {
         if(clear)
             Console.Clear();
         
         Console.WriteLine($"[{name}]");
-        TextData(text,false);   // 이미 지웠으니까 내용만 넘겨줘
+        OutputScript(text,false);   // 이미 지웠으니까 내용만 넘겨줘
     }
 
 

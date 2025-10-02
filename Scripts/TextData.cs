@@ -39,8 +39,6 @@ public static class TextData
         var jsonData = JsonSerializer.Deserialize<TextDataTable>(json,options);
         
         table = jsonData;
-        // createPlayer = jsonData.createPlayer;
-        // createPlayerJobInfo = jsonData.createPlayerJobInfo;
         
     }
 
@@ -52,7 +50,8 @@ public class TextDataTable
     public Dictionary<string,List<string>> createPlayer { get; set; }
     public Dictionary<string, string> createPlayerJobInfo { get; set; }
     
-    public Dictionary<string, string> jobName { get; set; }
+    public Dictionary<string, string>  actionName{ get; set; }
+    
 }
 
 
