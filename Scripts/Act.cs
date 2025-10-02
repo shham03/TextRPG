@@ -105,10 +105,17 @@ public static class Act
             case GameScene.SelectPlace:
                 ableInput.Add(PlayerAction.Town);
                 ableInput.Add(PlayerAction.RandomExplore);
-                ableInput.Add(PlayerAction.TownPatrol);
                 ableInput.Add(PlayerAction.Dungeon);
                 ableInput.Add(PlayerAction.PrevScene);
                 break; 
+            
+            case GameScene.Town:
+                ableInput.Add(PlayerAction.TownPatrol);
+                ableInput.Add(PlayerAction.Shop);
+                ableInput.Add(PlayerAction.Inn);
+                ableInput.Add(PlayerAction.PrevScene);
+                break;
+            
         }
         return ableInput;
     }
@@ -183,7 +190,7 @@ public enum GameScene
     RandomExplore,
     Town,   
     TownPatrol,
-    Trainning,
+    Training,
     Dungeon,
     
 }

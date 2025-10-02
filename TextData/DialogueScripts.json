@@ -94,6 +94,8 @@
     "Town": "🏠마을",
     "TownPatrol": "👣마을 순회",
     "Dungeon": "‼️던전",
-    "RandomExplore": "⁉️나만의 길"
+    "RandomExplore": "⁉️나만의 길",
+    "Shop": "🏪상점",
+    "Inn": "🛏️여관"
   }
 }

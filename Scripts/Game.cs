@@ -84,7 +84,7 @@ public class Game
             GameSceneAct.RunAction(playerAction, this);
 
             nowGameScene = GameScene.Base;
-            Console.Clear();
+            Print.BaseScene();
         }
     }
     

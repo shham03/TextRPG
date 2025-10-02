@@ -41,15 +41,21 @@
 
             case PlayerAction.Training:
                 break;
+            
             case PlayerAction.SelectPlace:
                 SelectPlaceScene(game);
                 break;
+            
             case PlayerAction.Town:
+                TownScene(game);
                 break;
+            
             case PlayerAction.TownPatrol:
                 break;
+            
             case PlayerAction.Dungeon:
                 break;
+            
             case PlayerAction.RandomExplore:
                 RandomExploreScene(game);
                 break;
@@ -76,6 +82,7 @@
         }
     }
     
+    // 랜덤 모험 Scene
     static void RandomExploreScene(Game game)
     {
         if (game.player.stamina < 5)
@@ -144,6 +151,7 @@
         Console.Clear();
     }
 
+    // 친구(몬스터) 조우 Scene
     static void EncounterScene()
     {
         Console.Clear();
@@ -151,7 +159,8 @@
         Act.EnterKeyInput();
     }
 
-
+    
+    // 정보 확인 Scene
     static void ShowInfoScene(Game game)
     {
         PlayerAction selectedPlayerAction = PlayerAction.None;
@@ -166,7 +175,8 @@
 
         RunAction(selectedPlayerAction, game);
     }
-
+    
+    // 인벤토리 Scene
     static void InventoryScene(Game game)
     {
         PlayerAction selectedPlayerAction = PlayerAction.None;
@@ -185,6 +195,7 @@
         }
     }
 
+    // 장비 Scene
     static void EquipScene(Game game)
     {
         // 장비할 수 있는 템만 보이는 걸로 함수 나누기
@@ -223,6 +234,7 @@
         } while (true);
     }
 
+    // 이동 Scene
     static void SelectPlaceScene(Game game)
     {
         PlayerAction selectedPlayerAction = PlayerAction.None;
@@ -234,7 +246,34 @@
             RunAction(selectedPlayerAction, game);
         }
     }
+    
+    // 마을 Scene
+    // 이동 Scene 처럼 스택선택들인데 이것도 재귀로 만들어두면 좋을까?
+    // 근데 이미 RunAction이 재귀형태라 이게 디버깅이 더 쉬울 것 같음. 
+    static void TownScene(Game game)
+    {
+        PlayerAction selectedPlayerAction = PlayerAction.None;
 
+        while (selectedPlayerAction != PlayerAction.PrevScene)
+        {
+            Console.Clear();
+            Print.Town();
+            selectedPlayerAction = Act.InputAction(GameScene.Town);
+            RunAction(selectedPlayerAction, game);
+        }
+    }
+
+    static void InnScene(Game game)
+    {
+        
+    }
+    
+    static void ShopScene(Game game)
+    {
+        
+    }
+    
+    // 저장
     static void SelectSave(Game game)
     {
         game.SaveGame();
@@ -243,6 +282,7 @@
         Console.Clear();
     }
 
+    // 불러오기
     static void SelectLoad(Game game)
     {
         game.LoadGame();
@@ -250,7 +290,8 @@
         Act.EnterKeyInput();
         Console.Clear();
     }
-
+    
+    // 캐릭터 생성
     public static Player SelectCreatePlayer()
     {
         Console.Clear();

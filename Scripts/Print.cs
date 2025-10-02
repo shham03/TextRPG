@@ -12,7 +12,7 @@ public static class Print
         string ableActions = "| ";
         
         Console.WriteLine();
-        Console.WriteLine("----------------------------------------");
+        SingleLine();
         ColorText("> Select",ConsoleColor.DarkGray,true);
         // 많아도 1~0까지만 쓸거야 너무 커지지만 마
         for (int i = 0; i < inputActions.Count; i++)
@@ -22,7 +22,7 @@ public static class Print
         }
 
         Console.WriteLine(ableActions);
-        Console.WriteLine("----------------------------------------");
+        SingleLine();
     }
 
     public static void AbleInputMenu(string[] inputActions, bool clear = false)
@@ -32,13 +32,13 @@ public static class Print
         if (clear)
             Console.Clear();   
         Console.WriteLine();
-        Console.WriteLine("----------------------------------------");
+        SingleLine();
         for (int i = 0; i < inputActions.Length ; i++)
         {
             ableActions = ableActions + (i + 1).ToString() + ". " +inputActions[i] + " | ";
         }
         Console.WriteLine(ableActions);
-        Console.WriteLine("----------------------------------------");
+        SingleLine();
         Console.WriteLine();
     }
     
@@ -97,7 +97,7 @@ public static class Print
                 
                 Console.WriteLine($"{itemInfo}");
             }
-            Console.WriteLine("----------------------------------------");
+            SingleLine();
             Console.WriteLine($"소지 골드 : {player.gold}");
         }
     }
@@ -190,10 +190,10 @@ public static class Print
     public static void EquipInput()
     {
         Console.WriteLine();
-        Console.WriteLine("------------------------------");
+        SingleLine();
         Console.WriteLine("장비 및 장비 해제 할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
         Console.WriteLine("0.뒤로가기");
-        Console.WriteLine("------------------------------");
+        SingleLine();
     }
     
     // 장비 알림 문구 출력
@@ -225,9 +225,33 @@ public static class Print
     public static void Title()
     {
         Console.Clear();
-        Console.WriteLine("========================================");
-        ColorText("    ⭐     🥰You with TextMon😘   ⭐           ", ConsoleColor.Yellow);
-        Console.WriteLine("\n========================================");
+        
+        ColorText("                _                                  "   ,ConsoleColor.DarkGray,true);
+        ColorText("              (`  ).                   _           "   ,ConsoleColor.DarkGray,true);
+        ColorText("             (     ).              .:(`  )`.       "   ,ConsoleColor.DarkGray,true);
+        ColorText(")           _(       '`.          :(   .    )      "   ,ConsoleColor.DarkGray,true);
+        ColorText("        .=(`(      .     )     .--  `.  (    ) )      "  ,ConsoleColor.DarkGray,true);
+        ColorText("       ((    (..__.:'-'   .+(   )   ` _`  ) )       "  ,ConsoleColor.DarkGray,true);
+        ColorText("          ⭐   🥰Friends!Friends!😘   ⭐         ", ConsoleColor.Yellow,true);
+        ColorText("`.     `(       ) )       (   .  )     (   )  ._   "   ,ConsoleColor.DarkGray,true);
+        ColorText("  )      ` __.:'   )     (   (   ))     `-'.-(`  ) "   ,ConsoleColor.DarkGray,true);
+        ColorText(")  )  ( )       --'       `- __.'         :(      )) " ,ConsoleColor.DarkGray,true);
+        
+    }
+
+    public static void BaseScene()
+    {
+        Console.Clear();
+        Console.WriteLine("          /\\");
+        Console.WriteLine("         /**\\");
+        Console.WriteLine("        /****\\   /\\");
+        Console.WriteLine("       /      \\ /**\\");
+        Console.WriteLine("      /  /\\    /    \\        /\\    /\\  /\\      /\\");
+        Console.WriteLine("     /  /  \\  /      \\      /  \\/\\/  \\/  \\  /\\/  \\/\\");
+        Console.WriteLine("    /  /    \\/ /\\     \\    /    \\ \\  /    \\/ /   /  \\");
+        Console.WriteLine("   /  /      \\/  \\/\\   \\  /      \\    /   /    \\");
+        Console.WriteLine("__/__/_______/___/__\\___\\____________________________");
+
     }
 
     // TextData 의 스크립트 출력
@@ -284,22 +308,21 @@ public static class Print
             return;
         }
         
-        
-        Console.WriteLine($"n========================================");
+        doubleLine();
         Console.WriteLine($"이름 : {character.name}");
         Console.WriteLine($"체력 : {character.hp}");
         Console.WriteLine($"공격력 : {character.atk}");
         Console.WriteLine($"방어력 : {character.def}");
-        Console.WriteLine("\n========================================");
+        doubleLine();
     }
 
     static void PlayerShowInfo(Player player)
     {
-        Console.WriteLine( "\n========================================");
+        doubleLine();
         Console.WriteLine($"이름 : {player.name}");
         Console.WriteLine($"레벨 : {player.level}");
         Console.WriteLine($"직업 : {player.job.ToString()}");
-        Console.WriteLine( "----------------------------------------");
+        SingleLine();
         Console.WriteLine($"체력 : {player.hp}");
         Console.Write($"공격력 : {player.atk}");
         if(player.equippedWeapon != null)
@@ -307,8 +330,33 @@ public static class Print
         Console.Write($"\n방어력 : {player.def}");
         if(player.equippedArmor != null)
             Console.Write($" + ({player.equippedArmor.def})");
-        Console.WriteLine( "\n========================================");
+        Console.WriteLine();
+        doubleLine();
         
+    }
+
+
+    public static void Town()
+    {
+        // 퍼온 아스키 아트 > < 
+        Console.WriteLine("                                    +              #####");
+        Console.WriteLine("                                   / \\");
+        Console.WriteLine(" _____        _____     __________/ o \\/\\_________      _________");
+        Console.WriteLine("|o o o|_______|    |___|               | | # # #  |____|o o o o  | /\\");
+        Console.WriteLine("|o o o|  * * *|: ::|. .|               |o| # # #  |. . |o o o o  |//\\\\");
+        Console.WriteLine("|o o o|* * *  |::  |. .| []  []  []  []|o| # # #  |. . |o o o o  |((|))");
+        Console.WriteLine("|o o o|**  ** |:  :|. .| []  []  []    |o| # # #  |. . |o o o o  |((|))");
+        Console.WriteLine("|_[]__|__[]___|_||_|__<|____________;;_|_|___/\\___|_.|_|____[]___| |");
+    }
+
+    static void SingleLine()
+    {
+        Console.WriteLine("-------------------------------------------------------------");
+    }
+
+    static void doubleLine()
+    {
+        Console.WriteLine( "============================================================");
     }
 
 
