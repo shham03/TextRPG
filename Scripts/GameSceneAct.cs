@@ -1,12 +1,112 @@
 ﻿
 public static class GameSceneAct
 {
-    public static void SelectEquipScene(Player player)
+    
+    public static void RunAction(InputAction action, Game game)
+    {
+        InputAction nextAction = InputAction.None;
+        
+        switch (action)
+        {
+            case InputAction.ExitGame:
+                break;
+            
+            case InputAction.NewGame:
+                game.player = SelectCreatePlayer();
+                break;
+            
+            case InputAction.Save:
+                SelectSave(game);
+                break;
+            
+            case InputAction.Load:
+                SelectLoad(game);
+                break;
+            
+            case InputAction.ShowPlayerInfo:
+                ShowInfo(game);
+                break;
+            
+            case InputAction.ShowInventory:
+                ShowInventory(game);
+                break;
+            
+            case InputAction.Attack:
+                break;
+            case InputAction.Deffence:
+                break;
+            case InputAction.Patting:
+                break;
+            case InputAction.Run:
+                break;
+            
+            case InputAction.Equip:
+                SelectEquip(game);
+                break;
+            
+            case InputAction.Training:
+                break;
+            case InputAction.SelectPlace:
+                SelectPlaceScene(game);
+                break;
+            case InputAction.Town:
+                break;
+            case InputAction.TownPatrol:
+                break;
+            case InputAction.Dungeon:
+                break;
+            case InputAction.RandomExplore:
+                break;
+            
+            // 그냥 넘어가기 (함수 끝나서 이전으로 돌아가게 됨)
+            case InputAction.None:
+            case InputAction.PrevScene:
+                break;
+        }
+    }
+
+    static void ShowInfo(Game game)
+    {
+        InputAction selectedAction = InputAction.None;
+        
+        while (selectedAction == InputAction.None)
+        {
+            Console.Clear();
+            game.player.ShowInfo();
+            
+            selectedAction = Act.InputAction(GameScene.PlayerInfo);
+        }
+        
+        RunAction(selectedAction, game);
+    }
+
+    static void ShowInventory(Game game)
+    {
+        InputAction selectedAction = InputAction.None;
+        
+        while (true)
+        {
+            Console.Clear();
+            game.player.ShowInventory();
+            
+            selectedAction = Act.InputAction(GameScene.Inventory);
+            
+            if (selectedAction == InputAction.PrevScene)
+                break;
+            
+            RunAction(selectedAction, game);
+        }
+        
+    }
+    
+    static void SelectEquip(Game game)
     {
         // 장비할 수 있는 템만 보이는 걸로 함수 나누기
         int inputKey = -1;
         do
         {
+            Player player =  game.player;
+            
             Print.ItemListWithEquipment(player);
             Print.EquipInput();
       
@@ -38,9 +138,40 @@ public static class GameSceneAct
 
         } while (true);
         
+
+    }
+
+    static void SelectPlaceScene(Game game)
+    {
+        Console.Clear();
+        InputAction selectedAction = InputAction.None;
+        
+        while (InputAction.None == selectedAction)
+        {
+            selectedAction = Act.InputAction(GameScene.SelectPlace);
+        }
+        
+        RunAction(selectedAction, game);
+        
+    }
+
+    static void SelectSave(Game game)
+    {
+        game.SaveGame();
+        Print.ColorText("\n저장완료💾", ConsoleColor.Green, true);
+        Act.EnterKeyInput();
+        Console.Clear();
+    }
+
+    static void SelectLoad(Game game)
+    {
+        game.LoadGame();
+        Print.ColorText($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, true);
+        Act.EnterKeyInput();
+        Console.Clear();
     }
     
-    public static Player CreateCustomPlayer()
+    public static Player SelectCreatePlayer()
     {
         Console.Clear();
         

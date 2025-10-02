@@ -38,9 +38,9 @@ public static class Act
         }
         return inputKeyNum;
     }
-    public static InputAction SelectBasicAction(GameScene gameScene)
+    public static InputAction InputAction(GameScene gameScene)
     {
-        InputAction action = InputAction.None;
+        InputAction action = global::InputAction.None;
 
         do
         {
@@ -61,7 +61,7 @@ public static class Act
             action = ableActions[inputKeyNum - 1];
             
             
-        } while (action == InputAction.None);
+        } while (action == global::InputAction.None);
 
         return action;
     }
@@ -74,40 +74,40 @@ public static class Act
         switch (nowScene)
         {
             case GameScene.Title:
-                ableInput.Add(InputAction.NewGame);
-                ableInput.Add(InputAction.Load);
+                ableInput.Add(global::InputAction.NewGame);
+                ableInput.Add(global::InputAction.Load);
                 break;
             
             case GameScene.Base:
-                ableInput.Add(InputAction.ShowPlayerInfo);
-                ableInput.Add(InputAction.ShowInventory);
-                ableInput.Add(InputAction.SelectPlace);
-                ableInput.Add(InputAction.Save);
+                ableInput.Add(global::InputAction.ShowPlayerInfo);
+                ableInput.Add(global::InputAction.ShowInventory);
+                ableInput.Add(global::InputAction.SelectPlace);
+                ableInput.Add(global::InputAction.Training);
+                ableInput.Add(global::InputAction.Save);
                 break;
             
             case GameScene.Inventory:
-                ableInput.Add(InputAction.PrevScene);
-                ableInput.Add(InputAction.Equip);
+                ableInput.Add(global::InputAction.PrevScene);
+                ableInput.Add(global::InputAction.Equip);
                 
                 break;
             case GameScene.PlayerInfo:
-                ableInput.Add(InputAction.PrevScene);
+                ableInput.Add(global::InputAction.PrevScene);
                 break;
             
             case GameScene.Encounter:
-                ableInput.Add(InputAction.Attack);
-                ableInput.Add(InputAction.Deffence);
-                ableInput.Add(InputAction.Patting);
-                ableInput.Add(InputAction.Run);
+                ableInput.Add(global::InputAction.Attack);
+                ableInput.Add(global::InputAction.Deffence);
+                ableInput.Add(global::InputAction.Patting);
+                ableInput.Add(global::InputAction.Run);
                 break;
             
             case GameScene.SelectPlace:
-                ableInput.Add(InputAction.Town);
-                ableInput.Add(InputAction.RandomExplore);
-                ableInput.Add(InputAction.TownPatrol);
-                ableInput.Add(InputAction.Dungeon);
-                ableInput.Add(InputAction.Trainning);
-                ableInput.Add(InputAction.PrevScene);
+                ableInput.Add(global::InputAction.Town);
+                ableInput.Add(global::InputAction.RandomExplore);
+                ableInput.Add(global::InputAction.TownPatrol);
+                ableInput.Add(global::InputAction.Dungeon);
+                ableInput.Add(global::InputAction.PrevScene);
                 break; 
         }
         return ableInput;
@@ -142,7 +142,7 @@ public enum InputAction
     Run, 
     Equip,
     
-    Trainning,
+    Training,
     
     SelectPlace,    // 이동
     Town,

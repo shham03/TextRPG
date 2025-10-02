@@ -36,12 +36,12 @@ public class Character
 
     public Character(string _name, int _atk = 10, int _def = 5, int _hp = 100, int _exp = 0, int _stamina = 20)
     {
-        this.name = _name;
-        this.atk = _atk;
-        this.def = _def;
-        this.hp = _hp;
-        this.stamina = _stamina;
-        this.exp = _exp;
+        name = _name;
+        atk = _atk;
+        def = _def;
+        hp = _hp;
+        stamina = _stamina;
+        exp = _exp;
     }
 
 

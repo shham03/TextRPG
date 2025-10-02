@@ -13,16 +13,16 @@ public static class Print
         
         Console.WriteLine();
         Console.WriteLine("----------------------------------------");
-        Console.WriteLine("행동을 선택해 주세요.");
+        ColorText("> Select",ConsoleColor.DarkGray,true);
         // 많아도 1~0까지만 쓸거야 너무 커지지만 마
         for (int i = 0; i < inputActions.Count; i++)
         {
             ableActions = ableActions + (i + 1).ToString() + "." + GetAbleActionName(inputActions[i]) + " | ";
+
         }
 
         Console.WriteLine(ableActions);
         Console.WriteLine("----------------------------------------");
-        Console.WriteLine();
     }
 
     public static void AbleInputMenu(string[] inputActions, bool clear = false)

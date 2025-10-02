@@ -1,6 +1,10 @@
 {
   "equippedWeapon": null,
-  "equippedArmor": null,
+  "equippedArmor": {
+    "def": 2,
+    "name": "앞치마",
+    "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다."
+  },
   "gold": 1000,
   "equip": null,
   "equipWeapon": null,
@@ -27,10 +31,11 @@
       "infoMsg": "이걸 어떻게 쓰는지는 내 몫이다."
     }
   ],
-  "name": "뚜라",
+  "name": "sdfsdf",
   "atk": 10,
   "def": 5,
   "hp": 100,
   "stamina": 20,
-  "exp": 0
+  "exp": 0,
+  "fp": 0
 }

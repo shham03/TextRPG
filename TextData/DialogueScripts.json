@@ -33,6 +33,12 @@
     "Deffence": "🛡️방어",
     "Patting": "🥹쓰담쓰담",
     "Run": "🏃도망",
-    "Equip": "👕장비"
+    "Equip": "👕장비",
+    "Training": "🐯훈련",
+    "SelectPlace": "👟‍이동",
+    "Town": "🏠마을",
+    "TownPatrol": "👣마을 순회",
+    "Dungeon": "‼️던전",
+    "RandomExplore": "⁉️나만의 길"
   }
 }
