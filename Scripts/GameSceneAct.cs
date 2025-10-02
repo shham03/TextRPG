@@ -1,0 +1,150 @@
+﻿
+public static class GameSceneAct
+{
+    public static void SelectEquipScene(Player player)
+    {
+        // 장비할 수 있는 템만 보이는 걸로 함수 나누기
+        int inputKey = -1;
+        do
+        {
+            Print.ItemListWithEquipment(player);
+            Print.EquipInput();
+      
+            inputKey = Act.GetInputKeyWithEnter();
+
+            if (inputKey == 0)
+                break;
+            
+            if (inputKey > player.inventory.Count || inputKey < 1)
+            {
+                Print.WrongNumKey(player.inventory.Count);
+            }
+            else
+            {
+                // 장비 번호 잘 눌렀을 때
+                bool isEquip = player.Equip(player.inventory[inputKey - 1]);
+
+                Console.Clear();
+                if (isEquip)
+                {
+                    Print.Equip(player.inventory[inputKey - 1].name,true);
+                }
+                else
+                {
+                    Print.Equip(player.inventory[inputKey - 1].name,false);
+                }
+               
+            }
+
+        } while (true);
+        
+    }
+    
+    public static Player CreateCustomPlayer()
+    {
+        Console.Clear();
+        
+        Dictionary<string,List<string>> createPlayer = TextData.Table.createPlayer;
+        
+        for (int i = 0; i < createPlayer["Intro"].Count; ++i)
+        {
+            Console.Clear();
+            Print.TextData(createPlayer["Intro"][i]);
+            Act.EnterKeyInput();
+        }
+
+        Console.WriteLine();
+        string name = ""; 
+        while (true)
+        {
+            Console.Clear();
+            Console.Write("이름 : ");
+            name = Console.ReadLine();
+            
+            if (name.Length == 0)
+            {
+                Console.WriteLine("뭐라고...? 잘 안들려. \n다시 알려줘.");
+                Act.EnterKeyInput();
+            }
+            else
+            {
+                break;
+            }
+        }
+        
+        Player player = new Player(name);
+        Print.playerName = name;    // 불러오기 할 때에도 해야함. 스크립트의 특정 문자를 이름으로 교체할 수 있음.
+        
+        
+        for (int i = 0; i < createPlayer["AskJob"].Count; ++i)
+        {
+            Console.Clear();
+            Print.TextData(createPlayer["AskJob"][i]);
+            Act.EnterKeyInput();
+        }
+
+        int selectJob = 0;
+        while (true)
+        {
+            Console.Clear();
+            string[] jobName = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
+            string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
+            
+            Print.ColorText("> 원하는 직업의 번호를 입력해 주세요.", ConsoleColor.DarkGray);
+            Print.AbleInputMenu(jobName);
+            
+            int inputKey = Act.GetInputKey();
+            selectJob = inputKey;
+            
+            if (inputKey >= 1 && inputKey <= 4)
+            {
+                Console.Clear();
+                
+                Print.ColorText(jobName[inputKey - 1], ConsoleColor.Yellow, true);
+                Console.WriteLine(TextData.Table.createPlayerJobInfo[jobNameEng[inputKey - 1]]);
+                
+                Print.AbleInputMenu(new string[] {"결정", "다시 선택"});
+
+                while (true)
+                {   
+                    inputKey = Act.GetInputKey();
+                    if (inputKey == 1 || inputKey == 2)
+                    {
+                        break;
+                    }
+                    Print.WrongNumKey(2);
+                }
+
+                if (inputKey == 1)
+                {
+                    break;
+                }
+                else if (inputKey == 2)
+                {
+                    continue;
+                }
+                
+            }
+            else
+            {
+                Print.WrongNumKey(jobName.Length);
+                continue;
+            }
+            
+        }
+        
+        player.SetJob(selectJob);
+        
+        
+        for (int i = 0; i < createPlayer["Farewell"].Count; ++i)
+        {
+            Console.Clear();
+            Print.TextData(createPlayer["Farewell"][i]);
+            Act.EnterKeyInput();
+        }
+        
+        Console.Clear();
+        return player;
+    }
+    
+}

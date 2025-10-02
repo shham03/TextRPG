@@ -6,7 +6,7 @@
   "equipWeapon": null,
   "equipArmor": null,
   "level": 1,
-  "job": "Breeder",
+  "job": "Trainer",
   "inventory": [
     {
       "$type": "Armor, TextRPG",
@@ -27,7 +27,7 @@
       "infoMsg": "이걸 어떻게 쓰는지는 내 몫이다."
     }
   ],
-  "name": "전수라",
+  "name": "뚜라",
   "atk": 10,
   "def": 5,
   "hp": 100,

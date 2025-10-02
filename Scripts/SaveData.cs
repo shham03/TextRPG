@@ -3,6 +3,4 @@
 public class SaveData
 {
     Player player;
-    
-
 }

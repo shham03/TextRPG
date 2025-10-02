@@ -1,12 +1,11 @@
 ﻿
 public class GameState
 {
-    EGameState _gameState;
+    GameScene _gameScene;
 
     public GameState()
     {
-        // 타이틀부터 시작
-        _gameState = EGameState.Title;
+        _gameScene = GameScene.Title;
     }
     
     
@@ -20,10 +19,6 @@ public class GameState
         
     }
 
-    public virtual void PrintState()
-    {
-        
-    }
     public virtual void UpdateState()
     {
         

@@ -38,14 +38,14 @@ public static class Act
         }
         return inputKeyNum;
     }
-    public static InputAction SelectBasicAction(EGameState eGameState)
+    public static InputAction SelectBasicAction(GameScene gameScene)
     {
         InputAction action = InputAction.None;
 
         do
         {
             // 현재 가능한 행동들
-            List<InputAction> ableActions = GetAbleInputMenu(eGameState);
+            List<InputAction> ableActions = GetAbleInputMenu(gameScene);
             Print.AbleInputMenu(ableActions);
             
             // 키 받기
@@ -66,73 +66,34 @@ public static class Act
         return action;
     }
 
-    public static int SelectEquipmentItem(Player player)
-    {
-        // 장비할 수 있는 템만 보이는 걸로 함수 나누기
-        int inputKey = -1;
-        do
-        {
-            Print.ItemListWithEquipment(player);
-            Print.EquipInput();
-      
-            inputKey = GetInputKeyWithEnter();
-
-            if (inputKey == 0)
-                break;
-            
-            if (inputKey > player.inventory.Count || inputKey < 1)
-            {
-                Print.WrongNumKey(player.inventory.Count);
-            }
-            else
-            {
-               // 장비 번호 잘 눌렀을 때
-               bool isEquip = player.Equip(player.inventory[inputKey - 1]);
-
-               Console.Clear();
-               if (isEquip)
-               {
-                   Print.Equip(player.inventory[inputKey - 1].name,true);
-               }
-               else
-               {
-                   Print.Equip(player.inventory[inputKey - 1].name,false);
-               }
-               
-            }
-
-        } while (true);
-        
-        return inputKey;
-    }
     
     
-    public static List<InputAction> GetAbleInputMenu(EGameState nowState)
+    public static List<InputAction> GetAbleInputMenu(GameScene nowScene)
     {   
         List<InputAction> ableInput = new List<InputAction>();
-        switch (nowState)
+        switch (nowScene)
         {
-            case EGameState.Title:
+            case GameScene.Title:
                 ableInput.Add(InputAction.NewGame);
                 ableInput.Add(InputAction.Load);
                 break;
             
-            case EGameState.None:
+            case GameScene.Base:
                 ableInput.Add(InputAction.ShowPlayerInfo);
                 ableInput.Add(InputAction.ShowInventory);
                 ableInput.Add(InputAction.Save);
                 break;
             
-            case EGameState.Inventory:
+            case GameScene.Inventory:
                 ableInput.Add(InputAction.PrevAction);
                 ableInput.Add(InputAction.Equip);
                 
                 break;
-            case EGameState.PlayerInfo:
+            case GameScene.PlayerInfo:
                 ableInput.Add(InputAction.PrevAction);
                 break;
             
-            case EGameState.Encounter:
+            case GameScene.Encounter:
                 ableInput.Add(InputAction.Attack);
                 ableInput.Add(InputAction.Deffence);
                 ableInput.Add(InputAction.Patting);
@@ -162,28 +123,49 @@ public enum InputAction
     
     ShowPlayerInfo,
     ShowInventory,
+    
     PrevAction,
+    
     Attack,
     Deffence,
     Patting,    // 몬스터 쓰담쓰담 
     Run, 
     Equip,
-    SelectPlace,
+    
+    RandomExplore,
+    Town,
+    TownPatrol,
+    Trainning,
+    Dungeon,
+    
+    SelectPlace,    //?
     None,
 }
 
 // FSM (finite state machine) 까지 하면 과할까,,,?
-public enum EGameState
+public enum GameScene
 {
     Title,
-    SelectLoad, // 캐릭터 만들거나 불러오기
-    
-    None, // 게임 시작 후 최상위 상황
+    Base, // 게임 시작 후 최상위 상황
     PlayerInfo,
     Inventory,
-    Equip,
+    
     Encounter,
+    RandomExplore,
+    Town,   // 마을을 찾아 떠나기
+    TownPatrol,
+    Trainning,
+    Dungeon,
     
-    
-    
+}
+
+public enum InventoryScene
+{
+    Equip,
+}
+
+public enum TownScene
+{
+    Talking,
+    Shop,
 }

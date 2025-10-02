@@ -4,9 +4,6 @@ public class GameTable
 {
     static void Main(string[] args)
     {
-        Console.SetBufferSize(300, 300);
-        Console.SetWindowSize(300, 300);
-        
         // 게임 생성
         Game game = new Game();
         // 시작

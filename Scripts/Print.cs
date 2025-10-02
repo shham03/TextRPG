@@ -79,22 +79,62 @@ public static class Print
         }
         else
         {
-            Console.WriteLine("[아이템 목록]");
+            ColorText("[아이템 목록]",ConsoleColor.Yellow,true);
             for (int i = 0; i < player.inventory.Count; i++)
             {
-                string itemInfo =  $"({i+1}) " + player.inventory[i].name;
+                string itemInfo = $"({i + 1}) ";
 
-                if (player.inventory[i] == player.equippedArmor || player.inventory[i] == player.equippedWeapon)
-                    itemInfo += "[E]".PadRight(5);
+                string nextInfo = "";
                 
-                itemInfo+= "|".PadRight(5);
-                itemInfo += player.inventory[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
-                itemInfo += " " + player.inventory[i].infoMsg;
+                if (player.inventory[i] == player.equippedArmor || player.inventory[i] == player.equippedWeapon)
+                    nextInfo += "[E]";
+
+                itemInfo += PaddingRight(nextInfo + player.inventory[i].name, 16);
+                itemInfo += "| ";
+                
+                itemInfo += PaddingRight(player.inventory[i].GetViewingInfo(), 16);
+                itemInfo += "| " + player.inventory[i].infoMsg;
                 
                 Console.WriteLine($"{itemInfo}");
                 
             }
         }
+    }
+    
+    // 예쁜 패딩 하기
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="length"> 해당항목 전체 길이 </param>
+    static string PaddingRight(string text, int length)
+    {
+        int width = 0;
+        // strin
+        foreach (char c in text)
+        {
+            // 한글 유니코드 확인
+            if (c >= 0xAC00 && c <= 0xD7A3)
+            {
+                width += 2;
+            }
+            else if(Char.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.OtherSymbol) //이모지
+            {
+                width += 2;
+            }
+            else
+            {
+                width += 1;
+            }
+        }
+        
+        int padding = length - width;
+        if (padding > 0)
+        {
+            return text + new string(' ', padding);
+        }
+        
+        
+        return text;
     }
     
     // 선택 불가능한 숫자 입력
@@ -121,6 +161,12 @@ public static class Print
         Console.Write("를 입력해 주세요.\n");
     }
     
+    // Enter 키 입력 문구 출력
+    public static void EnterKeyInput()
+    {
+        Console.WriteLine();
+        ColorText("> Enter", ConsoleColor.DarkGray,true);
+    }
     
     // InputAction 의 프린트 이름
     public static string GetAbleActionString(InputAction inputAction)
@@ -168,6 +214,7 @@ public static class Print
         }
     }
 
+    // 장비 번호 입력 문구 출력
     public static void EquipInput()
     {
         Console.WriteLine();
@@ -176,7 +223,8 @@ public static class Print
         Console.WriteLine("0.뒤로가기");
         Console.WriteLine("------------------------------");
     }
-
+    
+    // 장비 알림 문구 출력
     public static void Equip(string equipment, bool isEquip=true)
     {
         if(isEquip == true)
@@ -186,6 +234,7 @@ public static class Print
             Console.WriteLine($"{equipment} 을(를) 해제했습니다.");    
     }
     
+    // 글자 색 변경
     /// <summary>
     /// 줄바꿈을 하지 않으니 필요 시 출력 문자 내 \n 먼저 입력 필요 
     /// </summary>
@@ -200,6 +249,7 @@ public static class Print
             Console.WriteLine();
     }
 
+    // 타이틀 출력
     public static void Title()
     {
         Console.Clear();
@@ -208,6 +258,7 @@ public static class Print
         Console.WriteLine("\n========================================");
     }
 
+    // TextData 의 스크립트 출력
     public static void TextData(string text, bool clear = true)
     {
         if(clear)
@@ -232,7 +283,7 @@ public static class Print
         }
     }
 
-    public static void TextData(string text, string name, bool clear = true)
+    public static void TextData(string name, string text, bool clear = true)
     {
         if(clear)
             Console.Clear();
@@ -241,10 +292,44 @@ public static class Print
         TextData(text,false);   // 이미 지웠으니까 내용만 넘겨줘
     }
 
-    public static void EnterKeyInput()
+
+    public static void ChatracterShowInfo(Character character, bool isClear=true)
     {
-        Console.WriteLine();
-        ColorText("> Enter", ConsoleColor.DarkGray,true);
+        if(isClear)
+            Console.Clear();
+
+        if (character as Player != null)
+        {
+            PlayerShowInfo(character as Player);
+            return;
+        }
+        
+        
+        Console.WriteLine($"n========================================");
+        Console.WriteLine($"이름 : {character.name}");
+        Console.WriteLine($"체력 : {character.hp}");
+        Console.WriteLine($"공격력 : {character.atk}");
+        Console.WriteLine($"방어력 : {character.def}");
+        Console.WriteLine("\n========================================");
     }
+
+    static void PlayerShowInfo(Player player)
+    {
+        Console.WriteLine( "\n========================================");
+        Console.WriteLine($"이름 : {player.name}");
+        Console.WriteLine($"레벨 : {player.level}");
+        Console.WriteLine($"직업 : {player.job.ToString()}");
+        Console.WriteLine( "----------------------------------------");
+        Console.WriteLine($"체력 : {player.hp}");
+        Console.Write($"공격력 : {player.atk}");
+        if(player.equippedWeapon != null)
+            Console.Write($" + ({player.equippedWeapon.atk})");
+        Console.Write($"\n방어력 : {player.def}");
+        if(player.equippedArmor != null)
+            Console.Write($" + ({player.equippedArmor.def})");
+        Console.WriteLine( "\n========================================");
+        
+    }
+
 
 }

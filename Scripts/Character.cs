@@ -43,15 +43,8 @@ public class Character
     }
 
 
-    // 이것도 print 만 하는 애한테 넣어놓기
-    public virtual void ShowInfo()
+    public virtual void ShowInfo(bool isClear=true)
     {
-        Console.Clear();
-        Console.WriteLine($"========{name} 의 정보========");
-        Console.WriteLine($"이름 : {name}");
-        Console.WriteLine($"체력 : {hp}");
-        Console.WriteLine($"공격력 : {atk}");
-        Console.WriteLine($"방어력 : {def}");
-        Console.WriteLine("==============================");
+        Print.ChatracterShowInfo(this, isClear);
     }
 }
