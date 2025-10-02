@@ -3,6 +3,7 @@ using System.Text.Encodings.Web;
 
 // 상속된 class 들의 정보도 같이 저장하기 위해서 Newtonsoft 라이브러리 필요
 using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 
 
 public class Game
@@ -20,7 +21,6 @@ public class Game
     
     public Game()
     {
-        
         // 텍스트데이터 로드
         TextData.LoadTextData();
         
@@ -54,7 +54,15 @@ public class Game
         {
             Formatting = Formatting.Indented,
             TypeNameHandling = TypeNameHandling.Auto,
-            StringEscapeHandling = StringEscapeHandling.Default
+            StringEscapeHandling = StringEscapeHandling.Default,
+            
+            // private, protected 변수들도 역질렬화 가능 옵션
+            ContractResolver = new DefaultContractResolver
+            {
+                DefaultMembersSearchFlags = System.Reflection.BindingFlags.Public 
+                                            | System.Reflection.BindingFlags.NonPublic 
+                                            | System.Reflection.BindingFlags.Instance
+            }
         };
         
         player = JsonConvert.DeserializeObject<Player>(json, options);
@@ -69,11 +77,11 @@ public class Game
         while (true)
         {
             // 현재 가능한 입력
-            InputAction action = Act.InputAction(nowGameScene);
+            PlayerAction playerAction = Act.InputAction(nowGameScene);
             
             // 재귀함수 Scene 이동
             // 이전으로 다 돌아오게 되면 반복문 돌아서 제일 첫 화면으로 돌아옴
-            GameSceneAct.RunAction(action, this);
+            GameSceneAct.RunAction(playerAction, this);
 
             nowGameScene = GameScene.Base;
             Console.Clear();

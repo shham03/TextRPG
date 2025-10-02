@@ -4,7 +4,7 @@ public static class Print
     public static string playerName = "";
 
     // 현재 가능한 행동 목록 출력
-    public static void AbleInputMenu(List<InputAction> inputActions, bool clear = false)
+    public static void AbleInputMenu(List<PlayerAction> inputActions, bool clear = false)
     {
         if (clear)
             Console.Clear();   
@@ -96,8 +96,9 @@ public static class Print
                 itemInfo += "| " + player.inventory[i].infoMsg;
                 
                 Console.WriteLine($"{itemInfo}");
-                
             }
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine($"소지 골드 : {player.gold}");
         }
     }
     
@@ -172,11 +173,11 @@ public static class Print
     
     
     // InputAction 의 프린트 이름
-    public static string GetAbleActionName(InputAction inputAction)
+    public static string GetAbleActionName(PlayerAction playerAction)
     {
         // 액션 이름 가져오기
         string actionName;
-        if (TextData.Table.actionName.TryGetValue(inputAction.ToString(), out actionName))
+        if (TextData.Table.actionName.TryGetValue(playerAction.ToString(), out actionName))
         {
             return actionName;
         }
@@ -246,8 +247,16 @@ public static class Print
         {
             switch (splitText[1])
             {
-                case "g":
+                case "d":
                     ColorText(splitText[2], ConsoleColor.DarkGray,true);
+                    break;
+                
+                case "y":
+                    ColorText(splitText[2], ConsoleColor.Yellow,true);
+                    break;
+                
+                case "r":
+                    ColorText(splitText[2], ConsoleColor.Red,true);
                     break;
                 
             }

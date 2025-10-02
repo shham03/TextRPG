@@ -1,5 +1,4 @@
-﻿namespace TextRPG.Scripts;
-
+﻿
 public class Inventory
 {
     public List<Item> items { get; private set; }

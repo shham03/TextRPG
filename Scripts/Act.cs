@@ -38,14 +38,14 @@ public static class Act
         }
         return inputKeyNum;
     }
-    public static InputAction InputAction(GameScene gameScene)
+    public static PlayerAction InputAction(GameScene gameScene)
     {
-        InputAction action = global::InputAction.None;
+        PlayerAction playerAction = PlayerAction.None;
 
         do
         {
             // 현재 가능한 행동들
-            List<InputAction> ableActions = GetAbleInputMenu(gameScene);
+            List<PlayerAction> ableActions = GetAbleInputMenu(gameScene);
             Print.AbleInputMenu(ableActions);
             
             // 키 받기
@@ -58,56 +58,56 @@ public static class Act
                 continue;
             }
             
-            action = ableActions[inputKeyNum - 1];
+            playerAction = ableActions[inputKeyNum - 1];
             
             
-        } while (action == global::InputAction.None);
+        } while (playerAction == PlayerAction.None);
 
-        return action;
+        return playerAction;
     }
 
     
     
-    public static List<InputAction> GetAbleInputMenu(GameScene nowScene)
+    public static List<PlayerAction> GetAbleInputMenu(GameScene nowScene)
     {   
-        List<InputAction> ableInput = new List<InputAction>();
+        List<PlayerAction> ableInput = new List<PlayerAction>();
         switch (nowScene)
         {
             case GameScene.Title:
-                ableInput.Add(global::InputAction.NewGame);
-                ableInput.Add(global::InputAction.Load);
+                ableInput.Add(PlayerAction.NewGame);
+                ableInput.Add(PlayerAction.Load);
                 break;
             
             case GameScene.Base:
-                ableInput.Add(global::InputAction.ShowPlayerInfo);
-                ableInput.Add(global::InputAction.ShowInventory);
-                ableInput.Add(global::InputAction.SelectPlace);
-                ableInput.Add(global::InputAction.Training);
-                ableInput.Add(global::InputAction.Save);
+                ableInput.Add(PlayerAction.ShowPlayerInfo);
+                ableInput.Add(PlayerAction.ShowInventory);
+                ableInput.Add(PlayerAction.SelectPlace);
+                ableInput.Add(PlayerAction.Training);
+                ableInput.Add(PlayerAction.Save);
                 break;
             
             case GameScene.Inventory:
-                ableInput.Add(global::InputAction.PrevScene);
-                ableInput.Add(global::InputAction.Equip);
+                ableInput.Add(PlayerAction.PrevScene);
+                ableInput.Add(PlayerAction.Equip);
                 
                 break;
             case GameScene.PlayerInfo:
-                ableInput.Add(global::InputAction.PrevScene);
+                ableInput.Add(PlayerAction.PrevScene);
                 break;
             
             case GameScene.Encounter:
-                ableInput.Add(global::InputAction.Attack);
-                ableInput.Add(global::InputAction.Deffence);
-                ableInput.Add(global::InputAction.Patting);
-                ableInput.Add(global::InputAction.Run);
+                ableInput.Add(PlayerAction.Attack);
+                ableInput.Add(PlayerAction.Deffence);
+                ableInput.Add(PlayerAction.Patting);
+                ableInput.Add(PlayerAction.Run);
                 break;
             
             case GameScene.SelectPlace:
-                ableInput.Add(global::InputAction.Town);
-                ableInput.Add(global::InputAction.RandomExplore);
-                ableInput.Add(global::InputAction.TownPatrol);
-                ableInput.Add(global::InputAction.Dungeon);
-                ableInput.Add(global::InputAction.PrevScene);
+                ableInput.Add(PlayerAction.Town);
+                ableInput.Add(PlayerAction.RandomExplore);
+                ableInput.Add(PlayerAction.TownPatrol);
+                ableInput.Add(PlayerAction.Dungeon);
+                ableInput.Add(PlayerAction.PrevScene);
                 break; 
         }
         return ableInput;
@@ -120,11 +120,21 @@ public static class Act
         Console.ReadLine();
     }
 
+    public static void OutputScriptSequence(List<string> scriptSequence)
+    {
+        for (int i = 0; i < scriptSequence.Count; ++i)
+        {
+            Console.Clear();
+            Print.OutputScript(scriptSequence[i]);
+            EnterKeyInput();
+        }
+    }
     
     
 }
 
-public enum InputAction
+// 플레이어가 선택할 수 있는 행동들
+public enum PlayerAction
 {
     ExitGame = 0,
     NewGame = 1,
@@ -146,15 +156,20 @@ public enum InputAction
     
     SelectPlace,    // 이동
     Town,
-    TownPatrol,
     Dungeon,
     RandomExplore,  // 랜덤 모험
+    
+    // 마을에 있는 것들
+    TownPatrol,
+    Shop,
+    Inn,
     
     
     None,
 }
 
-// FSM (finite state machine) 까지 하면 과할까,,,?
+
+// GameScene 들
 public enum GameScene
 {
     Title,
@@ -166,7 +181,7 @@ public enum GameScene
     
     SelectPlace,
     RandomExplore,
-    Town,   // 마을을 찾아 떠나기
+    Town,   
     TownPatrol,
     Trainning,
     Dungeon,

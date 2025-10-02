@@ -13,6 +13,7 @@ public class Player : Character
     // inventory 따로 만들어야될 때가 되면... 그 때 해...
     // 예를들면 NPC Character 도 아이템 들고 다닐 수도 있잖아... 그 때 분리해...
     public List<Item> inventory { get; private set; }
+    public List<Friend> friends { get; set; }
 
     // 장비도 클래스나 구조체나 필요한 형식으로 만들어 두기
     public Weapon equippedWeapon;

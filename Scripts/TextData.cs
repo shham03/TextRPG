@@ -41,7 +41,7 @@ public static class TextData
         table = jsonData;
         
     }
-
+    
  
 }
 
@@ -51,6 +51,10 @@ public class TextDataTable
     public Dictionary<string, string> createPlayerJobInfo { get; set; }
     
     public Dictionary<string, string>  actionName{ get; set; }
+    
+    public Dictionary<string, List<List<string>>> randomExplore { get; set; }
+    
+    public List<List<String>> encounter { get; set; }
     
 }
 
