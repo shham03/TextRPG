@@ -1,7 +1,4 @@
-﻿using System.Runtime.Serialization.Formatters.Binary;
-using System.Text.Encodings.Web;
-
-// 상속된 class 들의 정보도 같이 저장하기 위해서 Newtonsoft 라이브러리 필요
+﻿// 상속된 class 들의 정보도 같이 저장하기 위해서 Newtonsoft 라이브러리 필요
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 
@@ -13,18 +10,13 @@ public class Game
     // 현재 게임 상태
     public GameScene nowGameScene = GameScene.Base;
     
-    // 이전으로 돌아갈 수 있는 행동을 했을 때만 넣도록 해
-    // 현재 필요성이 없어서 지워야할 듯
-    //Stack<GameScene> prevGameScene = new Stack<GameScene>();    
     
-    GameState gameState;
     
     public Game()
     {
         // 텍스트데이터 로드
         TextData.LoadTextData();
         
-        gameState = new GameState();
         nowGameScene = GameScene.Title;
         
     }
@@ -56,7 +48,9 @@ public class Game
             TypeNameHandling = TypeNameHandling.Auto,
             StringEscapeHandling = StringEscapeHandling.Default,
             
+            
             // private, protected 변수들도 역질렬화 가능 옵션
+            // JsonProperty 다 붙이거나 GetSerializableMemebers override 하거나 하는 방법도 있다고 함.
             ContractResolver = new DefaultContractResolver
             {
                 DefaultMembersSearchFlags = System.Reflection.BindingFlags.Public 

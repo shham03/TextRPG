@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "E:\\sura\\coding\\TextRPG\\TextRPG.csproj": {}
+    "C:\\Project\\coding\\TextRPG\\TextRPG.csproj": {}
   },
   "projects": {
-    "E:\\sura\\coding\\TextRPG\\TextRPG.csproj": {
+    "C:\\Project\\coding\\TextRPG\\TextRPG.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\sura\\coding\\TextRPG\\TextRPG.csproj",
+        "projectUniqueName": "C:\\Project\\coding\\TextRPG\\TextRPG.csproj",
         "projectName": "TextRPG",
-        "projectPath": "E:\\sura\\coding\\TextRPG\\TextRPG.csproj",
+        "projectPath": "C:\\Project\\coding\\TextRPG\\TextRPG.csproj",
         "packagesPath": "C:\\Users\\sura6\\.nuget\\packages\\",
-        "outputPath": "E:\\sura\\coding\\TextRPG\\obj\\",
+        "outputPath": "C:\\Project\\coding\\TextRPG\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\sura6\\AppData\\Roaming\\NuGet\\NuGet.Config",

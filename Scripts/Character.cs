@@ -3,17 +3,20 @@ using Newtonsoft.Json;
 [Serializable]
 public class Character
 {
-    public string name { get; set; }
-    public int atk { get; set; }
-    public int def { get; set; }
+    public string name { get; protected set; }
+    public int atk { get; protected set; }
+    public int def { get; protected set; }
     
-    public int maxHp { get; set; }
-    public int maxStamina { get; set; }
-    public int hp { get; set; } //현재 체력, max 체력 필요할 것 같아. 전투 들어가면 그 때 생각하자~
-    public int stamina { get; set; }
-    public int exp { get; set; }
+    public int maxHp { get; protected set; }
+    public int hp { get; protected set; } //현재 체력, max 체력 필요할 것 같아. 전투 들어가면 그 때 생각하자~
+    
+    public int maxStamina { get; protected set; }
+    public int stamina { get; protected set; }
+    
+    public int level { get; protected set; }
+    public int exp { get; protected set; }
 
-    public int fp { get; set; } // friendly point~
+    public float fp { get; protected set; } // friendly probability~
 
 
     // 플레이어면 골드, 몬스터면 전리품골드, NPC면 소지골드 등...
@@ -34,9 +37,12 @@ public class Character
         def = 5;
         
         hp = 100;
-        stamina = 20;
         maxHp = 100;
+        
+        stamina = 20;
         maxStamina = 20;
+
+        fp = 20.0f;
         
         exp = 0;
     }
@@ -63,12 +69,17 @@ public class Character
 
     public void AddGold(int _gold)
     {
-        gold += _gold;
+        gold = (gold += _gold) < 0 ? 0 : gold;
     }
 
     public void AddStamina(int _stamina)
     {
-       stamina += _stamina; 
+        stamina = int.Clamp(stamina += _stamina,0,maxStamina); 
+    }
+
+    public void Rest()
+    {
+        stamina = maxStamina;
     }
     
 }

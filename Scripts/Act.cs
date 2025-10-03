@@ -2,6 +2,7 @@
 
 public static class Act
 {
+    // 숫자 키 Input 확인
     public static int GetInputKey()
     {
         // 키 받기
@@ -23,6 +24,7 @@ public static class Act
         return inputKeyNum;
     }
 
+    // 숫자 입력 Enter 받기 
     public static int GetInputKeyWithEnter()
     {
         int inputKeyNum = 0;
@@ -38,6 +40,8 @@ public static class Act
         }
         return inputKeyNum;
     }
+    
+    // 플레이어가 선택한 Action으로 Input 받기
     public static PlayerAction InputAction(GameScene gameScene)
     {
         PlayerAction playerAction = PlayerAction.None;
@@ -65,10 +69,9 @@ public static class Act
 
         return playerAction;
     }
-
     
-    
-    public static List<PlayerAction> GetAbleInputMenu(GameScene nowScene)
+    // 현재 가능한 input menu list
+    static List<PlayerAction> GetAbleInputMenu(GameScene nowScene)
     {   
         List<PlayerAction> ableInput = new List<PlayerAction>();
         switch (nowScene)
@@ -103,39 +106,38 @@ public static class Act
                 break;
             
             case GameScene.SelectPlace:
+                ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.Town);
                 ableInput.Add(PlayerAction.RandomExplore);
                 ableInput.Add(PlayerAction.Dungeon);
-                ableInput.Add(PlayerAction.PrevScene);
                 break; 
             
             case GameScene.Town:
+                ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.TownPatrol);
                 ableInput.Add(PlayerAction.Shop);
                 ableInput.Add(PlayerAction.Inn);
+                break;
+            
+            case GameScene.Inn:
                 ableInput.Add(PlayerAction.PrevScene);
+                ableInput.Add(PlayerAction.Rest);
+                ableInput.Add(PlayerAction.Talk);
                 break;
             
         }
         return ableInput;
     }
 
-
+    // 그냥 enter / 대화 등에 사용
     public static void EnterKeyInput()
     {
         Print.EnterKeyInput();
         Console.ReadLine();
     }
 
-    public static void OutputScriptSequence(List<string> scriptSequence)
-    {
-        for (int i = 0; i < scriptSequence.Count; ++i)
-        {
-            Console.Clear();
-            Print.OutputScript(scriptSequence[i]);
-            EnterKeyInput();
-        }
-    }
+    
+
     
     
 }
@@ -150,6 +152,7 @@ public enum PlayerAction
     
     ShowPlayerInfo,
     ShowInventory,
+    ShowFriends,
     
     PrevScene,
     
@@ -171,6 +174,13 @@ public enum PlayerAction
     Shop,
     Inn,
     
+    // 여관 행동
+    Rest,
+    
+    Buy,
+    Sell,
+    
+    Talk,
     
     None,
 }
@@ -188,7 +198,8 @@ public enum GameScene
     
     SelectPlace,
     RandomExplore,
-    Town,   
+    Town,
+    Inn,
     TownPatrol,
     Training,
     Dungeon,

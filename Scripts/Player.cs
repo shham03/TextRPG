@@ -4,9 +4,7 @@ using Newtonsoft.Json.Converters;
 [Serializable]
 public class Player : Character
 {
-    // 플레이어 정보
-    public int level { get; private set; }
-
+    
     [JsonConverter(typeof(StringEnumConverter))] // 이거 없으면 enum 이 숫자로 저장, 불러오기 되어서 적용이 안됨
     public Job job { get; set; }
 
@@ -47,6 +45,8 @@ public class Player : Character
     {
         job = (Job)_job;
         // 직업별 스탯 추가하고 설정하기
+        
+        
     }
 
     public override void ShowInfo(bool isClear = true)
@@ -98,9 +98,4 @@ public enum Job
     Artist,
     Breeder,
     Doctor,
-}
-
-public enum ActMode //?
-{
-    ChangeJob,
 }

@@ -11,4 +11,13 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="bin\Debug\net9.0\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="bin\Debug\net9.0\TextData\BaseDialogue.json" />
+    <None Include="bin\Debug\net9.0\TextData\NpcDialogue.json" />
+  </ItemGroup>
+
 </Project>

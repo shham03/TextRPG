@@ -27,14 +27,14 @@
     }
   ],
   "friends": null,
-  "name": "sura",
+  "name": "tnfk",
   "atk": 10,
   "def": 5,
   "maxHp": 100,
-  "maxStamina": 20,
   "hp": 100,
-  "stamina": 10,
+  "maxStamina": 20,
+  "stamina": 15,
   "exp": 0,
-  "fp": 0,
-  "gold": 1041
+  "fp": 20.0,
+  "gold": 55
 }
