@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using TextRPG.Scripts.Util;
 
 [Serializable]
 public class Player : Character
@@ -11,7 +12,7 @@ public class Player : Character
     // inventory 따로 만들어야될 때가 되면... 그 때 해...
     // 예를들면 NPC Character 도 아이템 들고 다닐 수도 있잖아... 그 때 분리해...
     public List<Item> inventory { get; private set; }
-    public List<Friend> friends { get; set; }
+    public List<Friend> friends { get; private set; }
 
     // 호감도 상승치
     public int friendlyAbility {get; private set;}
@@ -22,14 +23,15 @@ public class Player : Character
         gold = 1000;
 
         inventory = new List<Item>();
+        friends = new List<Friend>();
 
         // 기본템 맞춰놓기
         inventory.Add(new Armor("앞치마", "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.", 2));
         inventory.Add(new Potion("츄르", "누구나 좋아하는 간식. 내가 먹을 수는 없다.", 10));
         inventory.Add(new Weapon("다용도 가위", "이걸 어떻게 쓰는지는 내 몫이다.", 5));
 
-        fp = 20.0f;
-        friendlyAbility = 10;
+        fp = CharacterStat.defaultFp;
+        friendlyAbility = CharacterStat.defaultFriendlyAbility;;
     }
 
     public void SetJob(int _job)
@@ -103,12 +105,13 @@ public class Player : Character
     public bool Patting(Friend target)
     {
         float avgFp = (fp + target.fp) / 2;
+        avgFp += ((float)(target.maxHp - target.hp) / 2);
         
         switch (job)
         {
             case Job.Doctor:
                 target.Heal(level * 10);
-                Console.WriteLine($"닥터의 손길로 {target.name}의 체력이 회복 됩니다.");
+                Print.WriteLine($"닥터의 손길로 {target.name}의 체력이 회복 됩니다.");
                 InputAct.EnterKeyInput();
                 break;
         }
@@ -123,7 +126,101 @@ public class Player : Character
         return false;
     }
 
-    
+    public void AddFriend(Friend friend)
+    {
+        friends.Add(friend);
+        int friendGold = friend.gold;
+        AddGold(friendGold);
+        friend.AddGold(-friendGold);
+        
+        Console.Clear();
+        Print.ColorText($"{friend.name}", ConsoleColor.Green);
+        Console.Write("(이)가 ");
+        Print.ColorText(friendGold.ToString(),ConsoleColor.Yellow);
+        Console.Write("골드를 건넸다.");
+        InputAct.EnterKeyInput();
+        
+        Console.Clear();
+        int friendExp = friend.exp;
+        
+        Console.Write("경험치 ");
+        Print.ColorText($"{friendExp}",ConsoleColor.Green);
+        Console.Write("을(를) 얻었다.");
+
+        if (AddExp(friendExp))
+        {
+            Print.ColorText("레벨 @(이)가 되었다.", level.ToString(), ConsoleColor.Green);
+            InputAct.EnterKeyInput();
+        }
+        friend.AddExp(-friendExp);
+        InputAct.EnterKeyInput();
+    }
+
+    public void KillFriend(Friend friend)
+    {
+        Console.Clear();
+        Print.ColorText($"{friend.name}(이)가 떨어뜨린 ", ConsoleColor.Red);
+        Print.ColorText(friend.gold.ToString(),ConsoleColor.Yellow);
+        Console.Write("골드를 주웠다.");
+        AddGold(friend.gold);
+        InputAct.EnterKeyInput();
+        
+        Console.Clear();
+        Print.ColorText($"경험치 {friend.exp}",ConsoleColor.Green);
+        Console.Write("을(를) 얻었다.");
+        InputAct.EnterKeyInput();
+        if (AddExp(friend.exp))
+        {
+            Print.ColorText("레벨 @(이)가 되었다.", level.ToString(), ConsoleColor.Green);
+            InputAct.EnterKeyInput();
+        }
+        
+    }
+
+    public override void Dead()
+    {
+        if (friends.Count > 0)
+        {
+            Friend lossFriend = Util.RandomPick(friends);
+            Print.ColorText("@(이)가 떠났다.", lossFriend.name, ConsoleColor.Red);
+            
+            InputAct.EnterKeyInput();
+        }
+
+        if (friends.Count > 0)
+        {
+            Print.ColorText("@(이)가 당신을 안전한 곳으로 데리고 왔다.", Util.RandomPick(friends).name, ConsoleColor.Green);
+           
+        }
+        else
+        {
+            Print.WriteLine("행인이 당신을 당신을 안전한 곳으로 데리고 왔다.");
+        }
+        
+        InputAct.EnterKeyInput();
+
+
+        int lossExp = (int)(exp * 0.2f);
+        exp = exp - lossExp;
+        if (lossExp > 0)
+        {
+            Print.ColorText("경험치 @를 잃었다.",lossExp.ToString(), ConsoleColor.Red);
+            InputAct.EnterKeyInput();
+        }
+        
+        int lossGold = (int)(gold * 0.2f);
+        gold = gold - lossGold;
+        if (lossGold > 0)
+        {
+            Print.ColorText("@골드를 잃었다.", lossGold.ToString(), ConsoleColor.Red);
+            InputAct.EnterKeyInput();
+        }
+        
+        // 체력 회복
+        hp = maxHp;
+        
+        
+    }
 }
 
 public enum Job

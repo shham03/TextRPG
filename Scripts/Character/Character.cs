@@ -1,4 +1,14 @@
 using Newtonsoft.Json;
+public static class CharacterStat
+{
+    public const int defaultAtk = 10;
+    public const int defaultDef = 5;
+    public const int defaultMaxHp = 50;
+    public const int defaultMaxStamina = 20;
+    public const int defaultSpeed = 10;
+    public const float defaultFp = 20.0f;
+    public const int defaultFriendlyAbility = 10;
+}
 
 [Serializable]
 public class Character
@@ -41,13 +51,13 @@ public class Character
         name = _name;
         
         level = 1;
-        atk = 10;
-        def = 5;
+        atk = CharacterStat.defaultAtk;
+        def = CharacterStat.defaultDef;
+
+        speed = CharacterStat.defaultSpeed;
         
-        speed =10;
-        
-        maxHp = hp = 100;
-        maxStamina = stamina = 20;
+        maxHp = hp = CharacterStat.defaultMaxHp;
+        maxStamina = stamina = CharacterStat.defaultMaxStamina;
         
         exp = 0;
     }
@@ -68,6 +78,42 @@ public class Character
         gold = (gold += _gold) < 0 ? 0 : gold;
     }
 
+    public bool AddExp(int _exp)
+    {
+        exp += _exp;
+
+        int requireExp = level * 10;
+        
+        if(exp < requireExp)
+            return false;
+        else
+        {
+            while (exp>requireExp)
+            {
+                exp -= requireExp;
+                level++;
+                requireExp =  level * 10;
+
+            }
+            SetLevelupStat();
+            return true;
+        }
+    }
+
+    void SetLevelupStat()
+    {
+        atk = CharacterStat.defaultAtk + (int)(level * 0.2f);
+        def =  CharacterStat.defaultDef + (int)(level * 0.2f);
+        
+        maxHp = CharacterStat.defaultMaxHp + (level * 5);
+        hp = maxHp;
+        
+        speed = CharacterStat.defaultSpeed + (level - 1);
+        
+        maxStamina = CharacterStat.defaultMaxStamina + (level-1);
+        stamina = maxStamina;
+    }
+
     public void AddStamina(int _stamina)
     {
         stamina = int.Clamp(stamina += _stamina,0,maxStamina); 
@@ -75,6 +121,7 @@ public class Character
 
     public void Rest()
     {
+        hp = maxHp;
         stamina = maxStamina;
     }
     
@@ -85,7 +132,7 @@ public class Character
 
     public void Heal(int heal)
     {
-        hp = (hp += heal > maxHp ? maxHp : hp);
+        hp = (hp += heal) > maxHp ? maxHp : hp;
     }
 
     public bool isDead()
@@ -93,6 +140,11 @@ public class Character
         if (hp <= 0)
             return true;
         return false;
+    }
+
+    public virtual void Dead()
+    {
+        
     }
     
     // 내공격력 - 상대 방어력 만큼 데미지

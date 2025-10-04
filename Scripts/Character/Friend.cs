@@ -20,8 +20,11 @@ public class Friend : Character
         level = new Random().Next(_level - 5 < 1 ? 1 : _level - 5, level + 5);
         
         // 스탯 설정 // 일단 모두 레벨에 맞게 설정
-        exp = level * 10;
+        exp = level * new Random().Next(2, 5);
         maxHp = hp = level * 10;
+
+        atk = atk + (int)(level * 0.2f);
+        def =  1 + (int)(level * 0.2f);
 
         speed = level * 5;
         
@@ -39,7 +42,6 @@ public class Friend : Character
     public FriendAction GetAction()
     {
         // 나중에는 어떤 성향이냐에 따라 비율이 달라질 수 있게도 할 수 있어
-
         Random rnd = new Random();
         int actNum = rnd.Next(3);
         
@@ -48,7 +50,7 @@ public class Friend : Character
 
     public void Addlikeability(int _likeability)
     {
-        likeability = likeability += _likeability > 100? 100: likeability;
+        likeability = (likeability += _likeability) > 100? 100: likeability;
     }
 
     public bool isFriend()
@@ -71,10 +73,7 @@ public class Friend : Character
     }
     
     
-    
 }
-
-
 
 
 public enum FriendAction

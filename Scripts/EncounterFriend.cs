@@ -9,7 +9,7 @@ public static class EncounterFriend
         
         int dmg = 0;
         
-        // 여기 어떻게 범용성 있게 줄일지 고민
+        
         switch (action)
         {
             case PlayerAction.Attack:
@@ -99,7 +99,7 @@ public static class EncounterFriend
 
                     if (pattingResult)
                     {
-                        Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Patting"]);
+                        Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Patting"],ConsoleColor.Green);
                     }
                     else
                     {

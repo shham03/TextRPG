@@ -1,7 +1,4 @@
 {
-  "equippedWeapon": null,
-  "equippedArmor": null,
-  "equip": null,
   "equipWeapon": null,
   "equipArmor": null,
   "job": "Trainer",
@@ -25,18 +22,19 @@
       "infoMsg": "이걸 어떻게 쓰는지는 내 몫이다."
     }
   ],
-  "friends": null,
+  "friends": [],
   "friendlyAbility": 10,
   "name": "sura",
   "atk": 10,
   "def": 5,
   "speed": 10,
-  "maxHp": 100,
-  "hp": 100,
+  "maxHp": 50,
+  "hp": 50,
   "maxStamina": 20,
   "stamina": 20,
   "level": 1,
   "exp": 0,
   "fp": 40.0,
-  "gold": 1000
+  "gold": 1000,
+  "equip": null
 }

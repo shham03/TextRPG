@@ -217,6 +217,25 @@
             Console.WriteLine();
     }
 
+    public static void ColorText(string text, string colorText, ConsoleColor color, bool isClear=true, bool lineBreak = true)
+    {
+        string[] split = text.Split('@');
+
+        if(split.Length < 2)
+            return;
+        
+        if (isClear)
+            Console.Clear();
+        
+        Console.Write(split[0]);
+        ColorText(colorText, color);
+        Console.Write(split[1]);
+        
+        if(lineBreak)
+            Console.WriteLine();
+        
+    }
+
     // 타이틀 출력
     public static void Title()
     {
@@ -320,7 +339,7 @@
         doubleLine();
 
         Console.WriteLine(PaddingRight("이름", 10) + $": [{player.name}]");
-        Console.WriteLine(PaddingRight("레벨",10) + $": {player.level}");
+        Console.WriteLine(PaddingRight("레벨",10) + $": {player.level} ({player.exp} / {player.level *10})");
         
         Console.WriteLine(PaddingRight("직업", 10) + $": {player.job.ToString()}");
         SingleLine();
@@ -370,11 +389,9 @@
 
     public static void Damage(Character attacker, Character defender, int damage)
     {
-        Console.Clear();
-        Console.Write($"{attacker.name}(이)는");
-        ColorText($"{defender.name}(이)에게 {damage}", ConsoleColor.DarkRed);
-        Console.Write("의 데미지를 주었다.");
-        
+        ColorText("@(이)가",attacker.name,ConsoleColor.DarkRed,true,false);
+        ColorText("@에게",defender.name,ConsoleColor.DarkRed,false,false);
+        ColorText("@의 데미지!", damage.ToString(), ConsoleColor.Red, false);
     }
 
     public static void WriteLine(string text, bool isClear = true)
@@ -419,14 +436,14 @@
         Print.OutputDialogue(name, dialogues[rnd.Next(dialogues.Count)]);
     }
 
-    public static void OutputRandomDialogueOnceSubject(string subject, List<string> dialogues)
+    public static void OutputRandomDialogueOnceSubject(string subject, List<string> dialogues, ConsoleColor color = ConsoleColor.DarkRed)
     {
         Console.Clear();
         
         Random rnd = new Random();
-        string totalText = subject;
-        totalText += dialogues[rnd.Next(dialogues.Count)];
         
-        Console.WriteLine(totalText);
+        ColorText(subject, color);
+        Console.Write(dialogues[rnd.Next(dialogues.Count)]);
+        Console.WriteLine();
     }
 }

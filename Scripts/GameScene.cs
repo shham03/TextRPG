@@ -109,17 +109,15 @@ public static class GameScene
         {
             Console.Clear();
             Print.ColorText("너무 힘들어서 갈 수가 없다.", ConsoleColor.Red, true);
-            Console.Write("현재 스테미나 : ");
-            Print.ColorText($"{game.player.stamina}", ConsoleColor.Yellow);
+            Print.ColorText("현재 스테미나 : @", game.player.stamina.ToString(), ConsoleColor.Yellow, false);
             InputAct.EnterKeyInput();
             return;
         }
 
         Console.Clear();
-        Console.Write("스태미나가 ");
-        Print.ColorText("5",ConsoleColor.Yellow);
-        Console.Write(" 감소합니다.");
-        game.player.AddStamina(-5);
+        int lossStamina = 5;
+        Print.ColorText("스테미나가 @ 감소합니다.", lossStamina.ToString(), ConsoleColor.Yellow);
+        game.player.AddStamina(-lossStamina);
         
         InputAct.EnterKeyInput();
         
@@ -138,10 +136,8 @@ public static class GameScene
             textSequenceIdx = rnd.Next(exploreString["Gold"].Count);
             OutputDioalogueSequence(exploreString["Gold"][textSequenceIdx]);
             
-            Console.Clear();
             int gold = rnd.Next(20, 101);
-            Print.ColorText(gold.ToString(),ConsoleColor.Yellow);
-            Print.WriteLine("골드를 주웠다.",false);
+            Print.ColorText("@골드를 주웠다.", gold.ToString(), ConsoleColor.Yellow, true);
             
             game.player.AddGold(gold);
             
@@ -175,9 +171,8 @@ public static class GameScene
     {
         Friend friend = FriendList.MakeFriend(game.player.level);
         
-        Console.Clear();
-        Print.ColorText(friend.name,ConsoleColor.Red);
-        Console.Write("(이)가 나타났다!");
+        Print.ColorText("@(이)가 나타났다!",friend.name, ConsoleColor.Red,true);
+        
         InputAct.EnterKeyInput();
 
         var friendDialogue = TextData.BaseTable.friend;
@@ -185,21 +180,19 @@ public static class GameScene
         
         while (true)
         {
-            Console.Clear();
-            Print.ColorText($"{friend.name}",ConsoleColor.Red);
             string freindIdleText = friendDialogue["IdleDefault"][new Random().Next(friendDialogue["IdleDefault"].Count)];
-            Print.WriteLine(freindIdleText,false);
-            
+            Print.ColorText("@"+freindIdleText,friend.name,ConsoleColor.Red);
+       
             friend.ShowInfoInEncounter();
             game.player.ShowInfoInEncounter();
             
             // player 행동 선택
             PlayerAction selectedPlayerAction =  InputAct.InputAction(GameSceneType.Encounter);
-            //FriendAction friendAction = encounterFriend.GetAction();
-
+            
             if (PlayerAction.Run == selectedPlayerAction)
             {
-                // 도망
+                Print.WriteLine("당신은 헐레벌떡 도망쳤다.");
+                InputAct.EnterKeyInput();
                 break;
             }
             
@@ -207,22 +200,33 @@ public static class GameScene
 
             if (game.player.isDead())
             {
-                Print.WriteLine("내가 죽어따");
+                Print.ColorText("[@](이)는 눈앞이 깜깜해졌다!",game.player.name,ConsoleColor.Red);
+                InputAct.EnterKeyInput();
+                
+                game.player.Dead();
+                // 죽으면 친구, 골드 랜덤 잃기
                 InputAct.EnterKeyInput();
                 break;
             }
-            else if (friend.isDead())
+            
+            if (friend.isDead())
             {
-                Print.WriteLine("친구가 죽어따");
+                Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Die"]);
                 InputAct.EnterKeyInput();
+                
+                game.player.KillFriend(friend);
                 break;
             }
             else if (friend.isFriend())
             {
-                Print.WriteLine("친구가 돼따");
+                Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Befriend"],ConsoleColor.Green);
                 InputAct.EnterKeyInput();
+                
+                // 친구 넣기
+                game.player.AddFriend(friend);
                 break;
             }
+            
         }
 
     }
@@ -375,13 +379,15 @@ public static class GameScene
             game.player.AddGold(-100);
             Print.OutputRandomDialogueOnce(innNpcName,innDialogue[innNpcName]["Buy"]);
             InputAct.EnterKeyInput();
+
+            int lossGold = 100;
             
-            Print.WriteLine("100골드를 지불했다.");
-            Print.WriteLine($"남은 골드 : {game.player.gold}");
+            Print.ColorText("@골드를 지불했다.", lossGold.ToString(), ConsoleColor.DarkYellow,true,true);
+            Print.ColorText("남은 골드 : @", game.player.gold.ToString(), ConsoleColor.Yellow, false);
             InputAct.EnterKeyInput();
             
-            Console.Clear();
-            Print.ColorText("스태미나가 모두 회복 되었다.",ConsoleColor.Yellow,true);
+            Print.ColorText("@가 모두 회복 되었다.","스테미나", ConsoleColor.Yellow);
+            
             InputAct.EnterKeyInput();
             
         }
@@ -524,7 +530,6 @@ public static class GameScene
         }
 
         player.SetJob(selectJob);
-
 
         OutputDioalogueSequence( createPlayer["Farewell"]);
         
