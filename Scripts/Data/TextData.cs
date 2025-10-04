@@ -96,7 +96,9 @@ public class BaseDialogueTable
     
     public Dictionary<string, List<List<string>>> randomExplore { get; set; }
     
-    public List<List<String>> encounter { get; set; }
+    public List<List<String>> encounterIntro { get; set; }
+    
+    public Dictionary<string,List<string>> friend { get; set; }
     
 }
 

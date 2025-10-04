@@ -1,6 +1,6 @@
 ﻿using System.Drawing;
 
-public static class GameSceneAct
+public static class GameScene
 {
     public static void RunAction(PlayerAction playerAction, Game game)
     {
@@ -73,18 +73,18 @@ public static class GameSceneAct
 
     // 위 함수와 역할은 같지만,
     // Encounter 처럼 플레이어 선택이 아니지만 발생하는 것들을 뿌려줄 수 있음.
-    public static void RunAction(GameScene gameScene, Game game)
+    public static void RunAction(GameSceneType gameSceneType, Game game)
     {
-        switch (gameScene)
+        switch (gameSceneType)
         {
-            case GameScene.Encounter:
+            case GameSceneType.Encounter:
                 EncounterScene(game);
                 break;
         }
     }
     
         
-    static void CommonSceneRoutine(GameScene scene, Game game, Action action)
+    static void CommonSceneRoutine(GameSceneType sceneType, Game game, Action action)
     {
         while (true)
         {
@@ -93,7 +93,7 @@ public static class GameSceneAct
             // Scene 마다 해야하는 동작이 담김
             action.Invoke();
         
-            PlayerAction selectedPlayerAction =  Act.InputAction(scene);
+            PlayerAction selectedPlayerAction =  InputAct.InputAction(sceneType);
 
             if (selectedPlayerAction == PlayerAction.PrevScene)
                 break;
@@ -102,7 +102,7 @@ public static class GameSceneAct
         }
     }
     
-    // 랜덤 모험 Scene
+    // 랜덤 모험 Scene (나만의 길)
     static void RandomExploreScene(Game game)
     {
         if (game.player.stamina < 5)
@@ -111,7 +111,7 @@ public static class GameSceneAct
             Print.ColorText("너무 힘들어서 갈 수가 없다.", ConsoleColor.Red, true);
             Console.Write("현재 스테미나 : ");
             Print.ColorText($"{game.player.stamina}", ConsoleColor.Yellow);
-            Act.EnterKeyInput();
+            InputAct.EnterKeyInput();
             return;
         }
 
@@ -121,7 +121,7 @@ public static class GameSceneAct
         Console.Write(" 감소합니다.");
         game.player.AddStamina(-5);
         
-        Act.EnterKeyInput();
+        InputAct.EnterKeyInput();
         
         Dictionary<string, List<List<string>>> exploreString = TextData.BaseTable.randomExplore;
         
@@ -141,19 +141,19 @@ public static class GameSceneAct
             Console.Clear();
             int gold = rnd.Next(20, 101);
             Print.ColorText(gold.ToString(),ConsoleColor.Yellow);
-            Console.WriteLine("골드를 주웠다.");
+            Print.WriteLine("골드를 주웠다.",false);
             
             game.player.AddGold(gold);
             
-            Act.EnterKeyInput();
+            InputAct.EnterKeyInput();
         }
         //친구 만나기
         else if (result >= 30)
         {
-            List<List<string>> encounterString = TextData.BaseTable.encounter;
+            List<List<string>> encounterString = TextData.BaseTable.encounterIntro;
             textSequenceIdx = rnd.Next(encounterString.Count);
             OutputDioalogueSequence(encounterString[textSequenceIdx]);
-            RunAction(GameScene.Encounter, game);
+            RunAction(GameSceneType.Encounter, game);
         }
         // 아무 일도 없기
         else
@@ -161,10 +161,9 @@ public static class GameSceneAct
             textSequenceIdx = rnd.Next(exploreString["Fail"].Count);
             OutputDioalogueSequence(exploreString["Fail"][textSequenceIdx]);
             
-            Console.Clear();
-            Console.WriteLine("터덜터덜 돌아왔다.");
+            Print.WriteLine("터덜터덜 돌아왔다.");
             
-            Act.EnterKeyInput();
+            InputAct.EnterKeyInput();
         }
         
         
@@ -174,23 +173,56 @@ public static class GameSceneAct
     // 친구(몬스터) 조우 Scene
     static void EncounterScene(Game game)
     {
-        Friend encounterFriend = FriendList.MakeFriend(game.player.level);
+        Friend friend = FriendList.MakeFriend(game.player.level);
         
         Console.Clear();
-        Print.ColorText(encounterFriend.name,ConsoleColor.Red);
+        Print.ColorText(friend.name,ConsoleColor.Red);
         Console.Write("(이)가 나타났다!");
-        Act.EnterKeyInput();
+        InputAct.EnterKeyInput();
 
+        var friendDialogue = TextData.BaseTable.friend;
+        
+        
         while (true)
         {
             Console.Clear();
-            Print.ColorText($"👁️{encounterFriend.name}",ConsoleColor.Red);
-            Console.Write("(이)가 당신을 주시하고 있다.");
-            // Scene 마다 해야하는 동작이 담김
-        
-            PlayerAction selectedPlayerAction =  Act.InputAction(GameScene.Encounter);
-
+            Print.ColorText($"{friend.name}",ConsoleColor.Red);
+            string freindIdleText = friendDialogue["IdleDefault"][new Random().Next(friendDialogue["IdleDefault"].Count)];
+            Print.WriteLine(freindIdleText,false);
             
+            friend.ShowInfoInEncounter();
+            game.player.ShowInfoInEncounter();
+            
+            // player 행동 선택
+            PlayerAction selectedPlayerAction =  InputAct.InputAction(GameSceneType.Encounter);
+            //FriendAction friendAction = encounterFriend.GetAction();
+
+            if (PlayerAction.Run == selectedPlayerAction)
+            {
+                // 도망
+                break;
+            }
+            
+            EncounterFriend.Interaction(game,friend, selectedPlayerAction);
+
+            if (game.player.isDead())
+            {
+                Print.WriteLine("내가 죽어따");
+                InputAct.EnterKeyInput();
+                break;
+            }
+            else if (friend.isDead())
+            {
+                Print.WriteLine("친구가 죽어따");
+                InputAct.EnterKeyInput();
+                break;
+            }
+            else if (friend.isFriend())
+            {
+                Print.WriteLine("친구가 돼따");
+                InputAct.EnterKeyInput();
+                break;
+            }
         }
 
     }
@@ -198,7 +230,7 @@ public static class GameSceneAct
 
     
     // PlayerAction 을 반환하는  
-    static PlayerAction CommonSceneRoutine(GameScene scene, Action action)
+    static PlayerAction CommonSceneRoutine(GameSceneType sceneType, Action action)
     {
         PlayerAction selectedPlayerAction = PlayerAction.None;
         while (selectedPlayerAction == PlayerAction.None)
@@ -208,7 +240,7 @@ public static class GameSceneAct
             // Scene 마다 해야하는 동작이 담김
             action.Invoke();
         
-            selectedPlayerAction =  Act.InputAction(scene);
+            selectedPlayerAction =  InputAct.InputAction(sceneType);
         }
         return selectedPlayerAction;
     }
@@ -216,7 +248,7 @@ public static class GameSceneAct
     // 정보 확인 Scene
     static void ShowInfoScene(Game game)
     {  
-        CommonSceneRoutine(GameScene.PlayerInfo,game,
+        CommonSceneRoutine(GameSceneType.PlayerInfo,game,
             ()=> {
                 game.player.ShowInfo();
             });
@@ -226,7 +258,7 @@ public static class GameSceneAct
     // RunAction 을 타고 들어온 인벤토리 Scene 
     static void InventoryScene(Game game)
     {
-        CommonSceneRoutine(GameScene.Inventory,game,
+        CommonSceneRoutine(GameSceneType.Inventory,game,
             ()=> {
                 game.player.ShowInventory();
             });
@@ -245,7 +277,7 @@ public static class GameSceneAct
             Print.ItemListWithEquipment(player);
             Print.EquipInput();
 
-            inputKey = Act.GetInputKeyWithEnter();
+            inputKey = InputAct.GetInputKeyWithEnter();
 
             if (inputKey == 0)
                 break;
@@ -275,7 +307,7 @@ public static class GameSceneAct
     // 이동 Scene
     static void SelectPlaceScene(Game game)
     {
-        CommonSceneRoutine(GameScene.SelectPlace,game,
+        CommonSceneRoutine(GameSceneType.SelectPlace,game,
             ()=> {
                 // 행동 선택만 하는 Scene이라 뭐 없음..
             });
@@ -284,7 +316,7 @@ public static class GameSceneAct
     // 마을 Scene
     static void TownScene(Game game)
     {
-        CommonSceneRoutine(GameScene.Town,game,
+        CommonSceneRoutine(GameSceneType.Town,game,
             ()=> {
                 Print.Town();
             });
@@ -304,7 +336,7 @@ public static class GameSceneAct
         
         while (true)
         {
-            PlayerAction playerAction = CommonSceneRoutine(GameScene.Inn,
+            PlayerAction playerAction = CommonSceneRoutine(GameSceneType.Inn,
                 ()=>
                 {
                     scriptIdx = rnd.Next(innDialogue[innNpcName]["Enter"].Count);
@@ -320,7 +352,8 @@ public static class GameSceneAct
                     RunAction(playerAction, game);
                     break;
                 case PlayerAction.Talk:
-                    OutputRandomDialogueOnce(innNpcName,innDialogue[innNpcName]["Talk"]);
+                    Print.OutputRandomDialogueOnce(innNpcName,innDialogue[innNpcName]["Talk"]);
+                    InputAct.EnterKeyInput();
                     break;
             }
             
@@ -340,30 +373,30 @@ public static class GameSceneAct
         {
             game.player.Rest();
             game.player.AddGold(-100);
-            OutputRandomDialogueOnce(innNpcName,innDialogue[innNpcName]["Buy"]);
+            Print.OutputRandomDialogueOnce(innNpcName,innDialogue[innNpcName]["Buy"]);
+            InputAct.EnterKeyInput();
             
-            Console.Clear();
-            Console.WriteLine("100골드를 지불했다.");
-            Console.WriteLine($"남은 골드 : {game.player.gold}");
-            Act.EnterKeyInput();
+            Print.WriteLine("100골드를 지불했다.");
+            Print.WriteLine($"남은 골드 : {game.player.gold}");
+            InputAct.EnterKeyInput();
             
             Console.Clear();
             Print.ColorText("스태미나가 모두 회복 되었다.",ConsoleColor.Yellow,true);
-            Act.EnterKeyInput();
+            InputAct.EnterKeyInput();
             
         }
         else
         {
-            OutputRandomDialogueOnce(innNpcName,innDialogue[innNpcName]["FailBuying"]);
+            Print.OutputRandomDialogueOnce(innNpcName,innDialogue[innNpcName]["FailBuying"]);
+            InputAct.EnterKeyInput();
         }
     }
     
     // 상점 Scene
     static void ShopScene(Game game)
     {
-        Console.Clear();
-        Console.WriteLine("상점이 아직 공사중이다.");
-        Act.EnterKeyInput();
+        Print.WriteLine("상점이 아직 공사중이다.");
+        InputAct.EnterKeyInput();
     }
     
     
@@ -373,9 +406,8 @@ public static class GameSceneAct
     {
         for (int i = 0; i < dialogues.Count; ++i)
         {
-            Console.Clear();
             Print.OutputDialogue(dialogues[i]);
-            Act.EnterKeyInput();
+            InputAct.EnterKeyInput();
         }
     }
     
@@ -384,27 +416,12 @@ public static class GameSceneAct
     {
         for (int i = 0; i < dialogues.Count; ++i)
         {
-            Console.Clear();
             Print.OutputDialogue(name, dialogues[i]);
-            Act.EnterKeyInput();
+            InputAct.EnterKeyInput();
         }
     }
 
-    public static void OutputRandomDialogueOnce(List<string> dialogues)
-    {
-        Random rnd = new Random();
-        Console.Clear();
-        Print.OutputDialogue(dialogues[rnd.Next(dialogues.Count)]);
-        Act.EnterKeyInput();
-    }
-    
-    static void OutputRandomDialogueOnce(string name, List<string> dialogues)
-    {
-        Random rnd = new Random();
-        Console.Clear();
-        Print.OutputDialogue(name, dialogues[rnd.Next(dialogues.Count)]);
-        Act.EnterKeyInput();
-    }
+
     
     
     // 저장
@@ -412,7 +429,7 @@ public static class GameSceneAct
     {
         game.SaveGame();
         Print.ColorText("\n저장완료💾", ConsoleColor.Green, true);
-        Act.EnterKeyInput();
+        InputAct.EnterKeyInput();
         Console.Clear();
     }
 
@@ -421,7 +438,7 @@ public static class GameSceneAct
     {
         game.LoadGame();
         Print.ColorText($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, true);
-        Act.EnterKeyInput();
+        InputAct.EnterKeyInput();
         Console.Clear();
     }
     
@@ -446,7 +463,7 @@ public static class GameSceneAct
             if (name.Length == 0)
             {
                 Console.WriteLine(createPlayer["WrongName"][new Random().Next(createPlayer["WrongName"].Count)]);
-                Act.EnterKeyInput();
+                InputAct.EnterKeyInput();
             }
             else
             {
@@ -471,7 +488,7 @@ public static class GameSceneAct
             Print.ColorText("> 원하는 직업의 번호를 입력해 주세요.", ConsoleColor.DarkGray);
             Print.AbleInputMenu(jobName);
 
-            int inputKey = Act.GetInputKey();
+            int inputKey = InputAct.GetInputKey();
             selectJob = inputKey;
 
             if (inputKey >= 1 && inputKey <= 4)
@@ -485,7 +502,7 @@ public static class GameSceneAct
 
                 while (true)
                 {
-                    inputKey = Act.GetInputKey();
+                    inputKey = InputAct.GetInputKey();
                     if (inputKey == 1 || inputKey == 2)
                     {
                         break;
@@ -502,6 +519,7 @@ public static class GameSceneAct
             else
             {
                 Print.WrongNumKey(jobName.Length);
+                
             }
         }
 

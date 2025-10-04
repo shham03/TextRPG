@@ -4,7 +4,6 @@
   "equip": null,
   "equipWeapon": null,
   "equipArmor": null,
-  "level": 1,
   "job": "Trainer",
   "inventory": [
     {
@@ -27,14 +26,17 @@
     }
   ],
   "friends": null,
-  "name": "tnfk",
+  "friendlyAbility": 10,
+  "name": "sura",
   "atk": 10,
   "def": 5,
+  "speed": 10,
   "maxHp": 100,
   "hp": 100,
   "maxStamina": 20,
-  "stamina": 15,
+  "stamina": 20,
+  "level": 1,
   "exp": 0,
-  "fp": 20.0,
-  "gold": 55
+  "fp": 40.0,
+  "gold": 1000
 }

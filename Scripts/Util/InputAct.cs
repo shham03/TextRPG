@@ -1,6 +1,6 @@
 ﻿// player 가 하는 action 제어 class
 
-public static class Act
+public static class InputAct
 {
     // 숫자 키 Input 확인
     public static int GetInputKey()
@@ -21,6 +21,7 @@ public static class Act
             Print.WrongKey();
             
         }
+
         return inputKeyNum;
     }
 
@@ -42,14 +43,14 @@ public static class Act
     }
     
     // 플레이어가 선택한 Action으로 Input 받기
-    public static PlayerAction InputAction(GameScene gameScene)
+    public static PlayerAction InputAction(GameSceneType gameSceneType)
     {
         PlayerAction playerAction = PlayerAction.None;
 
         do
         {
             // 현재 가능한 행동들
-            List<PlayerAction> ableActions = GetAbleInputMenu(gameScene);
+            List<PlayerAction> ableActions = GetAbleInputMenu(gameSceneType);
             Print.AbleInputMenu(ableActions);
             
             // 키 받기
@@ -71,17 +72,17 @@ public static class Act
     }
     
     // 현재 가능한 input menu list
-    static List<PlayerAction> GetAbleInputMenu(GameScene nowScene)
+    static List<PlayerAction> GetAbleInputMenu(GameSceneType nowSceneType)
     {   
         List<PlayerAction> ableInput = new List<PlayerAction>();
-        switch (nowScene)
+        switch (nowSceneType)
         {
-            case GameScene.Title:
+            case GameSceneType.Title:
                 ableInput.Add(PlayerAction.NewGame);
                 ableInput.Add(PlayerAction.Load);
                 break;
             
-            case GameScene.Base:
+            case GameSceneType.Base:
                 ableInput.Add(PlayerAction.ShowPlayerInfo);
                 ableInput.Add(PlayerAction.ShowInventory);
                 ableInput.Add(PlayerAction.SelectPlace);
@@ -89,37 +90,37 @@ public static class Act
                 ableInput.Add(PlayerAction.Save);
                 break;
             
-            case GameScene.Inventory:
+            case GameSceneType.Inventory:
                 ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.Equip);
                 
                 break;
-            case GameScene.PlayerInfo:
+            case GameSceneType.PlayerInfo:
                 ableInput.Add(PlayerAction.PrevScene);
                 break;
             
-            case GameScene.Encounter:
+            case GameSceneType.Encounter:
                 ableInput.Add(PlayerAction.Attack);
-                ableInput.Add(PlayerAction.Deffence);
+                ableInput.Add(PlayerAction.Defence);
                 ableInput.Add(PlayerAction.Patting);
                 ableInput.Add(PlayerAction.Run);
                 break;
             
-            case GameScene.SelectPlace:
+            case GameSceneType.SelectPlace:
                 ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.Town);
                 ableInput.Add(PlayerAction.RandomExplore);
                 ableInput.Add(PlayerAction.Dungeon);
                 break; 
             
-            case GameScene.Town:
+            case GameSceneType.Town:
                 ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.TownPatrol);
                 ableInput.Add(PlayerAction.Shop);
                 ableInput.Add(PlayerAction.Inn);
                 break;
             
-            case GameScene.Inn:
+            case GameSceneType.Inn:
                 ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.Rest);
                 ableInput.Add(PlayerAction.Talk);
@@ -157,7 +158,7 @@ public enum PlayerAction
     PrevScene,
     
     Attack,
-    Deffence,
+    Defence,
     Patting,    // 몬스터 쓰담쓰담 
     Run, 
     Equip,
@@ -187,7 +188,7 @@ public enum PlayerAction
 
 
 // GameScene 들
-public enum GameScene
+public enum GameSceneType
 {
     Title,
     Base, // 게임 시작 후 최상위 상황

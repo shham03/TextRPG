@@ -7,8 +7,8 @@ public class Game
 {
     public Player player;
     
-    // 현재 게임 상태
-    public GameScene nowGameScene = GameScene.Base;
+    // 현재 게임 Scene 
+    public GameSceneType NowGameSceneType = GameSceneType.Base;
     
     
     
@@ -17,7 +17,7 @@ public class Game
         // 텍스트데이터 로드
         TextData.LoadTextData();
         
-        nowGameScene = GameScene.Title;
+        NowGameSceneType = GameSceneType.Title;
         
     }
     
@@ -66,18 +66,18 @@ public class Game
     {
         // 타이틀부터 시작
         Print.Title();
-        nowGameScene = GameScene.Title;
+        NowGameSceneType = GameSceneType.Title;
         
         while (true)
         {
             // 현재 가능한 입력
-            PlayerAction playerAction = Act.InputAction(nowGameScene);
+            PlayerAction playerAction = InputAct.InputAction(NowGameSceneType);
             
             // 재귀함수 Scene 이동
             // 이전으로 다 돌아오게 되면 반복문 돌아서 제일 첫 화면으로 돌아옴
-            GameSceneAct.RunAction(playerAction, this);
+            GameScene.RunAction(playerAction, this);
 
-            nowGameScene = GameScene.Base;
+            NowGameSceneType = GameSceneType.Base;
             Print.BaseScene();
         }
     }

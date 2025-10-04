@@ -84,7 +84,7 @@
 
                 string nextInfo = "";
 
-                if (player.inventory[i] == player.equippedArmor || player.inventory[i] == player.equippedWeapon)
+                if (player.inventory[i] == player.equipArmor || player.inventory[i] == player.equipWeapon)
                     nextInfo += "[E]";
 
                 itemInfo += PaddingRight(nextInfo + player.inventory[i].name, 16);
@@ -140,17 +140,17 @@
     // 선택 불가능한 숫자 입력
     public static void WrongNumKey(int maxNum)
     {
-        string wrongString = "";
+        Console.WriteLine();
         if (maxNum == 1)
         {
-            wrongString += "1번을 입력해 주세요.";
+            ColorText("1", ConsoleColor.Red);
         }
         else
         {
-            wrongString += $"1~{maxNum}번을 입력해 주세요.";
+            ColorText($"1~{maxNum}", ConsoleColor.Red);
         }
 
-        Console.WriteLine($"\n{wrongString}");
+        Console.Write("번을 입력해 주세요.\n");
     }
 
     // 숫자키가 입력되지 않았을 경우
@@ -249,7 +249,7 @@
     }
 
     // TextData 의 스크립트 출력
-    public static void OutputDialogue(string text, int? gold = null, bool clear = true)
+    public static void OutputDialogue(string text, int? num = null, bool clear = true)
     {
         if (clear)
             Console.Clear();
@@ -257,8 +257,8 @@
         // 플레이어 이름 들어가야 하는 부분이면 교체
         text = text.Replace("#", playerName);
         
-        // 상점 주인들은 골드를 출력해야할 때가 있음.
-        text = gold.HasValue ? text.Replace("@", gold.Value.ToString()) : text;
+        // 골드나 데미지같은 숫자 출력 필요 시
+        text = num.HasValue ? text.Replace("@", num.Value.ToString()) : text;
         
         string[] splitText = text.Split(new char[] { '[', ']' });
 
@@ -296,7 +296,7 @@
     }
 
 
-    public static void ChatracterShowInfo(Character character, bool isClear = true)
+    public static void CharacterShowInfo(Character character, bool isClear = true)
     {
         if (isClear)
             Console.Clear();
@@ -308,33 +308,81 @@
         }
 
         doubleLine();
-        Console.WriteLine($"이름 : {character.name}");
-        Console.WriteLine($"체력 : {character.hp} / {character.maxHp}");
-        Console.WriteLine($"공격력 : {character.atk}");
-        Console.WriteLine($"방어력 : {character.def}");
+        Console.WriteLine(PaddingRight("이름", 10) + $": [{character.name}]");
+        Console.WriteLine(PaddingRight("체력", 10) + $": {character.hp} / {character.maxHp}");
+        Console.WriteLine(PaddingRight("공격력", 10) + $": {character.atk}");
+        Console.WriteLine(PaddingRight("방어력", 10) + $": {character.def}");
         doubleLine();
     }
 
     static void PlayerShowInfo(Player player)
     {
         doubleLine();
-        Console.WriteLine($"이름 : {player.name}");
-        Console.WriteLine($"레벨 : {player.level}");
-        Console.WriteLine($"직업 : {player.job.ToString()}");
+
+        Console.WriteLine(PaddingRight("이름", 10) + $": [{player.name}]");
+        Console.WriteLine(PaddingRight("레벨",10) + $": {player.level}");
+        
+        Console.WriteLine(PaddingRight("직업", 10) + $": {player.job.ToString()}");
         SingleLine();
-        Console.WriteLine($"체력 : {player.hp} / {player.maxHp} ");
-        Console.WriteLine($"스테미나 : {player.stamina} / {player.maxStamina}");
-        Console.WriteLine($"친화력 : {player.fp}%");
-        Console.Write($"공격력 : {player.atk}");
-        if (player.equippedWeapon != null)
-            Console.Write($" + ({player.equippedWeapon.atk})");
-        Console.Write($"\n방어력 : {player.def}");
-        if (player.equippedArmor != null)
-            Console.Write($" + ({player.equippedArmor.def})");
+        Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
+        Console.WriteLine(PaddingRight("스테미나", 10) + $": {player.stamina} / {player.maxStamina}");
+        Console.WriteLine(PaddingRight("친화율", 10) + $": {player.fp}%");
+        Console.WriteLine(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
+
+        Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
+        if (player.equipWeapon != null)
+            Console.Write($" + ({player.equipWeapon.atk})");
+        
         Console.WriteLine();
+        Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
+        if (player.equipArmor != null)
+            Console.Write($" + ({player.equipArmor.def})");
+
+        Console.WriteLine();
+        Console.WriteLine(PaddingRight("속도", 10) + $": {player.speed}");
+        
         doubleLine();
     }
 
+    public static void PlayerInfoEncounter(Player player)
+    {
+        Console.WriteLine( $"[{player.name}]");
+        Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
+        Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
+        if (player.equipWeapon != null)
+            Console.Write($" + ({player.equipWeapon.atk})");
+        Console.WriteLine();
+        Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
+        if (player.equipArmor != null)
+            Console.Write($" + ({player.equipArmor.def})");
+    }
+
+    public static void FriendInfoEncounter(Friend firend)
+    {
+        doubleLine();
+        Console.WriteLine( $"[{firend.name}]");
+        Console.WriteLine(PaddingRight("체력", 10) + $": {firend.hp} / {firend.maxHp}");
+        Console.WriteLine(PaddingRight("공격력", 10) + $": {firend.atk}");
+        Console.WriteLine(PaddingRight("방어력", 10) + $": {firend.def}");
+        Console.WriteLine(PaddingRight("호감도", 10) + $": {firend.likeability}");
+        doubleLine();
+    }
+
+    public static void Damage(Character attacker, Character defender, int damage)
+    {
+        Console.Clear();
+        Console.Write($"{attacker.name}(이)는");
+        ColorText($"{defender.name}(이)에게 {damage}", ConsoleColor.DarkRed);
+        Console.Write("의 데미지를 주었다.");
+        
+    }
+
+    public static void WriteLine(string text, bool isClear = true)
+    {
+        if(isClear)
+            Console.Clear();
+        Console.WriteLine(text);
+    }
 
     public static void Town()
     {
@@ -357,5 +405,28 @@
     static void doubleLine()
     {
         Console.WriteLine("============================================================");
+    }
+    
+    public static void OutputRandomDialogueOnce(List<string> dialogues)
+    {
+        Random rnd = new Random();
+        Print.OutputDialogue(dialogues[rnd.Next(dialogues.Count)]);
+    }
+    
+    public static void OutputRandomDialogueOnce(string name, List<string> dialogues)
+    {
+        Random rnd = new Random();
+        Print.OutputDialogue(name, dialogues[rnd.Next(dialogues.Count)]);
+    }
+
+    public static void OutputRandomDialogueOnceSubject(string subject, List<string> dialogues)
+    {
+        Console.Clear();
+        
+        Random rnd = new Random();
+        string totalText = subject;
+        totalText += dialogues[rnd.Next(dialogues.Count)];
+        
+        Console.WriteLine(totalText);
     }
 }

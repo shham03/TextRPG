@@ -13,23 +13,11 @@ public class Player : Character
     public List<Item> inventory { get; private set; }
     public List<Friend> friends { get; set; }
 
-    // 장비도 클래스나 구조체나 필요한 형식으로 만들어 두기
-    public Weapon equippedWeapon;
-    public Armor equippedArmor;
+    // 호감도 상승치
+    public int friendlyAbility {get; private set;}
 
-    public Player() : base()
+   public Player(string _name) : base(_name)
     {
-        level = 1;
-        job = Job.None;
-        gold = 1000;
-
-        inventory = new List<Item>();
-    }
-
-    public Player(string _name, int _atk = 10, int _def = 5, int _hp = 100)
-        : base(_name, _atk, _def, _hp)
-    {
-        level = 1;
         job = Job.None;
         gold = 1000;
 
@@ -39,19 +27,41 @@ public class Player : Character
         inventory.Add(new Armor("앞치마", "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.", 2));
         inventory.Add(new Potion("츄르", "누구나 좋아하는 간식. 내가 먹을 수는 없다.", 10));
         inventory.Add(new Weapon("다용도 가위", "이걸 어떻게 쓰는지는 내 몫이다.", 5));
+
+        fp = 20.0f;
+        friendlyAbility = 10;
     }
 
     public void SetJob(int _job)
     {
         job = (Job)_job;
         // 직업별 스탯 추가하고 설정하기
-        
+
+        switch (job)
+        {
+            case Job.Trainer:
+                fp = fp * 2.0f;
+                break;
+            
+            case Job.Artist:
+                friendlyAbility = friendlyAbility * 2;
+                break;
+            
+            case Job.Doctor:
+                break;
+            
+        }
         
     }
 
     public override void ShowInfo(bool isClear = true)
     {
-        Print.ChatracterShowInfo(this, isClear);
+        Print.CharacterShowInfo(this, isClear);
+    }
+
+    public override void ShowInfoInEncounter()
+    {
+        Print.PlayerInfoEncounter(this);
     }
 
     public void ShowInventory()
@@ -64,31 +74,56 @@ public class Player : Character
     {
         if (_item is Armor)
         {
-            if (_item == equippedArmor)
+            if (_item == equipArmor)
             {
-                equippedArmor = null;
+                equipArmor = null;
             }
             else
             {
-                equippedArmor = _item as Armor;
+                equipArmor = _item as Armor;
                 return true;
             }
         }
         else if (_item is Weapon)
         {
-            if (_item == equippedWeapon)
+            if (_item == equipWeapon)
             {
-                equippedWeapon = null;
+                equipWeapon = null;
             }
             else
             {
-                equippedWeapon = _item as Weapon;
+                equipWeapon = _item as Weapon;
                 return true;
             }
         }
 
         return false;
     }
+    
+    public bool Patting(Friend target)
+    {
+        float avgFp = (fp + target.fp) / 2;
+        
+        switch (job)
+        {
+            case Job.Doctor:
+                target.Heal(level * 10);
+                Console.WriteLine($"닥터의 손길로 {target.name}의 체력이 회복 됩니다.");
+                InputAct.EnterKeyInput();
+                break;
+        }
+        
+        float prob = (float)new Random().NextDouble();
+        if (avgFp * 0.01f > prob)
+        {
+            target.Addlikeability(friendlyAbility);
+            return true;
+        }
+        
+        return false;
+    }
+
+    
 }
 
 public enum Job

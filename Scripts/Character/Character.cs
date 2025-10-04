@@ -7,6 +7,8 @@ public class Character
     public int atk { get; protected set; }
     public int def { get; protected set; }
     
+    public int speed { get; protected set; }
+    
     public int maxHp { get; protected set; }
     public int hp { get; protected set; } //현재 체력, max 체력 필요할 것 같아. 전투 들어가면 그 때 생각하자~
     
@@ -23,48 +25,42 @@ public class Character
      public int gold { get; protected set; }
 
     // 캐릭터 장비
-    public Equipment equip;
+    public Equipment equip { get; protected set; }
 
     // 밑에 애들 위로 합쳐야함
-    public Item equipWeapon;
-    public Item equipArmor;
+    public Weapon equipWeapon;
+    public Armor equipArmor;
 
 
     public Character()
     {
-        name = "";
+    }
+
+    public Character(string _name)
+    {
+        name = _name;
+        
+        level = 1;
         atk = 10;
         def = 5;
         
-        hp = 100;
-        maxHp = 100;
+        speed =10;
         
-        stamina = 20;
-        maxStamina = 20;
-
-        fp = 20.0f;
+        maxHp = hp = 100;
+        maxStamina = stamina = 20;
         
         exp = 0;
-    }
-
-    public Character(string _name, int _atk = 10, int _def = 5, int _hp = 100, int _exp = 0, int _stamina = 20)
-    {
-        name = _name;
-        atk = _atk;
-        def = _def;
-        
-        hp = _hp;
-        stamina = _stamina;
-        maxHp = _hp;
-        maxStamina = _stamina;
-        
-        exp = _exp;
     }
 
 
     public virtual void ShowInfo(bool isClear=true)
     {
-        Print.ChatracterShowInfo(this, isClear);
+        Print.CharacterShowInfo(this, isClear);
+    }
+
+    public virtual void ShowInfoInEncounter()
+    {
+        Print.CharacterShowInfo(this, true);
     }
 
     public void AddGold(int _gold)
@@ -80,6 +76,35 @@ public class Character
     public void Rest()
     {
         stamina = maxStamina;
+    }
+    
+    public void Damage(int dmg)
+    {
+        hp = (hp -= dmg) < 0 ? 0 : hp;
+    }
+
+    public void Heal(int heal)
+    {
+        hp = (hp += heal > maxHp ? maxHp : hp);
+    }
+
+    public bool isDead()
+    {
+        if (hp <= 0)
+            return true;
+        return false;
+    }
+    
+    // 내공격력 - 상대 방어력 만큼 데미지
+    public int Attack(Character target, bool isDefence = false, bool isCareless = false)
+    {
+        int dmg = atk - (isDefence ? target.def * 2 : target.def);
+        dmg = isCareless ? (int)(target.def * 1.5f) : dmg;
+        dmg = int.Clamp(dmg, 0, dmg);
+        
+        target.Damage(dmg);
+        
+        return dmg;
     }
     
 }
