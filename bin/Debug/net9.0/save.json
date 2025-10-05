@@ -1,7 +1,7 @@
 {
   "equipWeapon": null,
   "equipArmor": null,
-  "job": "Trainer",
+  "job": "Breeder",
   "inventory": [
     {
       "$type": "Armor, TextRPG",
@@ -22,38 +22,19 @@
       "infoMsg": "이걸 어떻게 쓰는지는 내 몫이다."
     }
   ],
-  "friends": [
-    {
-      "equipWeapon": null,
-      "equipArmor": null,
-      "likeability": 100,
-      "name": "👂귀가 길게 늘어진 산적",
-      "atk": 10,
-      "def": 1,
-      "speed": 10,
-      "maxHp": 20,
-      "hp": 3,
-      "maxStamina": 20,
-      "stamina": 20,
-      "level": 2,
-      "exp": 0,
-      "fp": 53.0,
-      "gold": 0,
-      "equip": null
-    }
-  ],
+  "friends": [],
   "friendlyAbility": 10,
-  "name": "sura",
+  "name": "qwqw",
   "atk": 10,
   "def": 5,
   "speed": 10,
   "maxHp": 50,
-  "hp": 43,
+  "hp": 50,
   "maxStamina": 20,
-  "stamina": 10,
+  "stamina": 15,
   "level": 1,
-  "exp": 6,
-  "fp": 40.0,
-  "gold": 991,
+  "exp": 0,
+  "fp": 20.0,
+  "gold": 1016,
   "equip": null
 }

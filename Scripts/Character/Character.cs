@@ -90,7 +90,7 @@ public class Character
         }
     }
 
-    void SetLevelupStat()
+    protected virtual void SetLevelupStat()
     {
         atk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
         def =  DefaultSettings.defaultDef + (int)(level * 0.2f);
@@ -123,6 +123,10 @@ public class Character
     public void Heal(int heal)
     {
         hp = (hp += heal) > maxHp ? maxHp : hp;
+    }
+    public void MaxHeal()
+    {
+        hp = maxHp;
     }
 
     public bool isDead()

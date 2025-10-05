@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using TextRPG.Scripts.Util;
@@ -47,9 +48,6 @@ public class Player : Character
             
             case Job.Artist:
                 friendlyAbility = friendlyAbility * 2;
-                break;
-            
-            case Job.Doctor:
                 break;
             
         }
@@ -107,15 +105,7 @@ public class Player : Character
         float avgFp = (fp + target.fp) / 2;
         avgFp += ((float)(target.maxHp - target.hp) / 2);
         
-        switch (job)
-        {
-            case Job.Doctor:
-                target.Heal(level * 10);
-                Print.WriteLine($"닥터의 손길로 {target.name}의 체력이 회복 됩니다.");
-                InputAct.EnterKeyInput();
-                break;
-        }
-        
+    
         float prob = (float)new Random().NextDouble();
         if (avgFp * 0.01f > prob)
         {
@@ -140,6 +130,7 @@ public class Player : Character
         
         int friendExp = friend.exp;
         Print.ColorText("경험치 @을(를) 얻었다.",friendExp.ToString(),ConsoleColor.Green);
+        InputAct.EnterKeyInput();
         
         if (AddExp(friendExp))
         {
@@ -147,7 +138,15 @@ public class Player : Character
             InputAct.EnterKeyInput();
         }
         friend.AddExp(-friendExp);
-        InputAct.EnterKeyInput();
+        
+        switch (job)
+        {
+            case Job.Doctor:
+                friend.MaxHeal();
+                Print.WriteLine($"닥터의 손길로 {friend.name}의 체력이 회복 됩니다.");
+                InputAct.EnterKeyInput();
+                break;
+        }
     }
 
     public void KillFriend(Friend friend)
@@ -212,7 +211,14 @@ public class Player : Character
         // 체력 회복
         hp = maxHp;
         
-        
+    }
+
+    protected override void SetLevelupStat()
+    {
+        base.SetLevelupStat();
+
+        fp = (DefaultSettings.defaultFp + (level*0.2f)) * (job == Job.Trainer ? 2.0f : 1.0f);
+        friendlyAbility = (DefaultSettings.defaultFriendlyAbility + (int)(level * 0.2f)) * (job == Job.Artist ? 2 : 1);;
     }
 }
 

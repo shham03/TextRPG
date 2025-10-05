@@ -212,10 +212,10 @@
     "TrainigSuccess": []
   },
   "CreatePlayerJobInfo": {
-    "Trainer": "만나는 친구들이 널 더 잘 따르게 될거야.",
-    "Artist": "친구들이 널 정말 좋아할거야.",
-    "Breeder": "많은 친구들을 만날 수 있을거야.",
-    "Doctor": "친구들을 더 잘 돌볼 수 있을거야."
+    "Trainer": "만나는 친구들이 널 더 잘 따르게 될거야.\n(친화율 스탯 증가)",
+    "Artist": "친구들이 널 정말 좋아할거야\n(친화도 스탯 증가).",
+    "Breeder": "많은 친구들을 만날 수 있을거야.\n(마을 순찰 시, 친구 만남 이벤트 추가)",
+    "Doctor": "친구들을 더 잘 돌볼 수 있을거야.\n(친구 회복 가능)"
   },
   "ActionName": {
     "ExitGame": "🔌게임 종료",
@@ -233,7 +233,7 @@
     "Training": "🐯훈련",
     "SelectPlace": "👟‍이동",
     "Town": "🏠마을",
-    "TownPatrol": "👣마을 순회",
+    "TownPatrol": "👣마을 순찰",
     "Dungeon": "‼️던전",
     "RandomExplore": "⁉️나만의 길",
     "Shop": "🏪상점",
