@@ -1,14 +1,4 @@
 using Newtonsoft.Json;
-public static class CharacterStat
-{
-    public const int defaultAtk = 10;
-    public const int defaultDef = 5;
-    public const int defaultMaxHp = 50;
-    public const int defaultMaxStamina = 20;
-    public const int defaultSpeed = 10;
-    public const float defaultFp = 20.0f;
-    public const int defaultFriendlyAbility = 10;
-}
 
 [Serializable]
 public class Character
@@ -51,13 +41,13 @@ public class Character
         name = _name;
         
         level = 1;
-        atk = CharacterStat.defaultAtk;
-        def = CharacterStat.defaultDef;
+        atk = DefaultSettings.defaultAtk;
+        def = DefaultSettings.defaultDef;
 
-        speed = CharacterStat.defaultSpeed;
+        speed = DefaultSettings.defaultSpeed;
         
-        maxHp = hp = CharacterStat.defaultMaxHp;
-        maxStamina = stamina = CharacterStat.defaultMaxStamina;
+        maxHp = hp = DefaultSettings.defaultMaxHp;
+        maxStamina = stamina = DefaultSettings.defaultMaxStamina;
         
         exp = 0;
     }
@@ -102,15 +92,15 @@ public class Character
 
     void SetLevelupStat()
     {
-        atk = CharacterStat.defaultAtk + (int)(level * 0.2f);
-        def =  CharacterStat.defaultDef + (int)(level * 0.2f);
+        atk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
+        def =  DefaultSettings.defaultDef + (int)(level * 0.2f);
         
-        maxHp = CharacterStat.defaultMaxHp + (level * 5);
+        maxHp = DefaultSettings.defaultMaxHp + (level * 5);
         hp = maxHp;
         
-        speed = CharacterStat.defaultSpeed + (level - 1);
+        speed = DefaultSettings.defaultSpeed + (level - 1);
         
-        maxStamina = CharacterStat.defaultMaxStamina + (level-1);
+        maxStamina = DefaultSettings.defaultMaxStamina + (level-1);
         stamina = maxStamina;
     }
 

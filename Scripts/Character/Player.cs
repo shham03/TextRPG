@@ -30,8 +30,8 @@ public class Player : Character
         inventory.Add(new Potion("츄르", "누구나 좋아하는 간식. 내가 먹을 수는 없다.", 10));
         inventory.Add(new Weapon("다용도 가위", "이걸 어떻게 쓰는지는 내 몫이다.", 5));
 
-        fp = CharacterStat.defaultFp;
-        friendlyAbility = CharacterStat.defaultFriendlyAbility;;
+        fp = DefaultSettings.defaultFp;
+        friendlyAbility = DefaultSettings.defaultFriendlyAbility;;
     }
 
     public void SetJob(int _job)
@@ -130,23 +130,17 @@ public class Player : Character
     {
         friends.Add(friend);
         int friendGold = friend.gold;
+        
+        Print.ColorText("@(이)가  ",friend.name, ConsoleColor.Green,true,false);
+        Print.ColorText("@골드를 건넸다.",friendGold.ToString(), ConsoleColor.Yellow, false, true);
+        InputAct.EnterKeyInput();
+        
         AddGold(friendGold);
         friend.AddGold(-friendGold);
         
-        Console.Clear();
-        Print.ColorText($"{friend.name}", ConsoleColor.Green);
-        Console.Write("(이)가 ");
-        Print.ColorText(friendGold.ToString(),ConsoleColor.Yellow);
-        Console.Write("골드를 건넸다.");
-        InputAct.EnterKeyInput();
-        
-        Console.Clear();
         int friendExp = friend.exp;
+        Print.ColorText("경험치 @을(를) 얻었다.",friendExp.ToString(),ConsoleColor.Green);
         
-        Console.Write("경험치 ");
-        Print.ColorText($"{friendExp}",ConsoleColor.Green);
-        Console.Write("을(를) 얻었다.");
-
         if (AddExp(friendExp))
         {
             Print.ColorText("레벨 @(이)가 되었다.", level.ToString(), ConsoleColor.Green);
@@ -158,17 +152,16 @@ public class Player : Character
 
     public void KillFriend(Friend friend)
     {
-        Console.Clear();
-        Print.ColorText($"{friend.name}(이)가 떨어뜨린 ", ConsoleColor.Red);
-        Print.ColorText(friend.gold.ToString(),ConsoleColor.Yellow);
-        Console.Write("골드를 주웠다.");
-        AddGold(friend.gold);
+        Print.ColorText("@(이)가 떨어뜨린 ",friend.name, ConsoleColor.Red,true,false);
+        Print.ColorText("@골드를 주웠다.",friend.gold.ToString(), ConsoleColor.Yellow, false, true);
         InputAct.EnterKeyInput();
         
+        AddGold(friend.gold);
+        
         Console.Clear();
-        Print.ColorText($"경험치 {friend.exp}",ConsoleColor.Green);
-        Console.Write("을(를) 얻었다.");
+        Print.ColorText("경험치 @을(를) 얻었다.",friend.exp.ToString(),ConsoleColor.Green);
         InputAct.EnterKeyInput();
+        
         if (AddExp(friend.exp))
         {
             Print.ColorText("레벨 @(이)가 되었다.", level.ToString(), ConsoleColor.Green);

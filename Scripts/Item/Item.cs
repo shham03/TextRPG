@@ -23,7 +23,7 @@ public class Item
 }
 
 [Serializable]
-public class Weapon : Item
+public class Weapon : Equipment
 {
     public int atk { get; set; }
 
@@ -40,7 +40,17 @@ public class Weapon : Item
 }
 
 [Serializable]
-public class Armor : Item
+public class Equipment : Item
+{
+    public Equipment(string _name, string _infoMsg)
+    {
+        name = _name;
+        infoMsg = _infoMsg;
+    }
+}
+
+[Serializable]
+public class Armor : Equipment
 {
     public int def { get; set; }
 
@@ -56,7 +66,7 @@ public class Armor : Item
 }
 
 [Serializable]
-public class Potion : Item
+public class Potion : Equipment
 {
     //  어떤 포션인지, 양은 얼마나 되는지...
     public int amount { get; set; }

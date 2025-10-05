@@ -1,4 +1,4 @@
-﻿public class Equipment
+﻿public class EquipmentSlot
 {
     private Weapon weapon;
     private Armor armor;

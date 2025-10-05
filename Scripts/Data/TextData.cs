@@ -99,6 +99,8 @@ public class BaseDialogueTable
     public List<List<String>> encounterIntro { get; set; }
     
     public Dictionary<string,List<string>> friend { get; set; }
+
+    public Dictionary<string, List<List<string>>> townPatrol { get; set; }
     
 }
 
@@ -112,4 +114,8 @@ public class NpcDialogueTable
     public Dictionary<string,Dictionary<string,List<string>>>  shop { get; set; }
 }
 
+public class TownPatrolData
+{
+    
+}
 

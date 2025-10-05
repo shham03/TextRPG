@@ -54,6 +54,7 @@ public static class GameScene
                 break;
             
             case PlayerAction.TownPatrol:
+                TownPatrolScene(game);
                 break;
             
             case PlayerAction.Dungeon:
@@ -105,36 +106,34 @@ public static class GameScene
     // 랜덤 모험 Scene (나만의 길)
     static void RandomExploreScene(Game game)
     {
-        if (game.player.stamina < 5)
+        int lossStamina = DefaultSettings.randomExploreStamina;
+        
+        if (game.player.stamina < lossStamina)
         {
-            Console.Clear();
-            Print.ColorText("너무 힘들어서 갈 수가 없다.", ConsoleColor.Red, true);
+            Print.WriteLine("너무 힘들어서 갈 수가 없다.");
             Print.ColorText("현재 스테미나 : @", game.player.stamina.ToString(), ConsoleColor.Yellow, false);
             InputAct.EnterKeyInput();
             return;
         }
 
-        Console.Clear();
-        int lossStamina = 5;
         Print.ColorText("스테미나가 @ 감소합니다.", lossStamina.ToString(), ConsoleColor.Yellow);
         game.player.AddStamina(-lossStamina);
-        
         InputAct.EnterKeyInput();
         
-        Dictionary<string, List<List<string>>> exploreString = TextData.BaseTable.randomExplore;
-        
+        Dictionary<string, List<List<string>>> exploreDialogue = TextData.BaseTable.randomExplore;
         Random rnd = new Random();
-        int textSequenceIdx = rnd.Next(exploreString["Intro"].Count);
+        
+        int textSequenceIdx = rnd.Next(exploreDialogue["Intro"].Count);
         
         // 랜덤 모험 스크립트 재생
-        OutputDioalogueSequence(exploreString["Intro"][textSequenceIdx]);
+        OutputDioalogueSequence(exploreDialogue["Intro"][textSequenceIdx]);
         int result = rnd.Next(100);
 
         // 돈 줍기
         if (result >= 80)
         {
-            textSequenceIdx = rnd.Next(exploreString["Gold"].Count);
-            OutputDioalogueSequence(exploreString["Gold"][textSequenceIdx]);
+            textSequenceIdx = rnd.Next(exploreDialogue["Gold"].Count);
+            OutputDioalogueSequence(exploreDialogue["Gold"][textSequenceIdx]);
             
             int gold = rnd.Next(20, 101);
             Print.ColorText("@골드를 주웠다.", gold.ToString(), ConsoleColor.Yellow, true);
@@ -154,17 +153,46 @@ public static class GameScene
         // 아무 일도 없기
         else
         {
-            textSequenceIdx = rnd.Next(exploreString["Fail"].Count);
-            OutputDioalogueSequence(exploreString["Fail"][textSequenceIdx]);
+            textSequenceIdx = rnd.Next(exploreDialogue["Fail"].Count);
+            OutputDioalogueSequence(exploreDialogue["Fail"][textSequenceIdx]);
             
             Print.WriteLine("터덜터덜 돌아왔다.");
             
             InputAct.EnterKeyInput();
         }
         
-        
-        Console.Clear();
     }
+
+    // 랜덤모험이랑 비슷함
+    static void TownPatrolScene(Game game)
+    {
+        int lossStamina = DefaultSettings.townPatrolStamina;
+        
+        if (game.player.stamina < lossStamina)
+        {
+            Print.WriteLine("너무 힘들어서 갈 수가 없다.", ConsoleColor.Red, true);
+            Print.ColorText("현재 스테미나 : @", game.player.stamina.ToString(), ConsoleColor.Yellow, false);
+            InputAct.EnterKeyInput();
+            return;
+        }
+        
+        Print.ColorText("스테미나가 @ 감소합니다.", lossStamina.ToString(), ConsoleColor.Yellow);
+        game.player.AddStamina(-lossStamina);
+        InputAct.EnterKeyInput();
+        
+        var townPatrolDialogue = TextData.BaseTable.townPatrol;
+        Random rnd = new Random();
+        
+        int textSequenceIdx = rnd.Next(townPatrolDialogue["Intro"].Count);
+        // 마을 순찰 스크립트 재생
+        OutputDioalogueSequence(townPatrolDialogue["Intro"][textSequenceIdx]);
+        
+        int result = rnd.Next(100);
+        
+        
+
+    }
+    
 
     // 친구(몬스터) 조우 Scene
     static void EncounterScene(Game game)
@@ -434,7 +462,7 @@ public static class GameScene
     static void SelectSave(Game game)
     {
         game.SaveGame();
-        Print.ColorText("\n저장완료💾", ConsoleColor.Green, true);
+        Print.WriteLine("\n저장완료💾", ConsoleColor.Green, false);
         InputAct.EnterKeyInput();
         Console.Clear();
     }
@@ -443,7 +471,7 @@ public static class GameScene
     static void SelectLoad(Game game)
     {
         game.LoadGame();
-        Print.ColorText($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, true);
+        Print.WriteLine($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, true);
         InputAct.EnterKeyInput();
         Console.Clear();
     }
@@ -487,21 +515,17 @@ public static class GameScene
         int selectJob = 0;
         while (true)
         {
-            Console.Clear();
             string[] jobName = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
             string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
             
-            Print.ColorText("> 원하는 직업의 번호를 입력해 주세요.", ConsoleColor.DarkGray);
+            Print.WriteLine("> 원하는 직업의 번호를 입력해 주세요.", ConsoleColor.DarkGray);
             Print.AbleInputMenu(jobName);
 
             int inputKey = InputAct.GetInputKey();
             selectJob = inputKey;
 
             if (inputKey >= 1 && inputKey <= 4)
-            {
-                Console.Clear();
-
-                Print.ColorText(jobName[inputKey - 1], ConsoleColor.Yellow, true);
+            { Print.WriteLine(jobName[inputKey - 1], ConsoleColor.Yellow);
                 Console.WriteLine(TextData.BaseTable.createPlayerJobInfo[jobNameEng[inputKey - 1]]);
 
                 Print.AbleInputMenu(new string[] { "✔️결정", "⬅️다시 선택" });

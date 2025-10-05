@@ -207,7 +207,7 @@
     /// 줄바꿈을 하지 않으니 필요 시 출력 문자 내 \n 먼저 입력 필요 
     /// </summary>
     /// <param name="lineBreak">출력 후 줄바꿈 할 건지. 기본 false</param>
-    public static void ColorText(string text, ConsoleColor color, bool lineBreak = false)
+    static void ColorText(string text, ConsoleColor color, bool lineBreak = false)
     {
         Console.ForegroundColor = color;
         Console.Write(text);
@@ -394,11 +394,17 @@
         ColorText("@의 데미지!", damage.ToString(), ConsoleColor.Red, false);
     }
 
-    public static void WriteLine(string text, bool isClear = true)
+    public static void WriteLine(string text, ConsoleColor color = ConsoleColor.White, bool isClear = true)
     {
         if(isClear)
             Console.Clear();
-        Console.WriteLine(text);
+        
+        if(color == ConsoleColor.White)
+            Console.WriteLine(text);
+        else
+        {
+            ColorText(text, color,true);
+        }
     }
 
     public static void Town()
