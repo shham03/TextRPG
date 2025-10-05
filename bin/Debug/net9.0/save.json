@@ -1,40 +1,74 @@
 {
-  "equipWeapon": null,
-  "equipArmor": null,
-  "job": "Breeder",
-  "inventory": [
-    {
-      "$type": "Armor, TextRPG",
-      "def": 2,
-      "name": "앞치마",
-      "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다."
-    },
-    {
-      "$type": "Potion, TextRPG",
-      "amount": 10,
-      "name": "츄르",
-      "infoMsg": "누구나 좋아하는 간식. 내가 먹을 수는 없다."
-    },
-    {
-      "$type": "Weapon, TextRPG",
-      "atk": 5,
-      "name": "다용도 가위",
-      "infoMsg": "이걸 어떻게 쓰는지는 내 몫이다."
-    }
-  ],
+  "job": "Trainer",
   "friends": [],
   "friendlyAbility": 10,
-  "name": "qwqw",
+  "name": "sra",
   "atk": 10,
   "def": 5,
   "speed": 10,
   "maxHp": 50,
   "hp": 50,
   "maxStamina": 20,
-  "stamina": 15,
+  "stamina": 20,
   "level": 1,
   "exp": 0,
-  "fp": 20.0,
-  "gold": 1016,
-  "equip": null
+  "fp": 40.0,
+  "gold": 1000,
+  "equipSlot": {
+    "weapon": {
+      "$type": "Weapon, TextRPG",
+      "atk": 5,
+      "def": 0,
+      "speed": 0,
+      "friendlyAbility": 0,
+      "fp": 0.0,
+      "name": "다용도 가위",
+      "infoMsg": "이걸 어떻게 쓰는지는 내 몫이다."
+    },
+    "armor": {
+      "$type": "Armor, TextRPG",
+      "atk": 0,
+      "def": 2,
+      "speed": 0,
+      "friendlyAbility": 0,
+      "fp": 0.0,
+      "name": "앞치마",
+      "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다."
+    },
+    "helmet": null,
+    "glove": null,
+    "shoes": null,
+    "ring": null,
+    "necklace": null
+  },
+  "inventory": {
+    "items": [
+      {
+        "$type": "Armor, TextRPG",
+        "atk": 0,
+        "def": 2,
+        "speed": 0,
+        "friendlyAbility": 0,
+        "fp": 0.0,
+        "name": "앞치마",
+        "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다."
+      },
+      {
+        "$type": "Potion, TextRPG",
+        "amount": 10,
+        "name": "츄르",
+        "infoMsg": "누구나 좋아하는 간식. 내가 먹을 수는 없다."
+      },
+      {
+        "$type": "Weapon, TextRPG",
+        "atk": 5,
+        "def": 0,
+        "speed": 0,
+        "friendlyAbility": 0,
+        "fp": 0.0,
+        "name": "다용도 가위",
+        "infoMsg": "이걸 어떻게 쓰는지는 내 몫이다."
+      }
+    ]
+  }
 }

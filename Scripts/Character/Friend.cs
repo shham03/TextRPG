@@ -36,7 +36,8 @@ public class Friend : Character
         fp = new Random().Next(100 / level, 100);
         likeability = new Random().Next(100);
     }
-
+    
+    
 
 
     public FriendAction GetAction()

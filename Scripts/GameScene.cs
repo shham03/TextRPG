@@ -26,9 +26,16 @@ public static class GameScene
             case PlayerAction.ShowInventory:
                 InventoryScene(game);
                 break;
-
+            
+            case PlayerAction.Sort:
+                InventorySort(game);
+                break;
+            
             case PlayerAction.Equip:
                 EquipScene(game);
+                break;
+            
+            case PlayerAction.ShowFriends:
                 break;
 
             case PlayerAction.Training:
@@ -383,16 +390,24 @@ public static class GameScene
             () => { game.player.ShowInventory(); });
     }
 
+    static void InventorySort(Game game)
+    {
+        string sortType = game.player.inventory.Sort();
+        // 어떤 정렬인지 알려주고 싶으면 내용 추가
+    }
+    
     // 장비 Scene
     static void EquipScene(Game game)
     {
         // 장비할 수 있는 템만 보이는 걸로 함수 나누기
         int inputKey = -1;
+        Player player = game.player;
+        
+        List<Equipment> equipments = player.inventory.GetList<Equipment>();
+        
         do
         {
-            Player player = game.player;
-
-            Print.ItemListWithEquipment(player);
+            Print.InventoryEquipment(equipments, player);
             Print.EquipInput();
 
             inputKey = InputAct.GetInputKeyWithEnter();
@@ -400,24 +415,25 @@ public static class GameScene
             if (inputKey == 0)
                 break;
 
-            if (inputKey > player.inventory.Count || inputKey < 1)
+            if (inputKey > equipments.Count || inputKey < 1)
             {
-                Print.WrongNumKey(player.inventory.Count);
+                Print.WrongNumKey(equipments.Count);
             }
             else
             {
                 // 장비 번호 잘 눌렀을 때
-                bool isEquip = player.Equip(player.inventory[inputKey - 1]);
+                bool isEquip = player.Equip(equipments[inputKey - 1]);
 
                 Console.Clear();
                 if (isEquip)
                 {
-                    Print.Equip(player.inventory[inputKey - 1].name, true);
+                    Print.Equip(equipments[inputKey - 1].name, true);
                 }
                 else
                 {
-                    Print.Equip(player.inventory[inputKey - 1].name, false);
+                    Print.Equip(equipments[inputKey - 1].name, false);
                 }
+                InputAct.EnterKeyInput();
             }
         } while (true);
     }
@@ -491,21 +507,23 @@ public static class GameScene
         }
 
 
-        if (game.player.gold >= 100)
+        int lossGold = 100;
+        if (game.player.gold >= lossGold)
         {
+            
             game.player.Rest();
-            game.player.AddGold(-100);
+            game.player.AddGold(-lossGold);
             Print.OutputRandomDialogueOnce(innNpcName, innDialogue[innNpcName]["Buy"]);
             InputAct.EnterKeyInput();
 
-            int lossGold = 100;
 
             Print.ColorText("@골드를 지불했다.", lossGold.ToString(), ConsoleColor.DarkYellow, true, true);
             Print.ColorText("남은 골드 : @", game.player.gold.ToString(), ConsoleColor.Yellow, false);
             InputAct.EnterKeyInput();
 
             Print.ColorText("@가 모두 회복 되었다.", "스테미나", ConsoleColor.Yellow);
-
+            InputAct.EnterKeyInput();
+            Print.ColorText("@이 모두 회복 되었다.", "체력", ConsoleColor.Green);
             InputAct.EnterKeyInput();
         }
         else

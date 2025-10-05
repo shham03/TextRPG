@@ -67,38 +67,92 @@
     }
 
     // 장비된 아이템 보여주는 거
-    public static void ItemListWithEquipment(Player player)
+    public static void Inventory(Player player)
     {
         Console.Clear();
 
-        if (player.inventory.Count == 0)
+        if (player.inventory.items.Count == 0)
         {
             Console.WriteLine("가진 아이템이 없습니다.");
         }
         else
         {
             ColorText("[아이템 목록]", ConsoleColor.Yellow, true);
-            for (int i = 0; i < player.inventory.Count; i++)
+            for (int i = 0; i < player.inventory.items.Count; i++)
             {
                 string itemInfo = $"({i + 1}) ";
 
                 string nextInfo = "";
-
-                if (player.inventory[i] == player.equipArmor || player.inventory[i] == player.equipWeapon)
+                
+                bool equipped = false;
+                if (player.equipSlot.EquipCheck(player.inventory.items[i]))
+                {
                     nextInfo += "[E]";
+                    equipped = true;
+                }
 
-                itemInfo += PaddingRight(nextInfo + player.inventory[i].name, 16);
+                itemInfo += PaddingRight(nextInfo + player.inventory.items[i].name, 16);
                 itemInfo += "| ";
 
-                itemInfo += PaddingRight(player.inventory[i].GetViewingInfo(), 16);
-                itemInfo += "| " + player.inventory[i].infoMsg;
+                itemInfo += PaddingRight(player.inventory.items[i].GetViewingInfo(), 16);
+                itemInfo += "| " + player.inventory.items[i].infoMsg;
 
-                Console.WriteLine($"{itemInfo}");
+                if (equipped)
+                {
+                    ColorText(itemInfo, ConsoleColor.Cyan, true);
+                }
+                else
+                {
+                    Console.WriteLine($"{itemInfo}");
+                }
             }
 
             SingleLine();
             Console.WriteLine($"소지 골드 : {player.gold}");
         }
+    }
+
+    public static void InventoryEquipment(List<Equipment> equipments, Player player)
+    {
+        Console.Clear();
+
+        if (equipments.Count == 0)
+        {
+            Console.WriteLine("가진 장비가 없습니다.");
+        }
+        else
+        {
+            ColorText("[장비 목록]", ConsoleColor.Yellow, true);
+            for (int i = 0; i < equipments.Count; i++)
+            {
+                string itemInfo = $"({i + 1}) ";
+
+                string nextInfo = "";
+
+                bool equipped = false;
+                if (player.equipSlot.EquipCheck(equipments[i]))
+                {
+                    nextInfo += "[E]";
+                    equipped =  true;
+                }
+
+                itemInfo += PaddingRight(nextInfo + equipments[i].name, 16);
+                itemInfo += "| ";
+
+                itemInfo += PaddingRight(equipments[i].GetViewingInfo(), 16);
+                itemInfo += "| " + equipments[i].infoMsg;
+
+                if (equipped)
+                {
+                    ColorText(itemInfo, ConsoleColor.Cyan, true);
+                }
+                else
+                {
+                    Console.WriteLine($"{itemInfo}");
+                }
+            }
+        }
+        
     }
 
     // 예쁜 패딩 하기
@@ -349,16 +403,18 @@
         Console.WriteLine(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
 
         Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
-        if (player.equipWeapon != null)
-            Console.Write($" + ({player.equipWeapon.atk})");
+        if (player.equipSlot.GetEquipAtk() >0)
+            Console.Write($" + ({player.equipSlot.GetEquipAtk()})");
         
         Console.WriteLine();
         Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
-        if (player.equipArmor != null)
-            Console.Write($" + ({player.equipArmor.def})");
+        if (player.equipSlot.GetEquipDef() >0)
+            Console.Write($" + ({player.equipSlot.GetEquipDef()})");
 
         Console.WriteLine();
         Console.WriteLine(PaddingRight("속도", 10) + $": {player.speed}");
+        if(player.equipSlot.GetEquipSpeed() > 0)
+            Console.Write($" + ({player.equipSlot.GetEquipSpeed()})");
         
         doubleLine();
     }
@@ -368,12 +424,12 @@
         Console.WriteLine( $"[{player.name}]");
         Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
         Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
-        if (player.equipWeapon != null)
-            Console.Write($" + ({player.equipWeapon.atk})");
+        if (player.equipSlot.GetEquipAtk() != null)
+            Console.Write($" + ({player.equipSlot.GetEquipAtk()})");
         Console.WriteLine();
         Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
-        if (player.equipArmor != null)
-            Console.Write($" + ({player.equipArmor.def})");
+        if (player.equipSlot.GetEquipDef() != null)
+            Console.Write($" + ({player.equipSlot.GetEquipDef()})");
     }
 
     public static void FriendInfoEncounter(Friend firend)

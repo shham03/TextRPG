@@ -85,6 +85,7 @@ public static class InputAct
             case GameSceneType.Base:
                 ableInput.Add(PlayerAction.ShowPlayerInfo);
                 ableInput.Add(PlayerAction.ShowInventory);
+                ableInput.Add(PlayerAction.ShowFriends);
                 ableInput.Add(PlayerAction.SelectPlace);
                 ableInput.Add(PlayerAction.Training);
                 ableInput.Add(PlayerAction.Save);
@@ -93,8 +94,13 @@ public static class InputAct
             case GameSceneType.Inventory:
                 ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.Equip);
-                
+                ableInput.Add(PlayerAction.Sort);
                 break;
+            
+            case GameSceneType.FriendList:
+                ableInput.Add(PlayerAction.PrevScene);
+                break;
+            
             case GameSceneType.PlayerInfo:
                 ableInput.Add(PlayerAction.PrevScene);
                 break;
@@ -161,7 +167,9 @@ public enum PlayerAction
     Defence,
     Patting,    // 몬스터 쓰담쓰담 
     Run, 
+    
     Equip,
+    Sort,
     
     Training,
     
@@ -194,6 +202,7 @@ public enum GameSceneType
     Base, // 게임 시작 후 최상위 상황
     PlayerInfo,
     Inventory,
+    FriendList,
     
     Encounter,
     
