@@ -397,7 +397,6 @@
     // 장비 Scene
     static void EquipScene(Game game)
     {
-        // 장비할 수 있는 템만 보이는 걸로 함수 나누기
         int inputKey = -1;
         Player player = game.player;
         
@@ -406,7 +405,7 @@
         do
         {
             Print.InventoryEquipment(equipments, player);
-            Print.EquipInput();
+            Print.InputEnterNumber("장비 및 장비 해제 할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
 
             inputKey = InputAct.GetInputKeyWithEnter();
 
@@ -503,8 +502,7 @@
             InputAct.EnterKeyInput();
             return;
         }
-
-
+        
         int lossGold = 100;
         if (game.player.gold >= lossGold)
         {
@@ -534,8 +532,42 @@
     // 상점 Scene
     static void ShopScene(Game game)
     {
-        Print.WriteLine("상점이 아직 공사중이다.");
-        InputAct.EnterKeyInput();
+        Random rnd       = new Random();
+        int    scriptIdx = 0;
+
+        var shopDialogue = TextData.NpcTable.shop;
+        var shopNpcName = TextData.NpcTable.npcName["Town"]["Shop"];
+
+        while (true)
+        {
+            PlayerAction playerAction = CommonSceneRoutine(GameSceneType.Shop,
+                () =>
+                {
+                    scriptIdx = rnd.Next(shopDialogue[shopNpcName]["Enter"].Count);
+                    Print.OutputDialogue(shopNpcName, shopDialogue[shopNpcName]["Enter"][scriptIdx], 100);
+                });
+            
+            if (playerAction == PlayerAction.PrevScene)
+                return;
+            
+            switch (playerAction)
+            {
+                case PlayerAction.Buy:
+                    game.shop.InteractionBuyMode(game);
+                    break;
+                
+                case PlayerAction.Sell:
+                    game.shop.InteractionSellMode(game);
+                    break;
+                
+                case PlayerAction.Talk:
+                    Print.OutputRandomDialogueOnce(shopNpcName, shopDialogue[shopNpcName]["Talk"]);
+                    InputAct.EnterKeyInput();
+                    break;
+            }
+            
+        }
+
     }
 
 

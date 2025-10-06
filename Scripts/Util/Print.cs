@@ -44,26 +44,38 @@
 
     // 그냥 아이템 리스트만 보여주는 거
     // 필요할 때가 있겠지...
-    public static void ItemList(List<Item> itemList)
+    public static void ShopItemList(List<Item> itemList, bool buyMode = false)
     {
         Console.Clear();
-
+        doubleLine();
         if (itemList.Count == 0)
         {
-            Console.WriteLine("가진 아이템이 없습니다.");
+            Console.WriteLine("아이템이 없습니다.");
         }
         else
         {
-            Console.WriteLine("[아이템 목록]");
             for (int i = 0; i < itemList.Count; i++)
             {
-                string itemInfo = $"({i + 1}) " + itemList[i].name.PadRight(5) + "|".PadRight(5);
-                itemInfo += itemList[i].GetViewingInfo().PadRight(5) + "|".PadLeft(5);
-                itemInfo += " " + itemList[i].infoMsg;
+                string itemInfo = PaddingRight($"({i + 1})", 5);
+
+                int price = itemList[i].price;
+
+                if (buyMode == false)
+                    price = (int)(price * 0.85);
+                itemInfo += PaddingRight(price + "골드", 10);
+                itemInfo += "| ";
+
+                itemInfo += PaddingRight(itemList[i].name, 16);
+                itemInfo += "| ";
+
+                itemInfo += PaddingRight(itemList[i].GetViewingInfo(), 16);
+                itemInfo += "| " + itemList[i].infoMsg;
 
                 Console.WriteLine($"{itemInfo}");
             }
         }
+
+        doubleLine();
     }
 
     // 장비된 아이템 보여주는 거
@@ -80,15 +92,15 @@
             ColorText("[아이템 목록]", ConsoleColor.Yellow, true);
             for (int i = 0; i < player.inventory.items.Count; i++)
             {
-                string itemInfo = $"({i + 1}) ";
+                string itemInfo = PaddingRight($"({i + 1})", 5);
 
                 string nextInfo = "";
-                
+
                 bool equipped = false;
                 if (player.equipSlot.EquipCheck(player.inventory.items[i]))
                 {
                     nextInfo += "[E]";
-                    equipped = true;
+                    equipped =  true;
                 }
 
                 itemInfo += PaddingRight(nextInfo + player.inventory.items[i].name, 16);
@@ -125,7 +137,7 @@
             ColorText("[장비 목록]", ConsoleColor.Yellow, true);
             for (int i = 0; i < equipments.Count; i++)
             {
-                string itemInfo = $"({i + 1}) ";
+                string itemInfo = PaddingRight($"({i + 1})", 5);
 
                 string nextInfo = "";
 
@@ -152,7 +164,6 @@
                 }
             }
         }
-        
     }
 
     // 예쁜 패딩 하기
@@ -194,6 +205,8 @@
     // 선택 불가능한 숫자 입력
     public static void WrongNumKey(int maxNum)
     {
+        //Console.SetCursorPosition(0, Console.CursorTop - 1);
+
         Console.WriteLine();
         if (maxNum == 1)
         {
@@ -237,11 +250,11 @@
     }
 
     // 장비 번호 입력 문구 출력
-    public static void EquipInput()
+    public static void InputEnterNumber(string info)
     {
         Console.WriteLine();
         SingleLine();
-        Console.WriteLine("장비 및 장비 해제 할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
+        Console.WriteLine(info);
         Console.WriteLine("0.뒤로가기");
         SingleLine();
     }
@@ -271,23 +284,23 @@
             Console.WriteLine();
     }
 
-    public static void ColorText(string text, string colorText, ConsoleColor color, bool isClear=true, bool lineBreak = true)
+    public static void ColorText(string text, string colorText, ConsoleColor color, bool isClear = true,
+        bool                            lineBreak = true)
     {
         string[] split = text.Split('@');
 
-        if(split.Length < 2)
+        if (split.Length < 2)
             return;
-        
+
         if (isClear)
             Console.Clear();
-        
+
         Console.Write(split[0]);
         ColorText(colorText, color);
         Console.Write(split[1]);
-        
-        if(lineBreak)
+
+        if (lineBreak)
             Console.WriteLine();
-        
     }
 
     // 타이틀 출력
@@ -329,10 +342,10 @@
 
         // 플레이어 이름 들어가야 하는 부분이면 교체
         text = text.Replace("#", playerName);
-        
+
         // 골드나 데미지같은 숫자 출력 필요 시
         text = num.HasValue ? text.Replace("@", num.Value.ToString()) : text;
-        
+
         string[] splitText = text.Split(new char[] { '[', ']' });
 
 
@@ -393,49 +406,56 @@
         doubleLine();
 
         Console.WriteLine(PaddingRight("이름", 10) + $": [{player.name}]");
-        Console.WriteLine(PaddingRight("레벨",10) + $": {player.level} ({player.exp} / {player.level *10})");
-        
+        Console.WriteLine(PaddingRight("레벨", 10) + $": {player.level} ({player.exp} / {player.level * 10})");
+
         Console.WriteLine(PaddingRight("직업", 10) + $": {player.job.ToString()}");
         SingleLine();
         Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
         Console.WriteLine(PaddingRight("스테미나", 10) + $": {player.stamina} / {player.maxStamina}");
+
+
         Console.WriteLine(PaddingRight("친화율", 10) + $": {player.fp}%");
+        if (player.equipSlot.GetEquipFp() > 0)
+            Console.Write($" + ({player.equipSlot.GetEquipFp()}%)");
+
         Console.WriteLine(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
+        if (player.equipSlot.GetEquipFriendlyAbility() > 0)
+            Console.Write($" + ({player.equipSlot.GetEquipFriendlyAbility()})");
 
         Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
-        if (player.equipSlot.GetEquipAtk() >0)
+        if (player.equipSlot.GetEquipAtk() > 0)
             Console.Write($" + ({player.equipSlot.GetEquipAtk()})");
-        
+
         Console.WriteLine();
         Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
-        if (player.equipSlot.GetEquipDef() >0)
+        if (player.equipSlot.GetEquipDef() > 0)
             Console.Write($" + ({player.equipSlot.GetEquipDef()})");
 
         Console.WriteLine();
         Console.WriteLine(PaddingRight("속도", 10) + $": {player.speed}");
-        if(player.equipSlot.GetEquipSpeed() > 0)
+        if (player.equipSlot.GetEquipSpeed() > 0)
             Console.Write($" + ({player.equipSlot.GetEquipSpeed()})");
-        
+
         doubleLine();
     }
 
     public static void PlayerInfoEncounter(Player player)
     {
-        Console.WriteLine( $"[{player.name}]");
+        Console.WriteLine($"[{player.name}]");
         Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
         Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
-        if (player.equipSlot.GetEquipAtk() != null)
+        if (player.equipSlot.GetEquipAtk() > 0)
             Console.Write($" + ({player.equipSlot.GetEquipAtk()})");
         Console.WriteLine();
         Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
-        if (player.equipSlot.GetEquipDef() != null)
+        if (player.equipSlot.GetEquipDef() > 0)
             Console.Write($" + ({player.equipSlot.GetEquipDef()})");
     }
 
     public static void FriendInfoEncounter(Friend firend)
     {
         doubleLine();
-        Console.WriteLine( $"[{firend.name}]");
+        Console.WriteLine($"[{firend.name}]");
         Console.WriteLine(PaddingRight("체력", 10) + $": {firend.hp} / {firend.maxHp}");
         Console.WriteLine(PaddingRight("공격력", 10) + $": {firend.atk}");
         Console.WriteLine(PaddingRight("방어력", 10) + $": {firend.def}");
@@ -445,21 +465,21 @@
 
     public static void Damage(Character attacker, Character defender, int damage)
     {
-        ColorText("@(이)가",attacker.name,ConsoleColor.DarkRed,true,false);
-        ColorText("@에게",defender.name,ConsoleColor.DarkRed,false,false);
+        ColorText("@(이)가", attacker.name, ConsoleColor.DarkRed, true, false);
+        ColorText("@에게", defender.name, ConsoleColor.DarkRed, false, false);
         ColorText("@의 데미지!", damage.ToString(), ConsoleColor.Red, false);
     }
 
     public static void WriteLine(string text, ConsoleColor color = ConsoleColor.White, bool isClear = true)
     {
-        if(isClear)
+        if (isClear)
             Console.Clear();
-        
-        if(color == ConsoleColor.White)
+
+        if (color == ConsoleColor.White)
             Console.WriteLine(text);
         else
         {
-            ColorText(text, color,true);
+            ColorText(text, color, true);
         }
     }
 
@@ -483,27 +503,28 @@
 
     static void doubleLine()
     {
-        Console.WriteLine("============================================================");
+        Console.WriteLine("=============================================================");
     }
-    
+
     public static void OutputRandomDialogueOnce(List<string> dialogues)
     {
         Random rnd = new Random();
         Print.OutputDialogue(dialogues[rnd.Next(dialogues.Count)]);
     }
-    
+
     public static void OutputRandomDialogueOnce(string name, List<string> dialogues)
     {
         Random rnd = new Random();
         Print.OutputDialogue(name, dialogues[rnd.Next(dialogues.Count)]);
     }
 
-    public static void OutputRandomDialogueOnceSubject(string subject, List<string> dialogues, ConsoleColor color = ConsoleColor.DarkRed)
+    public static void OutputRandomDialogueOnceSubject(string subject, List<string> dialogues,
+        ConsoleColor                                          color = ConsoleColor.DarkRed)
     {
         Console.Clear();
-        
+
         Random rnd = new Random();
-        
+
         ColorText(subject, color);
         Console.Write(dialogues[rnd.Next(dialogues.Count)]);
         Console.WriteLine();

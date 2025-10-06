@@ -3,9 +3,14 @@ using Newtonsoft.Json;
 [Serializable]
 public class Character
 {
-    public string name { get; protected set; }
-    public int    atk  { get; protected set; }
-    public int    def  { get; protected set; }
+    public string name
+    {
+        get;
+        protected set;
+    }
+
+    public int atk { get;  protected set; }
+    public int def { get; protected set; }
 
     public int speed { get; protected set; }
 
@@ -88,12 +93,12 @@ public class Character
                 requireExp = level * 10;
             }
 
-            SetLevelupStat();
+            LevelUp();
             return true;
         }
     }
 
-    protected virtual void SetLevelupStat()
+    protected virtual void LevelUp()
     {
         atk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
         def = DefaultSettings.defaultDef + (int)(level * 0.2f);
@@ -147,8 +152,11 @@ public class Character
     // 내공격력 - 상대 방어력 만큼 데미지
     public int Attack(Character target, bool isDefence = false, bool isCareless = false)
     {
-        int dmg = atk - (isDefence ? target.def * 2 : target.def);
-        dmg = isCareless ? (int)(target.def * 1.5f) : dmg;
+        int totalAtk = atk + equipSlot.GetEquipAtk();
+        int  targetDef = target.def + target.equipSlot.GetEquipDef();
+        
+        int dmg = totalAtk - (isDefence ? targetDef * 2 : targetDef);
+        dmg = isCareless ? (int)(targetDef * 1.5f) : dmg;
         dmg = int.Clamp(dmg, 0, dmg);
 
         target.Damage(dmg);

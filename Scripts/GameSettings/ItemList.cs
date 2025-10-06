@@ -76,63 +76,66 @@ public static class ItemList
     public static Equipment NewArmor(int index)
     {
         if (index >= 0 && index < armors.Count)
-            return null;
+            return new Armor(armors[index].name, armors[index].infoMsg, armors[index].price, armors[index].def);
 
-        return new Armor(armors[index].name, armors[index].infoMsg, armors[index].price, armors[index].def);
+        return null;
     }
 
     public static Equipment NewWeapon(int index)
     {
         if (index >= 0 && index < weapons.Count)
-            return null;
+            return new Weapon(weapons[index].name, weapons[index].infoMsg, weapons[index].price, weapons[index].atk);
         
-        return new Weapon(weapons[index].name, weapons[index].infoMsg, weapons[index].price, weapons[index].atk);
+        return null;
+        
     }
 
     public static Equipment NewHelmet(int index)
     {
         if (index >= 0 && index < helmets.Count)
-            return null;
+            return new Helmet(helmets[index].name, helmets[index].infoMsg, helmets[index].price, helmets[index].def);
+            
+        return null;
 
-        return new Helmet(helmets[index].name, helmets[index].infoMsg, helmets[index].price, helmets[index].def);
     }
 
     public static Equipment NewGloves(int index)
     {
         if (index >= 0 && index < gloves.Count)
-            return null;
+            return new Glove(gloves[index].name, gloves[index].infoMsg, gloves[index].price, gloves[index].def);
+        return null;
         
-        return new Glove(gloves[index].name, gloves[index].infoMsg, gloves[index].price, gloves[index].def);
     }
 
     public static Equipment NewShoes(int index)
     {
         if (index >= 0 && index < shoes.Count)
-            return null;
+            return new Shoes(shoes[index].name, shoes[index].infoMsg, shoes[index].price, shoes[index].speed);
         
-        return new Shoes(shoes[index].name, shoes[index].infoMsg, shoes[index].price, shoes[index].speed);
+        return null;
+        
     }
 
     public static Equipment NewRing(int index)
     {
         if (index >= 0 && index < rings.Count)
-            return null;
+            return new Ring(rings[index].name, rings[index].infoMsg, rings[index].price,rings[index].friendlyAbility);
+        return null;
         
-        return new Ring(rings[index].name, rings[index].infoMsg, rings[index].price,rings[index].friendlyAbility);
     }
 
     public static Equipment NewNecklace(int index)
     {
         if (index >= 0 && index < necklaces.Count)
-            return null;
-        return new Necklace(necklaces[index].name, necklaces[index].infoMsg, necklaces[index].price, necklaces[index].fp);
+            return new Necklace(necklaces[index].name, necklaces[index].infoMsg, necklaces[index].price, necklaces[index].fp);
+        return null;
     }
 
     public static Potion NewPotion(int index)
     {
         if (index >= 0 && index < potions.Count)
-            return null;
-        return new Potion(potions[index].name, potions[index].infoMsg, potions[index].price,potions[index].amount);
+            return new Potion(potions[index].name, potions[index].infoMsg, potions[index].price,potions[index].amount);
+        return null;
     }
 
 }

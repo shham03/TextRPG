@@ -2,6 +2,7 @@
 public class EquipmentSlot
 {
     // 타입별 equip, ref 참조전달 사용 시 필요해서 내부용 필드 추가 
+    // + Guid 만 들고 있는 방식으로 바꿀 수 있음...
     private Equipment _weapon;
     private Equipment _armor;
     private Equipment _helmet;
@@ -9,6 +10,9 @@ public class EquipmentSlot
     private Equipment _shoes;
     private Equipment _ring;
     private Equipment _necklace;
+
+    
+    private string weaponId; 
 
     public Equipment weapon
     {
@@ -153,5 +157,32 @@ public class EquipmentSlot
         if (ring != null) speed     += ring.speed;
         if (necklace != null) speed += necklace.speed;
         return speed;
+    }
+
+    public float GetEquipFp()
+    {
+        float fp                 = 0;
+        if (weapon != null) fp   += weapon.fp;
+        if (armor != null) fp    += armor.fp;
+        if (helmet != null) fp   += helmet.fp;
+        if (glove != null) fp    += glove.fp;
+        if (shoes != null) fp    += shoes.fp;
+        if (ring != null) fp     += ring.fp;
+        if (necklace != null) fp += necklace.fp;
+        return fp;
+    }
+
+    public int GetEquipFriendlyAbility()
+    {
+        int friendlyAbility = 0;
+
+        if (weapon != null) friendlyAbility   += weapon.friendlyAbility;
+        if (armor != null) friendlyAbility    += armor.friendlyAbility;
+        if (helmet != null) friendlyAbility   += helmet.friendlyAbility;
+        if (glove != null) friendlyAbility    += glove.friendlyAbility;
+        if (shoes != null) friendlyAbility    += shoes.friendlyAbility;
+        if (ring != null) friendlyAbility     += ring.friendlyAbility;
+        if (necklace != null) friendlyAbility += necklace.friendlyAbility;
+        return friendlyAbility;
     }
 }

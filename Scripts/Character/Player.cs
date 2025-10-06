@@ -182,13 +182,22 @@ public class Player : Character
         
     }
 
-    protected override void SetLevelupStat()
+    protected override void LevelUp()
     {
-        base.SetLevelupStat();
+        base.LevelUp();
 
         fp = (DefaultSettings.defaultFp + (level*0.2f)) * (job == Job.Trainer ? 2.0f : 1.0f);
         friendlyAbility = (DefaultSettings.defaultFriendlyAbility + (int)(level * 0.2f)) * (job == Job.Artist ? 2 : 1);;
+        
+        // levelUp 시 실행될 event (상점 물품 업데이트)
+        PlayerEvent.levelUp.Invoke(level);
     }
+}
+
+public static class PlayerEvent
+{
+    public static Action<int> levelUp;
+    
 }
 
 public enum Job

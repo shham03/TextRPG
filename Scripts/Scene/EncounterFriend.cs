@@ -41,7 +41,7 @@ public class EncounterFriend
                         Console.Clear();
                         Print.WriteLine($"{first.name}의 차례!");
                         
-                        second.Attack(first);
+                        dmg = second.Attack(first);
                         Print.Damage(second,first,dmg);
                     }
                     else
