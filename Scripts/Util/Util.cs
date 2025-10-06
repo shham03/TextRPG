@@ -1,6 +1,4 @@
-﻿namespace TextRPG.Scripts.Util;
-
-public static class Util
+﻿public static class Util
 {
 
     public static T RandomPick<T>(List<T> list)

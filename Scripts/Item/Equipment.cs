@@ -11,17 +11,18 @@ public class Equipment : Item
     public float fp { get; set; }
 
     
-    public Equipment(string _name, string _infoMsg)
+    public Equipment(string _name, string _infoMsg , int _price)
     {
         name    = _name;
         infoMsg = _infoMsg;
+        price = _price;
     }
 }
 
 [Serializable]
 public class Weapon : Equipment
 {
-    public Weapon(string _name, string _infoMsg, int _atk) : base(_name, _infoMsg)
+    public Weapon(string _name, string _infoMsg, int _price, int _atk) : base(_name, _infoMsg, _price)
     {
         atk = _atk;
     }
@@ -36,7 +37,7 @@ public class Weapon : Equipment
 [Serializable]
 public class Armor : Equipment
 {
-    public Armor(string _name, string _infoMsg, int _def) : base(_name, _infoMsg)
+    public Armor(string _name, string _infoMsg, int _price,  int _def) : base(_name, _infoMsg, _price)
     {
         def = _def;
     }
@@ -49,7 +50,7 @@ public class Armor : Equipment
 
 public class Helmet : Equipment
 {
-    public Helmet(string _name, string _infoMsg, int _def) : base(_name, _infoMsg)
+    public Helmet(string _name, string _infoMsg, int _price, int _def) : base(_name, _infoMsg, _price)
     {
         def = _def;
     }
@@ -62,7 +63,7 @@ public class Helmet : Equipment
 
 public class Glove : Equipment
 {
-    public Glove(string _name, string _infoMsg, int _def) : base(_name, _infoMsg)
+    public Glove(string _name, string _infoMsg, int _price, int _def) : base(_name, _infoMsg, _price)
     {
         def = _def;
     }
@@ -75,7 +76,7 @@ public class Glove : Equipment
 
 public class Shoes : Equipment
 {
-    public Shoes(string _name, string _infoMsg, int _speed) : base(_name, _infoMsg)
+    public Shoes(string _name, string _infoMsg, int _price, int _speed) : base(_name, _infoMsg, _price)
     {
         speed = _speed;
     }
@@ -88,7 +89,7 @@ public class Shoes : Equipment
 
 public class Ring : Equipment
 {
-    public Ring(string _name, string _infoMsg, int _friendlyAbility) : base(_name, _infoMsg)
+    public Ring(string _name, string _infoMsg, int _price, int _friendlyAbility) : base(_name, _infoMsg, _price)
     {
         friendlyAbility = _friendlyAbility;
     }
@@ -101,7 +102,7 @@ public class Ring : Equipment
 
 public class Necklace : Equipment
 {
-    public Necklace(string _name, string _infoMsg, float _fp) : base(_name, _infoMsg)
+    public Necklace(string _name, string _infoMsg, int _price, float _fp) : base(_name, _infoMsg, _price)
     {
         fp = _fp;
     }

@@ -1,7 +1,7 @@
 ﻿
-public static class EncounterFriend
+public class EncounterFriend
 {
-    public static void Interaction(Game game, Friend friend, PlayerAction action)
+    public void Interaction(Game game, Friend friend, PlayerAction action)
     {
         // friend 의 행동 결정
         FriendAction friendAction = friend.GetAction();

@@ -1,12 +1,10 @@
 using System.Runtime.CompilerServices;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
-using TextRPG.Scripts.Util;
 
 [Serializable]
 public class Player : Character
 {
-    
     [JsonConverter(typeof(StringEnumConverter))] // 이거 없으면 enum 이 숫자로 저장, 불러오기 되어서 적용이 안됨
     public Job job { get; set; }
 
@@ -21,11 +19,10 @@ public class Player : Character
         gold = 1000;
 
         friends = new List<Friend>();
-
-        // 기본템 맞춰놓기
-        inventory.AddItem(new Armor("앞치마", "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.", 2));
-        inventory.AddItem(new Potion("츄르", "누구나 좋아하는 간식. 내가 먹을 수는 없다.", 10));
-        inventory.AddItem(new Weapon("다용도 가위", "이걸 어떻게 쓰는지는 내 몫이다.", 5));
+        
+        inventory.AddItem(ItemList.NewArmor(0));
+        inventory.AddItem(ItemList.NewWeapon(0));
+        inventory.AddItem(ItemList.NewPotion(0));
 
         fp = DefaultSettings.defaultFp;
         friendlyAbility = DefaultSettings.defaultFriendlyAbility;;

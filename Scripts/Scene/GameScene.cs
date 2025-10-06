@@ -1,7 +1,4 @@
-﻿using System.Drawing;
-using TextRPG.Scripts.Util;
-
-public static class GameScene
+﻿public static class GameScene
 {
     public static void RunAction(PlayerAction playerAction, Game game)
     {
@@ -305,6 +302,7 @@ public static class GameScene
 
         var friendDialogue = TextData.BaseTable.friend;
 
+        EncounterFriend encounterFriend = new EncounterFriend();
 
         while (true)
         {
@@ -325,7 +323,7 @@ public static class GameScene
                 break;
             }
 
-            EncounterFriend.Interaction(game, friend, selectedPlayerAction);
+            encounterFriend.Interaction(game, friend, selectedPlayerAction);
 
             if (game.player.isDead())
             {
