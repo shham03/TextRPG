@@ -97,7 +97,7 @@
                 string nextInfo = "";
 
                 bool equipped = false;
-                if (player.equipSlot.EquipCheck(player.inventory.items[i]))
+                if (player.equipSlot.EquipCheck(player.inventory.items[i].guid))
                 {
                     nextInfo += "[E]";
                     equipped =  true;
@@ -142,7 +142,7 @@
                 string nextInfo = "";
 
                 bool equipped = false;
-                if (player.equipSlot.EquipCheck(equipments[i]))
+                if (player.equipSlot.EquipCheck(equipments[i].guid))
                 {
                     nextInfo += "[E]";
                     equipped =  true;
@@ -415,26 +415,26 @@
 
 
         Console.WriteLine(PaddingRight("친화율", 10) + $": {player.fp}%");
-        if (player.equipSlot.GetEquipFp() > 0)
-            Console.Write($" + ({player.equipSlot.GetEquipFp()}%)");
+        if (player.GetEquipFp() > 0)
+            Console.Write($" + ({player.GetEquipFp()}%)");
 
         Console.WriteLine(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
-        if (player.equipSlot.GetEquipFriendlyAbility() > 0)
-            Console.Write($" + ({player.equipSlot.GetEquipFriendlyAbility()})");
+        if (player.GetEquipFriendlyAbility() > 0)
+            Console.Write($" + ({player.GetEquipFriendlyAbility()})");
 
         Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
-        if (player.equipSlot.GetEquipAtk() > 0)
-            Console.Write($" + ({player.equipSlot.GetEquipAtk()})");
+        if (player.GetEquipAtk() > 0)
+            Console.Write($" + ({player.GetEquipAtk()})");
 
         Console.WriteLine();
         Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
-        if (player.equipSlot.GetEquipDef() > 0)
-            Console.Write($" + ({player.equipSlot.GetEquipDef()})");
+        if (player.GetEquipDef() > 0)
+            Console.Write($" + ({player.GetEquipDef()})");
 
         Console.WriteLine();
         Console.WriteLine(PaddingRight("속도", 10) + $": {player.speed}");
-        if (player.equipSlot.GetEquipSpeed() > 0)
-            Console.Write($" + ({player.equipSlot.GetEquipSpeed()})");
+        if (player.GetEquipSpeed() > 0)
+            Console.Write($" + ({player.GetEquipSpeed()})");
 
         doubleLine();
     }
@@ -444,12 +444,12 @@
         Console.WriteLine($"[{player.name}]");
         Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
         Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
-        if (player.equipSlot.GetEquipAtk() > 0)
-            Console.Write($" + ({player.equipSlot.GetEquipAtk()})");
+        if (player.GetEquipAtk() > 0)
+            Console.Write($" + ({player.GetEquipAtk()})");
         Console.WriteLine();
         Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
-        if (player.equipSlot.GetEquipDef() > 0)
-            Console.Write($" + ({player.equipSlot.GetEquipDef()})");
+        if (player.GetEquipDef() > 0)
+            Console.Write($" + ({player.GetEquipDef()})");
     }
 
     public static void FriendInfoEncounter(Friend firend)

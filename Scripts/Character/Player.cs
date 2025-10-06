@@ -69,6 +69,12 @@ public class Player : Character
         
     }
     
+    public int GetEquipFriendlyAbility()
+    {
+        return 0;
+    }
+
+    
     public bool Patting(Friend target)
     {
         float avgFp = (fp + target.fp) / 2;

@@ -3,7 +3,7 @@
     "job": "Trainer",
     "friends": [],
     "friendlyAbility": 10,
-    "name": "srara",
+    "name": "sura",
     "atk": 10,
     "def": 5,
     "speed": 10,
@@ -14,38 +14,30 @@
     "level": 1,
     "exp": 0,
     "fp": 40.0,
-    "gold": 585,
+    "gold": 1000,
     "equipSlot": {
-      "weapon": {
-        "$type": "Weapon, TextRPG",
-        "atk": 5,
-        "def": 0,
-        "speed": 0,
-        "friendlyAbility": 0,
-        "fp": 0.0,
-        "name": "다용도 가위",
-        "infoMsg": "털을 자를 수도, 호신용으로 쓸 수도 있다.",
-        "price": 100
-      },
-      "armor": {
-        "$type": "Armor, TextRPG",
-        "atk": 0,
-        "def": 3,
-        "speed": 0,
-        "friendlyAbility": 0,
-        "fp": 0.0,
-        "name": "가죽 앞치마",
-        "infoMsg": "튼튼한 가죽으로 된 앞치마. 기본 앞치마보다 투박하다.",
-        "price": 500
-      },
-      "helmet": null,
-      "glove": null,
-      "shoes": null,
-      "ring": null,
-      "necklace": null
+      "weaponId": "a81f32ce-d205-4823-aef6-03b0a9dc9092",
+      "armorId": "ccab12b3-1d13-4e04-94d3-c97251a311f0",
+      "helmetId": null,
+      "gloveId": null,
+      "shoesId": null,
+      "ringId": null,
+      "necklaceId": null
     },
     "inventory": {
       "items": [
+        {
+          "$type": "Armor, TextRPG",
+          "atk": 0,
+          "def": 2,
+          "speed": 0,
+          "friendlyAbility": 0,
+          "fp": 0.0,
+          "name": "앞치마",
+          "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.",
+          "price": 100,
+          "guid": "ccab12b3-1d13-4e04-94d3-c97251a311f0"
+        },
         {
           "$type": "Weapon, TextRPG",
           "atk": 5,
@@ -55,31 +47,34 @@
           "fp": 0.0,
           "name": "다용도 가위",
           "infoMsg": "털을 자를 수도, 호신용으로 쓸 수도 있다.",
-          "price": 100
+          "price": 100,
+          "guid": "a81f32ce-d205-4823-aef6-03b0a9dc9092"
         },
         {
           "$type": "Potion, TextRPG",
           "amount": 5,
           "name": "쪼꼬만 츄르",
           "infoMsg": "누군가가 환장한다.",
-          "price": 10
-        },
-        {
-          "$type": "Armor, TextRPG",
-          "atk": 0,
-          "def": 3,
-          "speed": 0,
-          "friendlyAbility": 0,
-          "fp": 0.0,
-          "name": "가죽 앞치마",
-          "infoMsg": "튼튼한 가죽으로 된 앞치마. 기본 앞치마보다 투박하다.",
-          "price": 500
+          "price": 10,
+          "guid": "e0ed54b4-2679-43ce-bd7d-0d50b79c4385"
         }
       ]
     }
   },
   "shop": {
     "items": [
+      {
+        "$type": "Armor, TextRPG",
+        "atk": 0,
+        "def": 3,
+        "speed": 0,
+        "friendlyAbility": 0,
+        "fp": 0.0,
+        "name": "가죽 앞치마",
+        "infoMsg": "튼튼한 가죽으로 된 앞치마. 기본 앞치마보다 투박하다.",
+        "price": 500,
+        "guid": "a3ba3475-4e2d-4594-8701-8658a18cc776"
+      },
       {
         "$type": "Weapon, TextRPG",
         "atk": 8,
@@ -89,7 +84,8 @@
         "fp": 0.0,
         "name": "호신용 칼",
         "infoMsg": "딱 내 몸을 지키기에 안성맞춤인 칼이다.",
-        "price": 300
+        "price": 300,
+        "guid": "92438cdd-d100-4783-ae0f-9b86608e8467"
       },
       {
         "$type": "Helmet, TextRPG",
@@ -100,7 +96,8 @@
         "fp": 0.0,
         "name": "밀짚모자",
         "infoMsg": "햇볕을 가려주는 단순한 모자.",
-        "price": 100
+        "price": 100,
+        "guid": "3cabc115-b40a-4187-abf6-445e1252516b"
       },
       {
         "$type": "Glove, TextRPG",
@@ -111,7 +108,8 @@
         "fp": 0.0,
         "name": "천 장갑",
         "infoMsg": "가벼운 천으로 만든 장갑.",
-        "price": 100
+        "price": 100,
+        "guid": "2703fd67-368d-431b-aa86-8635373aabab"
       },
       {
         "$type": "Shoes, TextRPG",
@@ -122,7 +120,8 @@
         "fp": 0.0,
         "name": "슬리퍼",
         "infoMsg": "편안한 슬리퍼.",
-        "price": 100
+        "price": 100,
+        "guid": "2442fd6d-e77d-4a37-a0e3-69db28397784"
       },
       {
         "$type": "Ring, TextRPG",
@@ -133,7 +132,8 @@
         "fp": 0.0,
         "name": "구리 반지",
         "infoMsg": "저렴한 반지.",
-        "price": 100
+        "price": 100,
+        "guid": "3fbe228f-45d9-407d-8e29-3aabda453cdd"
       },
       {
         "$type": "Necklace, TextRPG",
@@ -144,18 +144,8 @@
         "fp": 1.0,
         "name": "방울달린 목걸이",
         "infoMsg": "딸랑딸랑 거린다.",
-        "price": 100
-      },
-      {
-        "$type": "Armor, TextRPG",
-        "atk": 0,
-        "def": 2,
-        "speed": 0,
-        "friendlyAbility": 0,
-        "fp": 0.0,
-        "name": "앞치마",
-        "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.",
-        "price": 100
+        "price": 100,
+        "guid": "3cb2e39f-7657-439d-ba79-bb5642486b3b"
       }
     ]
   }

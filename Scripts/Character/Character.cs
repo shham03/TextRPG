@@ -152,8 +152,8 @@ public class Character
     // 내공격력 - 상대 방어력 만큼 데미지
     public int Attack(Character target, bool isDefence = false, bool isCareless = false)
     {
-        int totalAtk = atk + equipSlot.GetEquipAtk();
-        int  targetDef = target.def + target.equipSlot.GetEquipDef();
+        int totalAtk = atk + GetEquipAtk();
+        int  targetDef = target.def + target.GetEquipDef();
         
         int dmg = totalAtk - (isDefence ? targetDef * 2 : targetDef);
         dmg = isCareless ? (int)(targetDef * 1.5f) : dmg;
@@ -163,4 +163,31 @@ public class Character
 
         return dmg;
     }
+
+    public int GetEquipAtk()
+    {
+        List<Equipment> equips = inventory.GetList<Equipment>();
+        
+        Equipment weapon = equips.SingleOrDefault(i => i.guid == equipSlot.weaponId);
+        //Equipment 
+        
+        return 0;
+    }
+
+    public int GetEquipDef()
+    {
+        return 0;
+    }
+
+    public int GetEquipSpeed()
+    {
+        return 0;
+    }
+
+    public float GetEquipFp()
+    {
+        return 0;
+    }
+
+    
 }
