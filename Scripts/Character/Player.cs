@@ -11,19 +11,20 @@ public class Player : Character
     public List<Friend> friends { get; private set; }
 
 
-   public Player(string _name) : base(_name)
+    public Player(string _name) : base(_name)
     {
-        job = Job.None;
+        job  = Job.None;
         gold = 1000;
 
         friends = new List<Friend>();
-        
+
         inventory.AddItem(ItemList.NewArmor(0));
         inventory.AddItem(ItemList.NewWeapon(0));
         inventory.AddItem(ItemList.NewPotion(0));
 
-        fp = DefaultSettings.defaultFp;
-        friendlyAbility = DefaultSettings.defaultFriendlyAbility;;
+        fp              = DefaultSettings.defaultFp;
+        friendlyAbility = DefaultSettings.defaultFriendlyAbility;
+        ;
     }
 
     public void SetJob(int _job)
@@ -33,16 +34,12 @@ public class Player : Character
 
         switch (job)
         {
-            case Job.Trainer:
-                fp = fp * 2.0f;
-                break;
-            
             case Job.Artist:
+                fp              = fp * 2.0f;
                 friendlyAbility = friendlyAbility * 2;
+
                 break;
-            
         }
-        
     }
 
     public override void ShowInfo(bool isClear = true)
@@ -64,59 +61,65 @@ public class Player : Character
     public bool Equip(Item _item)
     {
         return equipSlot.Equip(_item as Equipment);
-        
     }
 
     public void Unequip(string itemId)
     {
         equipSlot.UnEquip(itemId);
     }
-    
+
     public int GetEquipFriendlyAbility()
     {
         return 0;
     }
 
-    
+
     public bool Patting(Friend target)
     {
         float avgFp = (fp + GetEquipFriendlyAbility() + target.fp) / 2;
         avgFp += ((float)(target.maxHp - target.hp) / 2);
-        
-    
+
+
         float prob = (float)new Random().NextDouble();
         if (avgFp * 0.01f > prob)
         {
             target.Addlikeability(friendlyAbility + GetEquipFriendlyAbility());
             return true;
         }
-        
+
         return false;
     }
 
-    public void AddFriend(Friend friend)
+    public void AddFriend(Friend friend, bool encounter = true)
     {
         friends.Add(friend);
+        
         int friendGold = friend.gold;
-        
-        Print.ColorText("@(이)가  ",friend.name, ConsoleColor.Green,true,false);
-        Print.ColorText("@골드를 건넸다.",friendGold.ToString(), ConsoleColor.Yellow, false, true);
-        InputAct.EnterKeyInput();
-        
-        AddGold(friendGold);
-        friend.AddGold(-friendGold);
-        
-        int friendExp = friend.exp;
-        Print.ColorText("경험치 @을(를) 얻었다.",friendExp.ToString(),ConsoleColor.Green);
-        InputAct.EnterKeyInput();
-        
-        if (AddExp(friendExp))
+
+        if (encounter)
         {
-            Print.ColorText("레벨 @(이)가 되었다.", level.ToString(), ConsoleColor.Green);
+            Print.ColorText("@(이)가  ", friend.name, ConsoleColor.Green, true, false);
+            Print.ColorText("@골드를 건넸다.", friendGold.ToString(), ConsoleColor.Yellow, false, true);
             InputAct.EnterKeyInput();
+            AddGold(friendGold);    
+        }
+        
+        friend.AddGold(-friendGold);
+
+        int friendExp = friend.exp;
+        if (encounter)
+        {
+            Print.ColorText("경험치 @을(를) 얻었다.", friendExp.ToString(), ConsoleColor.Green);
+            InputAct.EnterKeyInput();
+
+            if (AddExp(friendExp))
+            {
+                Print.ColorText("레벨 @(이)가 되었다.", level.ToString(), ConsoleColor.Green);
+                InputAct.EnterKeyInput();
+            }
         }
         friend.AddExp(-friendExp);
-        
+
         switch (job)
         {
             case Job.Doctor:
@@ -129,22 +132,21 @@ public class Player : Character
 
     public void KillFriend(Friend friend)
     {
-        Print.ColorText("@(이)가 떨어뜨린 ",friend.name, ConsoleColor.Red,true,false);
-        Print.ColorText("@골드를 주웠다.",friend.gold.ToString(), ConsoleColor.Yellow, false, true);
+        Print.ColorText("@(이)가 떨어뜨린 ", friend.name, ConsoleColor.Red, true, false);
+        Print.ColorText("@골드를 주웠다.", friend.gold.ToString(), ConsoleColor.Yellow, false, true);
         InputAct.EnterKeyInput();
-        
+
         AddGold(friend.gold);
-        
+
         Console.Clear();
-        Print.ColorText("경험치 @을(를) 얻었다.",friend.exp.ToString(),ConsoleColor.Green);
+        Print.ColorText("경험치 @을(를) 얻었다.", friend.exp.ToString(), ConsoleColor.Green);
         InputAct.EnterKeyInput();
-        
+
         if (AddExp(friend.exp))
         {
-            Print.ColorText("레벨 @(이)가 되었다.", level.ToString(), ConsoleColor.Green);
+            Print.LevelUp(name, level);
             InputAct.EnterKeyInput();
         }
-        
     }
 
     public override void Dead()
@@ -154,7 +156,7 @@ public class Player : Character
             Friend lossFriend = Util.RandomPick(friends);
             Print.ColorText("@(이)가 떠났다.", lossFriend.name, ConsoleColor.Red);
             friends.Remove(lossFriend);
-            
+
             InputAct.EnterKeyInput();
         }
 
@@ -167,7 +169,7 @@ public class Player : Character
         {
             Print.WriteLine("행인이 당신을 당신을 안전한 곳으로 데리고 왔다.");
         }
-        
+
         InputAct.EnterKeyInput();
 
 
@@ -175,10 +177,10 @@ public class Player : Character
         exp = exp - lossExp;
         if (lossExp > 0)
         {
-            Print.ColorText("경험치 @를 잃었다.",lossExp.ToString(), ConsoleColor.Red);
+            Print.ColorText("경험치 @를 잃었다.", lossExp.ToString(), ConsoleColor.Red);
             InputAct.EnterKeyInput();
         }
-        
+
         int lossGold = (int)(gold * 0.2f);
         gold = gold - lossGold;
         if (lossGold > 0)
@@ -186,28 +188,37 @@ public class Player : Character
             Print.ColorText("@골드를 잃었다.", lossGold.ToString(), ConsoleColor.Red);
             InputAct.EnterKeyInput();
         }
-        
+
         // 체력 회복
         hp = maxHp;
-        
     }
 
     protected override void LevelUp()
     {
         base.LevelUp();
 
-        fp = (DefaultSettings.defaultFp + (level*0.2f)) * (job == Job.Trainer ? 2.0f : 1.0f);
-        friendlyAbility = (DefaultSettings.defaultFriendlyAbility + (int)(level * 0.2f)) * (job == Job.Artist ? 2 : 1);;
-        
+        fp              = (DefaultSettings.defaultFp + (level * 0.2f)) * (job == Job.Trainer ? 2.0f : 1.0f);
+        friendlyAbility = (DefaultSettings.defaultFriendlyAbility + (int)(level * 0.2f)) * (job == Job.Artist ? 2 : 1);
+        ;
+
         // levelUp 시 실행될 event (상점 물품 업데이트)
         PlayerEvent.levelUp.Invoke(level);
+    }
+
+    public override void Rest()
+    {
+        base.Rest();
+
+        for (int i = 0; i < friends.Count; ++i)
+        {
+            friends[i].Rest();
+        }
     }
 }
 
 public static class PlayerEvent
 {
     public static Action<int> levelUp;
-    
 }
 
 public enum Job

@@ -65,28 +65,44 @@ public class Game
         File.WriteAllText("save.json", json);
     }
 
-    public void LoadGame()
+    public bool LoadGame()
     {
-        string json = File.ReadAllText("save.json");
-
-        var options = new JsonSerializerSettings
+        try
         {
-            Formatting           = Formatting.Indented,
-            TypeNameHandling     = TypeNameHandling.Auto,
-            StringEscapeHandling = StringEscapeHandling.Default,
-
-
-            // private, protected 변수들도 역질렬화 가능 옵션
-            // JsonProperty 다 붙이거나 GetSerializableMemebers override 하거나 하는 방법도 있다고 함.
-            ContractResolver = new DefaultContractResolver
+            string json = File.ReadAllText("save.json");
+            var options = new JsonSerializerSettings
             {
-                DefaultMembersSearchFlags = System.Reflection.BindingFlags.Public
-                                            | System.Reflection.BindingFlags.NonPublic
-                                            | System.Reflection.BindingFlags.Instance
-            }
-        };
+                Formatting           = Formatting.Indented,
+                TypeNameHandling     = TypeNameHandling.Auto,
+                StringEscapeHandling = StringEscapeHandling.Default,
 
-        gameData = JsonConvert.DeserializeObject<GameData>(json, options);
+                // private, protected 변수들도 역질렬화 가능 옵션
+                // JsonProperty 다 붙이거나 GetSerializableMemebers override 하거나 하는 방법도 있다고 함.
+                ContractResolver = new DefaultContractResolver
+                {
+                    DefaultMembersSearchFlags = System.Reflection.BindingFlags.Public
+                                                | System.Reflection.BindingFlags.NonPublic
+                                                | System.Reflection.BindingFlags.Instance
+                }
+            };
+
+            gameData = JsonConvert.DeserializeObject<GameData>(json, options);
+            
+            return true;
+        }
+        catch
+        {
+            Console.WriteLine();
+            Print.WriteLine("저장 데이터가 없습니다.", ConsoleColor.DarkRed, false);
+            InputAct.EnterKeyInput();
+            return false;
+        }
+        
+
+     
+        
+
+      
     }
 
     public void Run()

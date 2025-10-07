@@ -45,9 +45,7 @@ public static class TextData
         string exeDir = Path.GetDirectoryName(exePath);
         string filePath = Path.Combine(exeDir, "TextData\\BaseDialogue.json");
         
-        //string filePath = Path.Combine(Environment.CurrentDirectory, "TextData\\TextData.json");
         
-            //= "E:\\sura\\coding\\TextRPG\\TextData\\BaseDialogue.json";
         string json;
 
         try
@@ -68,7 +66,7 @@ public static class TextData
         
         // Npc Dialogue
         filePath = Path.Combine(exeDir, "TextData\\NpcDialogue.json");  
-            //"E:\\sura\\coding\\TextRPG\\TextData\\NpcDialogue.json";
+        
         try
         {
             json = File.ReadAllText(filePath);

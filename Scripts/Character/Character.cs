@@ -90,20 +90,21 @@ public class Character
             return false;
         else
         {
-            while (exp > requireExp)
+            while (exp >= requireExp)
             {
                 exp -= requireExp;
-                level++;
+                LevelUp();
                 requireExp = level * 10;
             }
 
-            LevelUp();
             return true;
         }
     }
 
     protected virtual void LevelUp()
     {
+        level += 1;
+        
         atk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
         def = DefaultSettings.defaultDef + (int)(level * 0.2f);
 
@@ -121,7 +122,7 @@ public class Character
         stamina = int.Clamp(stamina += _stamina, 0, maxStamina);
     }
 
-    public void Rest()
+    public virtual void Rest()
     {
         hp      = maxHp;
         stamina = maxStamina;

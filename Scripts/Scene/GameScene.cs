@@ -23,15 +23,15 @@
             case PlayerAction.ShowInventory:
                 InventoryScene(game);
                 break;
-            
+
             case PlayerAction.Sort:
                 InventorySort(game);
                 break;
-            
+
             case PlayerAction.Equip:
                 EquipScene(game);
                 break;
-            
+
             case PlayerAction.Training:
                 TrainingScene(game);
                 break;
@@ -123,7 +123,7 @@
         InputAct.EnterKeyInput();
 
         Dictionary<string, List<List<string>>> exploreDialogue = TextData.BaseTable.randomExplore;
-        Random rnd = new Random();
+        Random                                 rnd             = new Random();
 
         int textSequenceIdx = rnd.Next(exploreDialogue["Intro"].Count);
 
@@ -203,8 +203,8 @@
         game.player.AddStamina(-lossStamina);
         InputAct.EnterKeyInput();
 
-        var townPatrolDialogue = TextData.BaseTable.townPatrol;
-        Random rnd = new Random();
+        var    townPatrolDialogue = TextData.BaseTable.townPatrol;
+        Random rnd                = new Random();
 
         int textSequenceIdx = rnd.Next(townPatrolDialogue["Intro"].Count);
         // 마을 순찰 스크립트 재생
@@ -225,8 +225,8 @@
                     InputAct.EnterKeyInput();
 
                     game.player.AddGold(gold);
-
-                }, rate = 20
+                },
+                rate = 20
             },
             new()
             {
@@ -234,7 +234,7 @@
                 {
                     textSequenceIdx = rnd.Next(townPatrolDialogue["LossGold"].Count);
                     OutputDioalogueSequence(townPatrolDialogue["LossGold"][textSequenceIdx]);
-                    
+
                     int gold = rnd.Next(10, 200);
                     gold = gold > game.player.gold ? game.player.gold : gold;
 
@@ -249,7 +249,8 @@
 
                     InputAct.EnterKeyInput();
                     game.player.AddGold(-gold);
-                }, rate = 20
+                },
+                rate = 20
             },
             new()
             {
@@ -257,7 +258,8 @@
                 {
                     textSequenceIdx = rnd.Next(townPatrolDialogue["Nothing"].Count);
                     OutputDioalogueSequence(townPatrolDialogue["Nothing"][textSequenceIdx]);
-                },rate=50
+                },
+                rate = 50
             },
         };
 
@@ -272,19 +274,19 @@
                     {
                         textSequenceIdx = rnd.Next(townPatrolDialogue["Friend"].Count);
                         OutputDioalogueSequence(townPatrolDialogue["Friend"][textSequenceIdx]);
-                        
-                        Friend friend = FriendList.MakeFriend(game.player.level);
-                        var friendDialogue = TextData.BaseTable.friend["Befriend"];
-                        string text = "@" + Util.RandomPick(friendDialogue);
+
+                        Friend friend         = FriendList.MakeFriend(game.player.level);
+                        var    friendDialogue = TextData.BaseTable.friend["Befriend"];
+                        string text           = "@" + Util.RandomPick(friendDialogue);
                         Print.ColorText(text, friend.name, ConsoleColor.Green);
                         InputAct.EnterKeyInput();
-                        
-                        game.player.AddFriend(friend);
+
+                        game.player.AddFriend(friend, false);
                     },
-                    rate = 30   // 합 100이 아니라... 실제 비율이 아님 상대 비율 됐음...
+                    rate = 30 // 합 100이 아니라... 실제 비율이 아님 상대 비율 됐음...
                 });
         }
-        
+
         Util.InvokeRateRandomRAction(randomActions);
     }
 
@@ -325,7 +327,7 @@
 
             if (game.player.isDead())
             {
-                Print.ColorText("[@](이)는 눈앞이 깜깜해졌다!", game.player.name, ConsoleColor.Red);
+                Print.ColorText("[@](은)는 눈앞이 깜깜해졌다!", game.player.name, ConsoleColor.Red);
                 InputAct.EnterKeyInput();
 
                 // 죽으면 친구, 골드 랜덤 잃기
@@ -392,15 +394,15 @@
         string sortType = game.player.inventory.Sort();
         // 어떤 정렬인지 알려주고 싶으면 내용 추가
     }
-    
+
     // 장비 Scene
     static void EquipScene(Game game)
     {
-        int inputKey = -1;
-        Player player = game.player;
-        
+        int    inputKey = -1;
+        Player player   = game.player;
+
         List<Equipment> equipments = player.inventory.GetList<Equipment>();
-        
+
         do
         {
             Print.InventoryEquipment(equipments, player);
@@ -429,6 +431,7 @@
                 {
                     Print.Equip(equipments[inputKey - 1].name, false);
                 }
+
                 InputAct.EnterKeyInput();
             }
         } while (true);
@@ -454,8 +457,8 @@
     // 여관 Scene
     static void InnScene(Game game)
     {
-        Random rnd = new Random();
-        int scriptIdx = 0;
+        Random rnd       = new Random();
+        int    scriptIdx = 0;
 
         var innDialogue = TextData.NpcTable.inn;
 
@@ -493,7 +496,7 @@
         // Rest 눌렀을 경우, 체크
         Console.Clear();
         var innDialogue = TextData.NpcTable.inn;
-        var innNpcName = TextData.NpcTable.npcName["Town"]["Inn"];
+        var innNpcName  = TextData.NpcTable.npcName["Town"]["Inn"];
 
         if (game.player.hp >= game.player.maxHp && game.player.stamina >= game.player.maxStamina)
         {
@@ -501,12 +504,12 @@
             InputAct.EnterKeyInput();
             return;
         }
-        
+
         int lossGold = 100;
         if (game.player.gold >= lossGold)
         {
-            
             game.player.Rest();
+            
             game.player.AddGold(-lossGold);
             Print.OutputRandomDialogueOnce(innNpcName, innDialogue[innNpcName]["Buy"]);
             InputAct.EnterKeyInput();
@@ -520,6 +523,12 @@
             InputAct.EnterKeyInput();
             Print.ColorText("@이 모두 회복 되었다.", "체력", ConsoleColor.Green);
             InputAct.EnterKeyInput();
+
+            if (game.player.friends.Count > 0)
+            {
+                Print.WriteLine("친구들도 모두 기운을 차렸다.");
+                InputAct.EnterKeyInput();
+            }
         }
         else
         {
@@ -531,10 +540,90 @@
 
     static void TrainingScene(Game game)
     {
-        Print.FriendList(game.player);
-        InputAct.EnterKeyInput();
+        int trainingStamina = 10;
+        
+        int inputKey        = -1;
+
+        var friendDialogue = TextData.BaseTable.friend;
+
+        List<Friend> friends = game.player.friends;
+        friends.Sort((a, b) => b.level.CompareTo(a.level));
+        
+        while (true)
+        {
+            Print.FriendList(game.player);
+            Print.InputEnterNumber("훈련할 친구의 번호를 입력하고 Enter를 입력해 주세요.");
+
+            inputKey = InputAct.GetInputKeyWithEnter();
+            if (inputKey == 0)
+                break;
+
+
+            if (inputKey <= friends.Count && inputKey >= 1)
+            {
+                float successRate = (float)new Random().NextDouble();
+
+                if (game.player.job == Job.Trainer)
+                {
+                    successRate *= 1.5f;
+                }
+
+
+                if (friends[inputKey - 1].stamina < trainingStamina)
+                {
+                    Print.ColorText("@(은)는 힘들어서 훈련할 수 없다.",friends[inputKey-1].name,ConsoleColor.DarkRed);
+                    InputAct.EnterKeyInput();
+                    continue;
+                }
+                
+                friends[inputKey - 1].AddStamina(-trainingStamina);
+
+                string dialogue = "";
+                if (successRate < 0.25f)
+                {
+                    // 실패
+                    dialogue = Util.RandomPick(friendDialogue["TrainingFail"]);
+                    Print.ColorText("@"+dialogue,friends[inputKey-1].name,ConsoleColor.DarkRed);
+                    InputAct.EnterKeyInput();
+                    
+                }
+                else if (successRate < 0.85f)
+                {
+                    // 성공
+                    dialogue = Util.RandomPick(friendDialogue["TrainingSuccess"]);
+                    Print.ColorText("@"+dialogue,friends[inputKey-1].name,ConsoleColor.Green);
+                    InputAct.EnterKeyInput();
+                    
+                    if (friends[inputKey - 1].AddExp(5))
+                    {
+                        Print.LevelUp(friends[inputKey - 1].name, friends[inputKey - 1].level);
+                        InputAct.EnterKeyInput();
+                    }
+
+                }
+                else
+                {
+                    // 대성공
+                    dialogue = Util.RandomPick(friendDialogue["TrainingGreat"]);
+                    Print.ColorText("@"+dialogue,friends[inputKey-1].name,ConsoleColor.Yellow);
+                    InputAct.EnterKeyInput();
+
+                    if (friends[inputKey - 1].AddExp(10))
+                    {
+                        Print.LevelUp(friends[inputKey - 1].name, friends[inputKey - 1].level);
+                        InputAct.EnterKeyInput();
+                    }
+                }
+                
+                
+            }
+
+
+            if (inputKey == 0)
+                break;
+        }
     }
-    
+
     // 상점 Scene
     static void ShopScene(Game game)
     {
@@ -542,7 +631,7 @@
         int    scriptIdx = 0;
 
         var shopDialogue = TextData.NpcTable.shop;
-        var shopNpcName = TextData.NpcTable.npcName["Town"]["Shop"];
+        var shopNpcName  = TextData.NpcTable.npcName["Town"]["Shop"];
 
         while (true)
         {
@@ -552,28 +641,26 @@
                     scriptIdx = rnd.Next(shopDialogue[shopNpcName]["Enter"].Count);
                     Print.OutputDialogue(shopNpcName, shopDialogue[shopNpcName]["Enter"][scriptIdx], 100);
                 });
-            
+
             if (playerAction == PlayerAction.PrevScene)
                 return;
-            
+
             switch (playerAction)
             {
                 case PlayerAction.Buy:
                     game.shop.InteractionBuyMode(game);
                     break;
-                
+
                 case PlayerAction.Sell:
                     game.shop.InteractionSellMode(game);
                     break;
-                
+
                 case PlayerAction.Talk:
                     Print.OutputRandomDialogueOnce(shopNpcName, shopDialogue[shopNpcName]["Talk"]);
                     InputAct.EnterKeyInput();
                     break;
             }
-            
         }
-
     }
 
 
@@ -610,10 +697,19 @@
     // 불러오기
     static void SelectLoad(Game game)
     {
-        game.LoadGame();
-        Print.WriteLine($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, false);
-        InputAct.EnterKeyInput();
-        Console.Clear();
+        if (game.LoadGame())
+        {
+            Print.WriteLine($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, false);
+            InputAct.EnterKeyInput();
+            Console.Clear();    
+        }
+        else
+        {
+            Print.WriteLine("새 게임을 시작합니다.");
+            InputAct.EnterKeyInput();
+            
+            RunAction(PlayerAction.NewGame,game);
+        }
     }
 
     // 캐릭터 생성
@@ -655,7 +751,7 @@
         int selectJob = 0;
         while (true)
         {
-            string[] jobName = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
+            string[] jobName    = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
             string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
 
             Print.WriteLine("> 원하는 직업의 번호를 입력해 주세요.", ConsoleColor.DarkGray);
@@ -701,11 +797,4 @@
         Console.Clear();
         return player;
     }
-}
-
-public class RandomAction
-{
-    public string name; // 이름이라도  지어주게...
-    public Action action;
-    public int rate;
 }

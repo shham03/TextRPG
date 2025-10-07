@@ -45,3 +45,11 @@
         
     }
 }
+
+
+public class RandomAction
+{
+    public string name; // 이름이라도  지어주게...
+    public Action action;
+    public int    rate;
+}

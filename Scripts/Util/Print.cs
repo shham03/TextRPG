@@ -166,30 +166,22 @@
         }
     }
 
+    public static void LevelUp(string name, int level)
+    {
+        Console.Clear();
+        ColorText(name,ConsoleColor.Green,false);
+        Console.Write("(은)는 레벨 ");
+        ColorText(level.ToString(), ConsoleColor.Green,false);
+        Console.Write("(이)가 되었다.");
+    }
+
     public static void FriendList(Player player)
     {
         Console.Clear();
 
         doubleLine();
-        string characterInfo = (PaddingRight("(1)", 5));
-        characterInfo += (PaddingRight(player.name, 24) + "| ");
-        characterInfo += (PaddingRight($"레벨 {player.level}", 10) + "| ");
-        characterInfo += (PaddingRight($"체력 {player.hp}/{player.maxHp}", 12) + "| ");
-        characterInfo += (PaddingRight($"스테미나 {player.stamina}/{player.maxStamina}", 16) + "| ");
-        string nextInfo = $"공격력 {player.atk}";
-        if (player.GetEquipAtk() > 0)
-            nextInfo += $"+({player.GetEquipAtk()})";
-        characterInfo += (PaddingRight(nextInfo, 14) + "| ");
-
-        nextInfo = $"방어력 {player.def}";
-        if (player.GetEquipDef() > 0)
-            nextInfo += $"+({player.GetEquipDef()})";
-        characterInfo += PaddingRight(nextInfo, 14);
-
-        Console.WriteLine(characterInfo);
-        SingleLine();
-
         Console.WriteLine("[친구 목록]");
+        
         if (player.friends.Count <= 0)
         {
             Console.WriteLine("친구가 없습니다.");
@@ -198,14 +190,14 @@
         {
             for (int i = 0; i < player.friends.Count; i++)
             {
-                characterInfo = PaddingRight($"({i + 2})", 5);
+                string characterInfo = PaddingRight($"({i + 1})", 5);
 
                 Friend friend = player.friends[i];
                 characterInfo += (PaddingRight(friend.name, 24) + "| ");
-                characterInfo += (PaddingRight($"레벨 {friend.level}", 10) + "| ");
+                characterInfo += (PaddingRight($"레벨 {friend.level}({friend.exp}/{friend.level * 10})", 14) + "| ");
                 characterInfo += (PaddingRight($"체력 {friend.hp}/{friend.maxHp}", 12) + "| ");
                 characterInfo += (PaddingRight($"스테미나 {friend.stamina}/{friend.maxStamina}", 16) + "| ");
-                nextInfo      =  $"공격력 {player.atk}";
+                string nextInfo =  $"공격력 {friend.atk}";
                 if (friend.GetEquipAtk() > 0)
                     nextInfo += $"+({friend.GetEquipAtk()})";
                 characterInfo += (PaddingRight(nextInfo, 14) + "| ");
