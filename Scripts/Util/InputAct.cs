@@ -86,7 +86,6 @@ public static class InputAct
                 ableInput.Add(PlayerAction.Training);
                 ableInput.Add(PlayerAction.ShowPlayerInfo);
                 ableInput.Add(PlayerAction.ShowInventory);
-                ableInput.Add(PlayerAction.ShowFriends);
                 ableInput.Add(PlayerAction.Save);
                 break;
 
@@ -96,10 +95,10 @@ public static class InputAct
                 ableInput.Add(PlayerAction.Sort);
                 break;
 
-            case GameSceneType.FriendList:
+            case GameSceneType.Training:
                 ableInput.Add(PlayerAction.PrevScene);
                 break;
-
+                
             case GameSceneType.PlayerInfo:
                 ableInput.Add(PlayerAction.PrevScene);
                 break;
@@ -160,7 +159,6 @@ public enum PlayerAction
 
     ShowPlayerInfo,
     ShowInventory,
-    ShowFriends,
 
     PrevScene,
 

@@ -23,7 +23,11 @@ public class Character
     public int level { get; protected set; }
     public int exp   { get; protected set; }
 
+    // 호감 성공률 (호감율)
     public float fp { get; protected set; } // friendly probability~
+    
+    // 호감도 상승치
+    public int friendlyAbility {get; protected set;}
 
 
     // 플레이어면 골드, 몬스터면 전리품골드, NPC면 소지골드 등...
@@ -156,7 +160,7 @@ public class Character
         int  targetDef = target.def + target.GetEquipDef();
         
         int dmg = totalAtk - (isDefence ? targetDef * 2 : targetDef);
-        dmg = isCareless ? (int)(targetDef * 1.5f) : dmg;
+        dmg = isCareless ? (int)(dmg * 1.2f) : dmg;
         dmg = int.Clamp(dmg, 0, dmg);
 
         target.Damage(dmg);
@@ -167,27 +171,82 @@ public class Character
     public int GetEquipAtk()
     {
         List<Equipment> equips = inventory.GetList<Equipment>();
+        int equipAtk = 0;
         
-        Equipment weapon = equips.SingleOrDefault(i => i.guid == equipSlot.weaponId);
-        //Equipment 
+        equipAtk += equipSlot.weaponId !="" ? equips.SingleOrDefault(i => i.id == equipSlot.weaponId).atk : 0;
+        equipAtk += equipSlot.armorId !="" ?  equips.SingleOrDefault(i => i.id == equipSlot.armorId).atk : 0;
+        equipAtk += equipSlot.helmetId !=""? equips.SingleOrDefault(i => i.id == equipSlot.helmetId).atk : 0;
+        equipAtk += equipSlot.gloveId !=""? equips.SingleOrDefault(i => i.id == equipSlot.gloveId).atk : 0;
+        equipAtk += equipSlot.shoesId !=""? equips.SingleOrDefault(i => i.id == equipSlot.shoesId).atk : 0;
+        equipAtk += equipSlot.ringId != ""? equips.SingleOrDefault(i => i.id == equipSlot.ringId).atk : 0;
+        equipAtk += equipSlot.necklaceId != ""? equips.SingleOrDefault(i => i.id == equipSlot.necklaceId).atk : 0;
         
-        return 0;
+        return equipAtk;
     }
 
     public int GetEquipDef()
     {
-        return 0;
+        List<Equipment> equips   = inventory.GetList<Equipment>();
+        int             equipDef = 0;
+        
+        equipDef += equipSlot.weaponId !="" ? equips.SingleOrDefault(i => i.id == equipSlot.weaponId).def : 0;
+        equipDef += equipSlot.armorId !="" ?  equips.SingleOrDefault(i => i.id == equipSlot.armorId).def : 0;
+        equipDef += equipSlot.helmetId !=""? equips.SingleOrDefault(i => i.id == equipSlot.helmetId).def : 0;
+        equipDef += equipSlot.gloveId !=""? equips.SingleOrDefault(i => i.id == equipSlot.gloveId).def : 0;
+        equipDef += equipSlot.shoesId !=""? equips.SingleOrDefault(i => i.id == equipSlot.shoesId).def : 0;
+        equipDef += equipSlot.ringId != ""? equips.SingleOrDefault(i => i.id == equipSlot.ringId).def : 0;
+        equipDef += equipSlot.necklaceId != ""? equips.SingleOrDefault(i => i.id == equipSlot.necklaceId).def : 0;
+        return equipDef;
     }
 
     public int GetEquipSpeed()
     {
-        return 0;
+        List<Equipment> equips   = inventory.GetList<Equipment>();
+        int             equipSpeed = 0;
+        
+        equipSpeed += equipSlot.weaponId !="" ? equips.SingleOrDefault(i => i.id == equipSlot.weaponId).speed : 0;
+        equipSpeed += equipSlot.armorId !="" ?  equips.SingleOrDefault(i => i.id == equipSlot.armorId).speed : 0;
+        equipSpeed += equipSlot.helmetId !=""? equips.SingleOrDefault(i => i.id == equipSlot.helmetId).speed : 0;
+        equipSpeed += equipSlot.gloveId !=""? equips.SingleOrDefault(i => i.id == equipSlot.gloveId).speed : 0;
+        equipSpeed += equipSlot.shoesId !=""? equips.SingleOrDefault(i => i.id == equipSlot.shoesId).speed : 0;
+        equipSpeed += equipSlot.ringId != ""? equips.SingleOrDefault(i => i.id == equipSlot.ringId).speed : 0;
+        equipSpeed += equipSlot.necklaceId != ""? equips.SingleOrDefault(i => i.id == equipSlot.necklaceId).speed : 0;
+        return equipSpeed;
     }
 
     public float GetEquipFp()
     {
-        return 0;
+        List<Equipment> equips   = inventory.GetList<Equipment>();
+        float             equipFp = 0;
+        
+        equipFp += equipSlot.weaponId !="" ? equips.SingleOrDefault(i => i.id == equipSlot.weaponId).fp : 0;
+        equipFp += equipSlot.armorId !="" ?  equips.SingleOrDefault(i => i.id == equipSlot.armorId).fp : 0;
+        equipFp += equipSlot.helmetId !=""? equips.SingleOrDefault(i => i.id == equipSlot.helmetId).fp : 0;
+        equipFp += equipSlot.gloveId !=""? equips.SingleOrDefault(i => i.id == equipSlot.gloveId).fp : 0;
+        equipFp += equipSlot.shoesId !=""? equips.SingleOrDefault(i => i.id == equipSlot.shoesId).fp : 0;
+        equipFp += equipSlot.ringId != ""? equips.SingleOrDefault(i => i.id == equipSlot.ringId).fp : 0;
+        equipFp += equipSlot.necklaceId != ""? equips.SingleOrDefault(i => i.id == equipSlot.necklaceId).fp : 0;
+        
+        return equipFp;
     }
+    
+    public int GetEquipFriendlyAbility()
+    {
+        List<Equipment> equips               = inventory.GetList<Equipment>();
+        int             equipFriendlyAbility = 0;
+        
+        equipFriendlyAbility += equipSlot.weaponId !="" ? equips.SingleOrDefault(i => i.id == equipSlot.weaponId).friendlyAbility : 0;
+        equipFriendlyAbility += equipSlot.armorId !="" ?  equips.SingleOrDefault(i => i.id == equipSlot.armorId).friendlyAbility : 0;
+        equipFriendlyAbility += equipSlot.helmetId !=""? equips.SingleOrDefault(i => i.id == equipSlot.helmetId).friendlyAbility : 0;
+        equipFriendlyAbility += equipSlot.gloveId !=""? equips.SingleOrDefault(i => i.id == equipSlot.gloveId).friendlyAbility : 0;
+        equipFriendlyAbility += equipSlot.shoesId !=""? equips.SingleOrDefault(i => i.id == equipSlot.shoesId).friendlyAbility : 0;
+        equipFriendlyAbility += equipSlot.ringId != ""? equips.SingleOrDefault(i => i.id == equipSlot.ringId).friendlyAbility : 0;
+        equipFriendlyAbility += equipSlot.necklaceId != ""? equips.SingleOrDefault(i => i.id == equipSlot.necklaceId).friendlyAbility : 0;
+        
+        return equipFriendlyAbility;
+    }
+    
+    
 
     
 }

@@ -7,14 +7,14 @@ public class Item
     public int price { get; set; }
 
     // 저장데이터 로드 후 장비템과 템창에 있는 아이템이 같은 아이템이 아니게 되어 필요해졌음...
-    public string guid { get; private set; }
+    public string id { get; private set; }
 
     public Item()
     {
         name    = "";
         infoMsg = "";
         price   = 100;
-        guid    = Guid.NewGuid().ToString();
+        id    = Guid.NewGuid().ToString();
     }
 
     public Item(string _name, string _infoMsg, int _price)
@@ -22,7 +22,7 @@ public class Item
         name    = _name;
         infoMsg = _infoMsg;
         price   = _price;
-        guid    = Guid.NewGuid().ToString();
+        id    = Guid.NewGuid().ToString();
     }
 
     public virtual string GetViewingInfo()

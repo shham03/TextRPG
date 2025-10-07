@@ -102,6 +102,8 @@ public class Shop
                 player.AddGold((int)(playerItems[inputKey - 1].price * 0.85f));
             
                 items.Add(playerItems[inputKey - 1]);
+                
+                player.Unequip(playerItems[inputKey - 1].id);
                 playerItems.Remove(playerItems[inputKey - 1]);
             }
             else

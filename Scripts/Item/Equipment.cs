@@ -1,7 +1,7 @@
 ﻿[Serializable]
 public class Equipment : Item
 {
-    public int atk { get; set; }
+    public int atk   { get; set; }
     public int def { get; set; }
     
     public int speed { get; set; }

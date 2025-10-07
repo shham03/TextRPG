@@ -1,28 +1,57 @@
 {
   "player": {
-    "job": "Trainer",
-    "friends": [],
-    "friendlyAbility": 10,
-    "name": "sura",
+    "job": "Breeder",
+    "friends": [
+      {
+        "likeability": 100,
+        "name": "😳볼 빨간 전기 쥐",
+        "atk": 10,
+        "def": 1,
+        "speed": 10,
+        "maxHp": 20,
+        "hp": 20,
+        "maxStamina": 20,
+        "stamina": 20,
+        "level": 2,
+        "exp": 0,
+        "fp": 58.0,
+        "friendlyAbility": 0,
+        "gold": 0,
+        "equipSlot": {
+          "weaponId": "",
+          "armorId": "",
+          "helmetId": "",
+          "gloveId": "",
+          "shoesId": "",
+          "ringId": "",
+          "necklaceId": ""
+        },
+        "inventory": {
+          "items": []
+        }
+      }
+    ],
+    "name": "sra",
     "atk": 10,
-    "def": 5,
+    "def": 2,
     "speed": 10,
     "maxHp": 50,
-    "hp": 50,
-    "maxStamina": 20,
-    "stamina": 20,
+    "hp": 32,
+    "maxStamina": 50,
+    "stamina": 40,
     "level": 1,
-    "exp": 0,
-    "fp": 40.0,
-    "gold": 1000,
+    "exp": 6,
+    "fp": 20.0,
+    "friendlyAbility": 10,
+    "gold": 1020,
     "equipSlot": {
-      "weaponId": "a81f32ce-d205-4823-aef6-03b0a9dc9092",
-      "armorId": "ccab12b3-1d13-4e04-94d3-c97251a311f0",
-      "helmetId": null,
-      "gloveId": null,
-      "shoesId": null,
-      "ringId": null,
-      "necklaceId": null
+      "weaponId": "94c63123-122a-45d4-8817-4980fdecedda",
+      "armorId": "5df5eaf1-2255-48ff-978e-28392778c33e",
+      "helmetId": "",
+      "gloveId": "",
+      "shoesId": "",
+      "ringId": "",
+      "necklaceId": ""
     },
     "inventory": {
       "items": [
@@ -36,7 +65,7 @@
           "name": "앞치마",
           "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.",
           "price": 100,
-          "guid": "ccab12b3-1d13-4e04-94d3-c97251a311f0"
+          "id": "5df5eaf1-2255-48ff-978e-28392778c33e"
         },
         {
           "$type": "Weapon, TextRPG",
@@ -48,7 +77,7 @@
           "name": "다용도 가위",
           "infoMsg": "털을 자를 수도, 호신용으로 쓸 수도 있다.",
           "price": 100,
-          "guid": "a81f32ce-d205-4823-aef6-03b0a9dc9092"
+          "id": "94c63123-122a-45d4-8817-4980fdecedda"
         },
         {
           "$type": "Potion, TextRPG",
@@ -56,7 +85,7 @@
           "name": "쪼꼬만 츄르",
           "infoMsg": "누군가가 환장한다.",
           "price": 10,
-          "guid": "e0ed54b4-2679-43ce-bd7d-0d50b79c4385"
+          "id": "cec1c724-e273-4ff5-b70e-13146825844a"
         }
       ]
     }
@@ -73,7 +102,7 @@
         "name": "가죽 앞치마",
         "infoMsg": "튼튼한 가죽으로 된 앞치마. 기본 앞치마보다 투박하다.",
         "price": 500,
-        "guid": "a3ba3475-4e2d-4594-8701-8658a18cc776"
+        "id": "90dec769-9c93-4257-bd4c-868f0acb0d27"
       },
       {
         "$type": "Weapon, TextRPG",
@@ -85,7 +114,7 @@
         "name": "호신용 칼",
         "infoMsg": "딱 내 몸을 지키기에 안성맞춤인 칼이다.",
         "price": 300,
-        "guid": "92438cdd-d100-4783-ae0f-9b86608e8467"
+        "id": "5f0f2848-e897-4e8c-8c54-f487c2249092"
       },
       {
         "$type": "Helmet, TextRPG",
@@ -97,7 +126,7 @@
         "name": "밀짚모자",
         "infoMsg": "햇볕을 가려주는 단순한 모자.",
         "price": 100,
-        "guid": "3cabc115-b40a-4187-abf6-445e1252516b"
+        "id": "822a506c-930b-4127-a8b0-ca691192bef7"
       },
       {
         "$type": "Glove, TextRPG",
@@ -109,7 +138,7 @@
         "name": "천 장갑",
         "infoMsg": "가벼운 천으로 만든 장갑.",
         "price": 100,
-        "guid": "2703fd67-368d-431b-aa86-8635373aabab"
+        "id": "dd2e232b-1c8b-4152-b90b-feea6bdb27c8"
       },
       {
         "$type": "Shoes, TextRPG",
@@ -121,7 +150,7 @@
         "name": "슬리퍼",
         "infoMsg": "편안한 슬리퍼.",
         "price": 100,
-        "guid": "2442fd6d-e77d-4a37-a0e3-69db28397784"
+        "id": "37ceef68-4324-4d74-b04f-cca5cd85af3e"
       },
       {
         "$type": "Ring, TextRPG",
@@ -133,7 +162,7 @@
         "name": "구리 반지",
         "infoMsg": "저렴한 반지.",
         "price": 100,
-        "guid": "3fbe228f-45d9-407d-8e29-3aabda453cdd"
+        "id": "ae54f9ef-75d5-4409-9be0-5aca63b5490b"
       },
       {
         "$type": "Necklace, TextRPG",
@@ -145,7 +174,7 @@
         "name": "방울달린 목걸이",
         "infoMsg": "딸랑딸랑 거린다.",
         "price": 100,
-        "guid": "3cb2e39f-7657-439d-ba79-bb5642486b3b"
+        "id": "df20fc40-d8d2-48cc-95af-5b2673662309"
       }
     ]
   }

@@ -32,10 +32,8 @@
                 EquipScene(game);
                 break;
             
-            case PlayerAction.ShowFriends:
-                break;
-
             case PlayerAction.Training:
+                TrainingScene(game);
                 break;
 
             case PlayerAction.SelectPlace:
@@ -330,9 +328,8 @@
                 Print.ColorText("[@](이)는 눈앞이 깜깜해졌다!", game.player.name, ConsoleColor.Red);
                 InputAct.EnterKeyInput();
 
-                game.player.Dead();
                 // 죽으면 친구, 골드 랜덤 잃기
-                InputAct.EnterKeyInput();
+                game.player.Dead();
                 break;
             }
 
@@ -377,8 +374,10 @@
     // 정보 확인 Scene
     static void ShowInfoScene(Game game)
     {
-        CommonSceneRoutine(GameSceneType.PlayerInfo, game,
-            () => { game.player.ShowInfo(); });
+        game.player.ShowInfo();
+        InputAct.EnterKeyInput();
+        // CommonSceneRoutine(GameSceneType.PlayerInfo, game,
+        //     () => {  });
     }
 
     // RunAction 을 타고 들어온 인벤토리 Scene 
@@ -529,6 +528,13 @@
         }
     }
 
+
+    static void TrainingScene(Game game)
+    {
+        Print.FriendList(game.player);
+        InputAct.EnterKeyInput();
+    }
+    
     // 상점 Scene
     static void ShopScene(Game game)
     {

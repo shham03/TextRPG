@@ -10,8 +10,6 @@ public class Player : Character
 
     public List<Friend> friends { get; private set; }
 
-    // 호감도 상승치
-    public int friendlyAbility {get; private set;}
 
    public Player(string _name) : base(_name)
     {
@@ -68,6 +66,11 @@ public class Player : Character
         return equipSlot.Equip(_item as Equipment);
         
     }
+
+    public void Unequip(string itemId)
+    {
+        equipSlot.UnEquip(itemId);
+    }
     
     public int GetEquipFriendlyAbility()
     {
@@ -77,14 +80,14 @@ public class Player : Character
     
     public bool Patting(Friend target)
     {
-        float avgFp = (fp + target.fp) / 2;
+        float avgFp = (fp + GetEquipFriendlyAbility() + target.fp) / 2;
         avgFp += ((float)(target.maxHp - target.hp) / 2);
         
     
         float prob = (float)new Random().NextDouble();
         if (avgFp * 0.01f > prob)
         {
-            target.Addlikeability(friendlyAbility);
+            target.Addlikeability(friendlyAbility + GetEquipFriendlyAbility());
             return true;
         }
         
@@ -150,14 +153,15 @@ public class Player : Character
         {
             Friend lossFriend = Util.RandomPick(friends);
             Print.ColorText("@(이)가 떠났다.", lossFriend.name, ConsoleColor.Red);
+            friends.Remove(lossFriend);
             
             InputAct.EnterKeyInput();
         }
 
+
         if (friends.Count > 0)
         {
             Print.ColorText("@(이)가 당신을 안전한 곳으로 데리고 왔다.", Util.RandomPick(friends).name, ConsoleColor.Green);
-           
         }
         else
         {

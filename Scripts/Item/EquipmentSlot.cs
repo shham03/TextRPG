@@ -1,13 +1,13 @@
 ﻿[Serializable]
 public class EquipmentSlot
 {
-    private string _weaponId;
-    private string _armorId;
-    private string _helmetId;
-    private string _gloveId;
-    private string _shoesId;
-    private string _ringId;
-    private string _necklaceId;
+    private string _weaponId   = "";
+    private string _armorId    = "";
+    private string _helmetId   = "";
+    private string _gloveId    = "";
+    private string _shoesId    = "";
+    private string _ringId     = "";
+    private string _necklaceId = "";
 
     public string weaponId
     {
@@ -57,27 +57,45 @@ public class EquipmentSlot
         switch (item)
         {
             case Weapon i:
-                return EquipToggle(ref _weaponId, item.guid);
+                return EquipToggle(ref _weaponId, item.id);
 
             case Armor i:
-                return EquipToggle(ref _armorId, item.guid);
+                return EquipToggle(ref _armorId, item.id);
 
             case Helmet i:
-                return EquipToggle(ref _helmetId, item.guid);
+                return EquipToggle(ref _helmetId, item.id);
             case Glove i:
-                return EquipToggle(ref _gloveId, item.guid);
+                return EquipToggle(ref _gloveId, item.id);
 
             case Shoes i:
-                return EquipToggle(ref _shoesId, item.guid);
+                return EquipToggle(ref _shoesId, item.id);
 
             case Ring i:
-                return EquipToggle(ref _ringId, item.guid);
+                return EquipToggle(ref _ringId, item.id);
 
             case Necklace i:
-                return EquipToggle(ref _necklaceId, item.guid);
+                return EquipToggle(ref _necklaceId, item.id);
         }
 
         return false;
+    }
+
+    public void UnEquip(string id)
+    {
+        if (id == weaponId)
+            weaponId = "";
+        else if (id == armorId)
+            armorId = "";
+        else if (id == helmetId)
+            helmetId = "";
+        else if (id == gloveId)
+            gloveId = "";
+        else if (id == shoesId)
+            shoesId = "";
+        else if (id == ringId)
+            ringId = "";
+        else if (id == necklaceId)
+            necklaceId = "";
     }
 
     bool EquipToggle(ref string slotId, string equipId)
@@ -94,7 +112,7 @@ public class EquipmentSlot
         }
     }
 
-    
+
     public bool EquipCheck(string id)
     {
         if (weaponId == id)

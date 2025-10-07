@@ -97,7 +97,7 @@
                 string nextInfo = "";
 
                 bool equipped = false;
-                if (player.equipSlot.EquipCheck(player.inventory.items[i].guid))
+                if (player.equipSlot.EquipCheck(player.inventory.items[i].id))
                 {
                     nextInfo += "[E]";
                     equipped =  true;
@@ -142,7 +142,7 @@
                 string nextInfo = "";
 
                 bool equipped = false;
-                if (player.equipSlot.EquipCheck(equipments[i].guid))
+                if (player.equipSlot.EquipCheck(equipments[i].id))
                 {
                     nextInfo += "[E]";
                     equipped =  true;
@@ -164,6 +164,62 @@
                 }
             }
         }
+    }
+
+    public static void FriendList(Player player)
+    {
+        Console.Clear();
+
+        doubleLine();
+        string characterInfo = (PaddingRight("(1)", 5));
+        characterInfo += (PaddingRight(player.name, 24) + "| ");
+        characterInfo += (PaddingRight($"레벨 {player.level}", 10) + "| ");
+        characterInfo += (PaddingRight($"체력 {player.hp}/{player.maxHp}", 12) + "| ");
+        characterInfo += (PaddingRight($"스테미나 {player.stamina}/{player.maxStamina}", 16) + "| ");
+        string nextInfo = $"공격력 {player.atk}";
+        if (player.GetEquipAtk() > 0)
+            nextInfo += $"+({player.GetEquipAtk()})";
+        characterInfo += (PaddingRight(nextInfo, 14) + "| ");
+
+        nextInfo = $"방어력 {player.def}";
+        if (player.GetEquipDef() > 0)
+            nextInfo += $"+({player.GetEquipDef()})";
+        characterInfo += PaddingRight(nextInfo, 14);
+
+        Console.WriteLine(characterInfo);
+        SingleLine();
+
+        Console.WriteLine("[친구 목록]");
+        if (player.friends.Count <= 0)
+        {
+            Console.WriteLine("친구가 없습니다.");
+        }
+        else
+        {
+            for (int i = 0; i < player.friends.Count; i++)
+            {
+                characterInfo = PaddingRight($"({i + 2})", 5);
+
+                Friend friend = player.friends[i];
+                characterInfo += (PaddingRight(friend.name, 24) + "| ");
+                characterInfo += (PaddingRight($"레벨 {friend.level}", 10) + "| ");
+                characterInfo += (PaddingRight($"체력 {friend.hp}/{friend.maxHp}", 12) + "| ");
+                characterInfo += (PaddingRight($"스테미나 {friend.stamina}/{friend.maxStamina}", 16) + "| ");
+                nextInfo      =  $"공격력 {player.atk}";
+                if (friend.GetEquipAtk() > 0)
+                    nextInfo += $"+({friend.GetEquipAtk()})";
+                characterInfo += (PaddingRight(nextInfo, 14) + "| ");
+
+                nextInfo = $"방어력 {friend.def}";
+                if (friend.GetEquipDef() > 0)
+                    nextInfo += $"+({friend.GetEquipDef()})";
+                characterInfo += PaddingRight(nextInfo, 14);
+
+                Console.WriteLine(characterInfo);
+            }
+        }
+
+        doubleLine();
     }
 
     // 예쁜 패딩 하기
@@ -413,15 +469,16 @@
         Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
         Console.WriteLine(PaddingRight("스테미나", 10) + $": {player.stamina} / {player.maxStamina}");
 
-
-        Console.WriteLine(PaddingRight("친화율", 10) + $": {player.fp}%");
+        Console.Write(PaddingRight("친화율", 10) + $": {player.fp}%");
         if (player.GetEquipFp() > 0)
             Console.Write($" + ({player.GetEquipFp()}%)");
 
-        Console.WriteLine(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
+        Console.WriteLine();
+        Console.Write(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
         if (player.GetEquipFriendlyAbility() > 0)
             Console.Write($" + ({player.GetEquipFriendlyAbility()})");
 
+        Console.WriteLine();
         Console.Write(PaddingRight("공격력", 10) + $": {player.atk}");
         if (player.GetEquipAtk() > 0)
             Console.Write($" + ({player.GetEquipAtk()})");
@@ -498,12 +555,12 @@
 
     static void SingleLine()
     {
-        Console.WriteLine("-------------------------------------------------------------");
+        Console.WriteLine("--------------------------------------------------------------------------------------------");
     }
 
     static void doubleLine()
     {
-        Console.WriteLine("=============================================================");
+        Console.WriteLine("============================================================================================");
     }
 
     public static void OutputRandomDialogueOnce(List<string> dialogues)

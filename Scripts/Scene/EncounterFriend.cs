@@ -17,7 +17,8 @@ public class EncounterFriend
                 {
                     Character first;
                     Character second;
-                    if (game.player.speed >= friend.speed)
+                    if (game.player.speed + game.player.GetEquipSpeed()
+                        >= friend.speed +  friend.GetEquipSpeed())
                     {
                         first = game.player;
                         second = friend;
@@ -80,7 +81,7 @@ public class EncounterFriend
                 }
                 else
                 {
-                    Print.WriteLine($"{friend.name}(이)는 {friend.name}(이)를 멀뚱멀뚱 바라본다.");
+                    Print.WriteLine($"{friend.name}(이)는 {game.player.name}(이)를 멀뚱멀뚱 바라본다.");
                 }
                 break;
                 
