@@ -9,6 +9,7 @@ public class Shop
     public void Init()
     {
         items = new List<Item>();
+        items.Add(ItemList.NewPotion(0));
         items.Add(ItemList.NewArmor(1));
         items.Add(ItemList.NewWeapon(1));
         items.Add(ItemList.NewHelmet(0));
@@ -50,7 +51,10 @@ public class Shop
                     player.AddGold(-items[inputKey - 1].price);
                     Print.ColorText("@(를)을 구매했습니다.", items[inputKey - 1].name, ConsoleColor.Cyan);
                     InputAct.EnterKeyInput();
-                    items.Remove(items[inputKey - 1]);
+                    
+                    // 포션은 계속 팔아
+                    if(items[inputKey-1] is Potion == false)
+                        items.Remove(items[inputKey - 1]);
                 }
                 else
                 {
@@ -101,7 +105,8 @@ public class Shop
                
                 player.AddGold((int)(playerItems[inputKey - 1].price * 0.85f));
             
-                items.Add(playerItems[inputKey - 1]);
+                if(playerItems[inputKey - 1] is Potion == false)
+                    items.Add(playerItems[inputKey - 1]);
                 
                 player.Unequip(playerItems[inputKey - 1].id);
                 playerItems.Remove(playerItems[inputKey - 1]);

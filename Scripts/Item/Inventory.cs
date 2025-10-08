@@ -11,7 +11,36 @@ public class Inventory
 
     public void AddItem(Item item)
     {
-        items.Add(item);
+        if (item is Potion == true)
+        {
+            Item myItem = items.Find(i => i.name == item.name);
+            
+            if (myItem == null)
+            {
+                Potion potion    = item as Potion;
+                Potion newPotion = new Potion(potion.name, potion.infoMsg, potion.price, potion.amount);
+                newPotion.AddCount();
+                items.Add(newPotion);
+            }
+            else
+            {
+                Potion potion    = myItem as Potion;
+                potion.AddCount();
+            }
+        }
+        else
+        {
+            items.Add(item);
+        }
+    }
+
+    public void UsePotion(Character character, Item item)
+    {
+
+        if (item.Use(character) == 0)
+        {
+            RemoveItem(item);
+        }
     }
 
     public void RemoveItem(Item item)
@@ -24,9 +53,20 @@ public class Inventory
         items.RemoveAt(index);
     }
 
-    public List<T> GetList<T>()
+    public void UsePotion(Potion potion)
     {
-        return items.OfType<T>().ToList();
+    }
+
+    public List<T> GetList<T>() where T : Item
+    {
+        List<T> list = new List<T>();
+        for (int i = 0; i < items.Count; i++)
+        {
+            if(items[i] is T)
+                list.Add(items[i] as T);
+        }
+
+        return list;
     }
     
     // 타입 정렬 순서

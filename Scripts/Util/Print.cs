@@ -70,7 +70,7 @@ public static class Print
                 itemInfo += PaddingRight(itemList[i].name, 16);
                 itemInfo += "| ";
 
-                itemInfo += PaddingRight(itemList[i].GetViewingInfo(), 16);
+                itemInfo += PaddingRight(itemList[i].GetViewingInfo(true), 16);
                 itemInfo += "| " + itemList[i].infoMsg;
 
                 Console.WriteLine($"{itemInfo}");
@@ -81,35 +81,35 @@ public static class Print
     }
 
     // 장비된 아이템 보여주는 거
-    public static void Inventory(Player player)
+    public static void ItemList(List<Item> items, Player player, bool showGold= true)
     {
         Console.Clear();
 
-        if (player.inventory.items.Count == 0)
+        if (items.Count == 0)
         {
             Console.WriteLine("가진 아이템이 없습니다.");
         }
         else
         {
             ColorText("[아이템 목록]", ConsoleColor.Yellow, true);
-            for (int i = 0; i < player.inventory.items.Count; i++)
+            for (int i = 0; i < items.Count; i++)
             {
                 string itemInfo = PaddingRight($"({i + 1})", 5);
 
                 string nextInfo = "";
 
                 bool equipped = false;
-                if (player.equipSlot.EquipCheck(player.inventory.items[i].id))
+                if (player.equipSlot.EquipCheck(items[i].id))
                 {
                     nextInfo += "[E]";
                     equipped =  true;
                 }
 
-                itemInfo += PaddingRight(nextInfo + player.inventory.items[i].name, 16);
+                itemInfo += PaddingRight(nextInfo + items[i].name, 16);
                 itemInfo += "| ";
 
-                itemInfo += PaddingRight(player.inventory.items[i].GetViewingInfo(), 16);
-                itemInfo += "| " + player.inventory.items[i].infoMsg;
+                itemInfo += PaddingRight(items[i].GetViewingInfo(), 16);
+                itemInfo += "| " + items[i].infoMsg;
 
                 if (equipped)
                 {
@@ -121,8 +121,12 @@ public static class Print
                 }
             }
 
-            SingleLine();
-            Console.WriteLine($"소지 골드 : {player.gold}");
+            if (showGold)
+            {
+                SingleLine();
+                Console.WriteLine($"소지 골드 : {player.gold}");    
+            }
+            
         }
     }
 
@@ -381,7 +385,6 @@ public static class Print
         Console.WriteLine("|    ___|.----.|__|.-----.-----.--|  |.-----.|  |");
         Console.WriteLine("|    ___||   _||  ||  -__|     |  _  ||__ --||__|");
         Console.WriteLine("|___|    |__|  |__||_____|__|__|_____||_____||__|");
-        Console.WriteLine("                                                 ");
         Console.WriteLine("  ___        __                 __ _______ __    ");
         Console.WriteLine(".'  _|.----.|__|.-----.-----.--|  |     __|  |   ");
         Console.WriteLine("|   _||   _||  ||  -__|     |  _  |__     |__|   ");
@@ -547,7 +550,7 @@ public static class Print
         SingleLine();
         ColorText("[총 전투력] @", $" {player.name}(과)와 친구들의 전투력의 합", ConsoleColor.DarkGray, false);
         Console.WriteLine(
-            $"총 레벨 : {player.GetTotalLevel()} | 평균 레벨 : {player.GetAverageLevel()} | 총 공격력 : {player.GetTotalAtk()} | 총 방어력 : {player.GetTotalDef()}");
+            $"평균 레벨 : {player.GetAverageLevel()} | 총 공격력 : {player.GetTotalAtk()} | 총 방어력 : {player.GetTotalDef()}");
         SingleLine();
     }
 
@@ -558,7 +561,8 @@ public static class Print
         ColorText("@의 데미지!", damage.ToString(), ConsoleColor.Red, false);
     }
 
-    public static void WriteLine(string text, ConsoleColor color = ConsoleColor.White, bool isClear = true)
+    
+    public static void WriteLine(string text, bool isClear = true, ConsoleColor color = ConsoleColor.White)
     {
         if (isClear)
             Console.Clear();
@@ -609,7 +613,7 @@ public static class Print
         }
         SingleLine();
         Console.WriteLine($"남은 이동 횟수 : {dungeon.remainMoveCount}");
-        WriteLine("> 방향키로 이동할 수 있습니다. | ◎ : 출구", ConsoleColor.DarkGray,false);
+        WriteLine("> 방향키로 이동할 수 있습니다. | ◎ : 출구", false,ConsoleColor.DarkGray);
         doubleLine();
     }
 

@@ -67,6 +67,10 @@
             case PlayerAction.RandomExplore:
                 RandomExploreScene(game);
                 break;
+            
+            case PlayerAction.Recover:
+                RecoverScene(game);
+                break;
         }
     }
 
@@ -178,7 +182,7 @@
 
         if (game.player.stamina < lossStamina)
         {
-            Print.WriteLine("너무 힘들어서 갈 수가 없다.", ConsoleColor.Red, true);
+            Print.WriteLine("너무 힘들어서 갈 수가 없다.", true, ConsoleColor.Red);
             Print.ColorText("현재 스테미나 : @", game.player.stamina.ToString(), ConsoleColor.Yellow, false);
             InputAct.EnterKeyInput();
             return;
@@ -300,7 +304,7 @@
             // player 행동 선택
             PlayerAction selectedPlayerAction = InputAct.InputAction(GameSceneType.Encounter);
 
-            if (PlayerAction.Run == selectedPlayerAction)
+            if (selectedPlayerAction == PlayerAction.Run)
             {
                 if (isDungeon == false)
                 {
@@ -314,7 +318,11 @@
                     InputAct.EnterKeyInput();
                     continue;
                 }
-                
+            }
+            else if (selectedPlayerAction == PlayerAction.Recover)
+            {
+                RunAction(PlayerAction.Recover, game);
+                continue;
             }
 
             encounterFriend.Interaction(game, friend, selectedPlayerAction);
@@ -490,6 +498,42 @@
                     break;
             }
         }
+    }
+
+    static void RecoverScene(Game game)
+    {
+        int    inputKey = 0;
+        Player player   = game.player;
+
+        do
+        {
+            List<Potion> potions = player.inventory.GetList<Potion>();
+            List<Item> items = potions.Cast<Item>().ToList();
+            
+            Print.ItemList(items, player,false);
+            Print.InputEnterNumber("사용할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
+
+            inputKey = InputAct.GetInputKeyWithEnter();
+
+            if (inputKey == 0)
+                break;
+
+            if (inputKey > items.Count || inputKey < 1)
+            {
+                Print.WrongNumKey(items.Count);
+            }
+            else
+            {
+                // 포션 번호 잘 눌렀을 때
+                player.inventory.UsePotion(player,potions[inputKey - 1]);
+
+                Print.ColorText($"{player.name}의 HP가 @ 회복 되었습니다.", potions[inputKey - 1].amount.ToString(), ConsoleColor.Green,false);
+                Print.WriteLine($"현재 HP : {player.hp}/{player.maxHp}", false);
+                
+                InputAct.EnterKeyInput();
+            }
+            
+        } while (true);
     }
 
     static void RestScene(Game game)
@@ -717,7 +761,7 @@
     static void SelectSave(Game game)
     {
         game.SaveGame();
-        Print.WriteLine("\n저장완료💾", ConsoleColor.Green, false);
+        Print.WriteLine("\n저장완료💾",false, ConsoleColor.Green);
         InputAct.EnterKeyInput();
         Console.Clear();
     }
@@ -727,7 +771,7 @@
     {
         if (game.LoadGame())
         {
-            Print.WriteLine($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, false);
+            Print.WriteLine($"\n돌아와서 기뻐! {game.player.name}!", false, ConsoleColor.Green);
             InputAct.EnterKeyInput();
             Console.Clear();
         }
@@ -782,7 +826,7 @@
             string[] jobName    = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
             string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
 
-            Print.WriteLine("> 원하는 직업의 번호를 입력해 주세요.", ConsoleColor.DarkGray);
+            Print.WriteLine("> 원하는 직업의 번호를 입력해 주세요.", true,ConsoleColor.DarkGray);
             Print.AbleInputMenu(jobName);
 
             int inputKey = InputAct.GetInputKey();
@@ -790,7 +834,7 @@
 
             if (inputKey >= 1 && inputKey <= 4)
             {
-                Print.WriteLine(jobName[inputKey - 1], ConsoleColor.Yellow);
+                Print.WriteLine(jobName[inputKey - 1], true, ConsoleColor.Yellow);
                 Console.WriteLine(TextData.BaseTable.createPlayerJobInfo[jobNameEng[inputKey - 1]]);
 
                 Print.AbleInputMenu(new string[] { "✔️결정", "⬅️다시 선택" });

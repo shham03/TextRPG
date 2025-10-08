@@ -27,7 +27,7 @@ public class Weapon : Equipment
         atk = _atk;
     }
 
-    public override string GetViewingInfo()
+    public override string GetViewingInfo(bool isShop = false)
     {
         return "공격력 +" + atk.ToString();
     }
@@ -42,7 +42,7 @@ public class Armor : Equipment
         def = _def;
     }
 
-    public override string GetViewingInfo()
+    public override string GetViewingInfo(bool isShop = false)
     {
         return "방어력 +" + def.ToString();
     }
@@ -55,7 +55,7 @@ public class Helmet : Equipment
         def = _def;
     }
 
-    public override string GetViewingInfo()
+    public override string GetViewingInfo(bool isShop = false)
     {
         return "방어력 +" + def.ToString();
     }
@@ -68,7 +68,7 @@ public class Glove : Equipment
         def = _def;
     }
 
-    public override string GetViewingInfo()
+    public override string GetViewingInfo(bool isShop = false)
     {
         return "방어력 +" + def.ToString();
     }
@@ -81,7 +81,7 @@ public class Shoes : Equipment
         speed = _speed;
     }
 
-    public override string GetViewingInfo()
+    public override string GetViewingInfo(bool isShop = false)
     {
         return "스피드 +" + speed.ToString();
     }
@@ -94,7 +94,7 @@ public class Ring : Equipment
         friendlyAbility = _friendlyAbility;
     }
 
-    public override string GetViewingInfo()
+    public override string GetViewingInfo(bool isShop = false)
     {
         return "친화도 +" + friendlyAbility.ToString();
     }
@@ -107,7 +107,7 @@ public class Necklace : Equipment
         fp = _fp;
     }
 
-    public override string GetViewingInfo()
+    public override string GetViewingInfo(bool isShop = false)
     {
         return "친화율 +" + fp.ToString() +"%";
     }

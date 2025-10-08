@@ -108,7 +108,7 @@ public class Character
         atk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
         def = DefaultSettings.defaultDef + (int)(level * 0.2f);
 
-        maxHp = DefaultSettings.defaultMaxHp + (level * 5);
+        maxHp = DefaultSettings.defaultMaxHp + ((level-1) * 5);
         hp    = maxHp;
 
         speed = DefaultSettings.defaultSpeed + (level - 1);

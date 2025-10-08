@@ -1,6 +1,6 @@
 {
   "player": {
-    "job": "Breeder",
+    "job": "Trainer",
     "friends": [],
     "name": "sura",
     "atk": 10,
@@ -14,7 +14,7 @@
     "exp": 0,
     "fp": 20.0,
     "friendlyAbility": 10,
-    "gold": 1000,
+    "gold": 950,
     "equipSlot": {
       "weaponId": "",
       "armorId": "",
@@ -35,8 +35,9 @@
           "fp": 0.0,
           "name": "앞치마",
           "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.",
+          "count": 1,
           "price": 100,
-          "id": "75a799c2-a0e3-4c7e-a022-81ea1e30b38a"
+          "id": "054bd0e6-cde3-4b45-bd3a-8376a4c2db3b"
         },
         {
           "$type": "Weapon, TextRPG",
@@ -47,22 +48,33 @@
           "fp": 0.0,
           "name": "다용도 가위",
           "infoMsg": "털을 자를 수도, 호신용으로 쓸 수도 있다.",
+          "count": 1,
           "price": 100,
-          "id": "41a21140-98ae-4831-973c-f5bb4451b9e1"
+          "id": "ef735b83-fef9-4805-91a9-e2c76a5b9a45"
         },
         {
           "$type": "Potion, TextRPG",
           "amount": 5,
           "name": "쪼꼬만 츄르",
           "infoMsg": "누군가가 환장한다.",
+          "count": 6,
           "price": 10,
-          "id": "f50e8c50-768f-4f7f-bcd2-a8d0d1c3d89f"
+          "id": "a45d0e4e-06f9-40ff-959f-8efa15326672"
         }
       ]
     }
   },
   "shop": {
     "items": [
+      {
+        "$type": "Potion, TextRPG",
+        "amount": 5,
+        "name": "쪼꼬만 츄르",
+        "infoMsg": "누군가가 환장한다.",
+        "count": 1,
+        "price": 10,
+        "id": "a536eb01-eeb0-48b3-9c5e-0df8d3956446"
+      },
       {
         "$type": "Armor, TextRPG",
         "atk": 0,
@@ -72,8 +84,9 @@
         "fp": 0.0,
         "name": "가죽 앞치마",
         "infoMsg": "튼튼한 가죽으로 된 앞치마. 기본 앞치마보다 투박하다.",
+        "count": 1,
         "price": 500,
-        "id": "086271d7-fc70-4a1b-a5a1-c6420fbe656a"
+        "id": "4dd8d426-01e9-4844-ba31-d27c225f4fb6"
       },
       {
         "$type": "Weapon, TextRPG",
@@ -84,8 +97,9 @@
         "fp": 0.0,
         "name": "호신용 칼",
         "infoMsg": "딱 내 몸을 지키기에 안성맞춤인 칼이다.",
+        "count": 1,
         "price": 300,
-        "id": "fbe5f5b5-0422-4306-97fb-69871fb1078d"
+        "id": "b73db76e-a7cd-4b8e-aa77-b208d70fad5a"
       },
       {
         "$type": "Helmet, TextRPG",
@@ -96,8 +110,9 @@
         "fp": 0.0,
         "name": "밀짚모자",
         "infoMsg": "햇볕을 가려주는 단순한 모자.",
+        "count": 1,
         "price": 100,
-        "id": "73b9ce14-7377-4709-ae53-aba0949e2d66"
+        "id": "014e552e-3f83-471f-9f02-1d3d2ad9e7de"
       },
       {
         "$type": "Glove, TextRPG",
@@ -108,8 +123,9 @@
         "fp": 0.0,
         "name": "천 장갑",
         "infoMsg": "가벼운 천으로 만든 장갑.",
+        "count": 1,
         "price": 100,
-        "id": "7704f7d6-8eb6-4dcc-8cbc-4217d883200d"
+        "id": "9c0428ab-85c0-45c9-a728-ba8a2d380730"
       },
       {
         "$type": "Shoes, TextRPG",
@@ -120,8 +136,9 @@
         "fp": 0.0,
         "name": "슬리퍼",
         "infoMsg": "편안한 슬리퍼.",
+        "count": 1,
         "price": 100,
-        "id": "38cb30f8-2a44-47de-b01b-c8a88813a1e7"
+        "id": "ffb0fc54-b090-4068-81ea-ede86bb51519"
       },
       {
         "$type": "Ring, TextRPG",
@@ -132,8 +149,9 @@
         "fp": 0.0,
         "name": "구리 반지",
         "infoMsg": "저렴한 반지.",
+        "count": 1,
         "price": 100,
-        "id": "2c803d11-8416-423e-8eb7-97df9834563b"
+        "id": "fbc90a84-92aa-4201-9ece-db6f5194b2f4"
       },
       {
         "$type": "Necklace, TextRPG",
@@ -144,8 +162,9 @@
         "fp": 1.0,
         "name": "방울달린 목걸이",
         "infoMsg": "딸랑딸랑 거린다.",
+        "count": 1,
         "price": 100,
-        "id": "33059834-0bce-4fc5-9870-46cfd126e0d4"
+        "id": "f9c235ca-4c9a-4c5a-a555-b21860d4cbbc"
       }
     ]
   }

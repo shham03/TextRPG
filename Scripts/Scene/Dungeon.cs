@@ -114,11 +114,27 @@ public class Dungeon
                     break;
             }
 
+            remainMoveCount -= 1;
+            
             Console.Clear();
             Print.Dungeon(this);
 
 
-            bool isDead = false;
+
+            if (remainMoveCount == 0)
+            {
+                if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] != DungeonRoomState.Exit)
+                {
+                    
+                    Print.WriteLine("클리어 실패!",false);
+                    InputAct.EnterKeyInput();
+                    // 공략 실패
+                    break;
+                }
+                
+            }
+
+
             if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] == DungeonRoomState.Gold)
             {
                 int addedGold = rnd.Next(minGold, maxGold);
@@ -128,29 +144,32 @@ public class Dungeon
                 gold += addedGold;
 
                 dungeonRooms[(int)playerPos.X][(int)playerPos.Y] = DungeonRoomState.Empty;
-                {
-                    break;
-                }
+                
             }
             else if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] == DungeonRoomState.Encounter)
             {
                 Friend encounterFriend = GameScene.EncounterScene(game, true);
+                
                 dungeonRooms[(int)playerPos.X][(int)playerPos.Y] = DungeonRoomState.Empty;
 
                 if (encounterFriend == null)
                 {
-                    isDead = true;
+                    playerPos = new Vector2(0, 0);
+                }
+                else
+                {
+                    // 무찌른 던전 friends에 넣어놓기
+                    friends.Add(encounterFriend);
                 }
             }
             else if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] == DungeonRoomState.Exit)
             {
-            }
-
-            if (isDead)
-            {
-                // 처음으로
+                Print.WriteLine("던전을 클리어!",false);
+                InputAct.EnterKeyInput();
                 break;
             }
+
+            
         }
     }
 }

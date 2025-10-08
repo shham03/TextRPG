@@ -122,6 +122,7 @@ public static class InputAct
                 ableInput.Add(PlayerAction.Attack);
                 ableInput.Add(PlayerAction.Defence);
                 ableInput.Add(PlayerAction.Patting);
+                ableInput.Add(PlayerAction.Recover);
                 ableInput.Add(PlayerAction.Run);
                 break;
 
@@ -135,7 +136,7 @@ public static class InputAct
             case GameSceneType.SelectDungeon:
                 ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.DungeonEasy);
-                ableInput.Add(PlayerAction.DungeonNormal );
+                ableInput.Add(PlayerAction.DungeonNormal);
                 ableInput.Add(PlayerAction.DungeonHard);
                 break;
 
@@ -186,7 +187,8 @@ public enum PlayerAction
 
     Attack,
     Defence,
-    Patting, // 몬스터 쓰담쓰담 
+    Patting, // 몬스터 쓰담쓰담
+    Recover,
     Run,
 
     Equip,

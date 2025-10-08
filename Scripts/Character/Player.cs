@@ -20,7 +20,6 @@ public class Player : Character
 
         inventory.AddItem(ItemList.NewArmor(0));
         inventory.AddItem(ItemList.NewWeapon(0));
-        inventory.AddItem(ItemList.NewPotion(0));
 
         fp              = DefaultSettings.defaultFp;
         friendlyAbility = DefaultSettings.defaultFriendlyAbility;
@@ -54,7 +53,7 @@ public class Player : Character
 
     public void ShowInventory()
     {
-        Print.Inventory(this);
+        Print.ItemList(inventory.items,this);
     }
 
     // 진짜 inventory 만들어야겠다... 이대로 쓰고 싶지 않아...

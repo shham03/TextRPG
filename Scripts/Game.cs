@@ -93,7 +93,7 @@ public class Game
         catch
         {
             Console.WriteLine();
-            Print.WriteLine("저장 데이터가 없습니다.", ConsoleColor.DarkRed, false);
+            Print.WriteLine("저장 데이터가 없습니다.",false, ConsoleColor.DarkRed);
             InputAct.EnterKeyInput();
             return false;
         }
