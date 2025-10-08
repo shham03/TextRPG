@@ -285,7 +285,7 @@ public static class Print
     // Enter 키 입력 문구 출력
     public static void EnterKeyInput()
     {
-        Console.WriteLine();
+        //Console.WriteLine();
         ColorText("> Enter", ConsoleColor.DarkGray, true);
     }
 
@@ -532,16 +532,45 @@ public static class Print
         Console.Write(PaddingRight("방어력", 10) + $": {player.def}");
         if (player.GetEquipDef() > 0)
             Console.Write($" + ({player.GetEquipDef()})");
+        
+        Console.WriteLine();
+        Console.Write(PaddingRight("친화율", 10) + $": {player.fp}%");
+        if (player.GetEquipFp() > 0)
+            Console.Write($" + ({player.GetEquipFp()}%)");
+
+        Console.WriteLine();
+        Console.Write(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
+        if (player.GetEquipFriendlyAbility() > 0)
+            Console.Write($" + ({player.GetEquipFriendlyAbility()})");
     }
 
-    public static void FriendInfoEncounter(Friend firend)
+    public static void PlayerInfoDungeon(Player player)
+    {
+        Console.WriteLine($"[{player.name}와 친구들]");
+        Console.WriteLine(PaddingRight("총 체력", 10) + $": {player.GetTotalHp()}/{player.GetTotalMaxHp()}");
+        Console.WriteLine(PaddingRight("총 공격력", 10) + $": {player.GetTotalAtk()}");
+        Console.WriteLine(PaddingRight("총 방어력", 10) + $": {player.GetTotalDef()}");
+        
+        Console.Write(PaddingRight("친화율", 10) + $": {player.fp}%");
+        if (player.GetEquipFp() > 0)
+            Console.Write($" + ({player.GetEquipFp()}%)");
+
+        Console.WriteLine();
+        Console.Write(PaddingRight("친화력", 10) + $": {player.friendlyAbility}");
+        if (player.GetEquipFriendlyAbility() > 0)
+            Console.Write($" + ({player.GetEquipFriendlyAbility()})");
+        
+    }
+
+    public static void FriendInfoEncounter(Friend friend)
     {
         doubleLine();
-        Console.WriteLine($"[{firend.name}]");
-        Console.WriteLine(PaddingRight("체력", 10) + $": {firend.hp} / {firend.maxHp}");
-        Console.WriteLine(PaddingRight("공격력", 10) + $": {firend.atk}");
-        Console.WriteLine(PaddingRight("방어력", 10) + $": {firend.def}");
-        Console.WriteLine(PaddingRight("호감도", 10) + $": {firend.likeability}");
+        Console.WriteLine($"[Lv.{friend.level} | {friend.name}]");
+        Console.WriteLine(PaddingRight("체력", 10) + $": {friend.hp} / {friend.maxHp}");
+        Console.WriteLine(PaddingRight("공격력", 10) + $": {friend.atk}");
+        Console.WriteLine(PaddingRight("방어력", 10) + $": {friend.def}");
+        Console.WriteLine(PaddingRight("친화율", 10) + $": {friend.fp:F2}%");
+        Console.WriteLine(PaddingRight("호감도", 10) + $": {friend.likeability}");
         doubleLine();
     }
 
@@ -551,7 +580,6 @@ public static class Print
         ColorText("[총 전투력] @", $" {player.name}(과)와 친구들의 전투력의 합", ConsoleColor.DarkGray, false);
         Console.WriteLine(
             $"평균 레벨 : {player.GetAverageLevel()} | 총 공격력 : {player.GetTotalAtk()} | 총 방어력 : {player.GetTotalDef()}");
-        SingleLine();
     }
 
     public static void Damage(Character attacker, Character defender, int damage)
@@ -613,6 +641,7 @@ public static class Print
         }
         SingleLine();
         Console.WriteLine($"남은 이동 횟수 : {dungeon.remainMoveCount}");
+        Console.WriteLine($"누적 골드 : {dungeon.gold} | 누적 경험치 : {dungeon.exp} | 모인 친구 : {dungeon.friends.Count}");
         WriteLine("> 방향키로 이동할 수 있습니다. | ◎ : 출구", false,ConsoleColor.DarkGray);
         doubleLine();
     }
@@ -631,6 +660,9 @@ public static void SelectDungeon()
         Console.WriteLine("             {}  /  \\_/\\=/\\_/  \\     /  `-.\\=/.-'  \\ ()");
         Console.WriteLine();
         
+        SingleLine();
+        Console.WriteLine("⚠️던전에서 나타나는 친구들은 던전 밖 친구들과 달리 강력합니다.");
+        Console.WriteLine("[총 방어력 입장 제한] 쉬움 : 5⬆️ | 보통 : 10⬆️ | 어려움 : 20⬆️");
     }
 
     public static void Town()
@@ -644,6 +676,23 @@ public static void SelectDungeon()
         Console.WriteLine("|o o o|* * *  |::  |. .| []  []  []  []|o| # # #  |. . |o o o o  |((|))");
         Console.WriteLine("|o o o|**  ** |:  :|. .| []  []  []    |o| # # #  |. . |o o o o  |((|))");
         Console.WriteLine("|_[]__|__[]___|_||_|__<|____________;;_|_|___/\\___|_.|_|____[]___| |");
+    }
+
+    public static void DungeonClear()
+    {
+        Console.Clear();
+        Console.WriteLine(@"________                                            ");
+        Console.WriteLine(@"\______ \  __ __  ____    ____   ____  ____   ____  ");
+        Console.WriteLine(@" |    |  \|  |  \/    \  / ___\_/ __ \/  _ \ /    \ ");
+        Console.WriteLine(@" |    `   \  |  /   |  \/ /_/  >  ___(  <_> )   |  \");
+        Console.WriteLine(@"/_______  /____/|___|  /\___  / \___  >____/|___|  /");
+        Console.WriteLine(@"        \/           \//_____/      \/           \/ ");
+        Console.WriteLine(@"_________ .____     ___________   _____ __________  ");
+        Console.WriteLine(@"\_   ___ \|    |    \_   _____/  /  _  \\______   \ ");
+        Console.WriteLine(@"/    \  \/|    |     |    __)_  /  /_\  \|       _/ ");
+        Console.WriteLine(@"\     \___|    |___  |        \/    |    \    |   \ ");
+        Console.WriteLine(@" \______  /_______ \/_______  /\____|__  /____|_  / ");
+        Console.WriteLine(@"        \/        \/        \/         \/       \/  ");
     }
 
     static void SingleLine()

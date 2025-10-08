@@ -70,7 +70,7 @@ public class Character
         Print.CharacterShowInfo(this, isClear);
     }
 
-    public virtual void ShowInfoInEncounter()
+    public virtual void ShowInfoInEncounter(bool isDungeon = false)
     {
         Print.CharacterShowInfo(this, true);
     }

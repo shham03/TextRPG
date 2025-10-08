@@ -46,9 +46,16 @@ public class Player : Character
         Print.CharacterShowInfo(this, isClear);
     }
 
-    public override void ShowInfoInEncounter()
+    public override void ShowInfoInEncounter(bool isDungeon = false)
     {
-        Print.PlayerInfoEncounter(this);
+        if (isDungeon)
+        {
+            Print.PlayerInfoDungeon(this);
+        }
+        else
+        {
+            Print.PlayerInfoEncounter(this);
+        }
     }
 
     public void ShowInventory()
@@ -72,13 +79,14 @@ public class Player : Character
         return 0;
     }
 
-
+    // 쓰다듬기
     public bool Patting(Friend target)
     {
         float avgFp = (fp + GetEquipFriendlyAbility() + target.fp) / 2;
+        // hp 적을수록 친화율 높아짐
         avgFp += ((float)(target.maxHp - target.hp) / 2);
-
-
+        
+        
         float prob = (float)new Random().NextDouble();
         if (avgFp * 0.01f > prob)
         {
@@ -224,6 +232,20 @@ public class Player : Character
     public int GetAverageLevel()
     {
         return GetTotalLevel() / (friends.Count + 1);
+    }
+
+    public int GetTotalHp()
+    {
+        int totalHp = hp;
+        totalHp += friends.Sum(f => f.hp);
+        return totalHp;
+    }
+
+    public int GetTotalMaxHp()
+    {
+        int totalMaxHp =  maxHp;
+        totalMaxHp += friends.Sum(f => f.maxHp);
+        return totalMaxHp;
     }
     
     public int GetTotalAtk()

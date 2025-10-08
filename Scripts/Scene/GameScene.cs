@@ -67,7 +67,7 @@
             case PlayerAction.RandomExplore:
                 RandomExploreScene(game);
                 break;
-            
+
             case PlayerAction.Recover:
                 RecoverScene(game);
                 break;
@@ -281,9 +281,10 @@
 
 
     // 친구(몬스터) 조우 Scene
-    public static Friend EncounterScene(Game game,bool isDungeon=false)
+    public static Friend EncounterScene(Game game, bool isDungeon = false, DungeonType dungeonType = DungeonType.Easy)
     {
-        Friend friend = FriendList.MakeFriend(isDungeon ? game.player.GetAverageLevel() : game.player.level);
+        Friend friend = FriendList.MakeFriend(isDungeon ? game.player.GetAverageLevel() : game.player.level,
+            isDungeon, dungeonType);
 
         Print.ColorText("@(이)가 나타났다!", friend.name, ConsoleColor.Red, !isDungeon);
         InputAct.EnterKeyInput();
@@ -294,12 +295,26 @@
 
         while (true)
         {
+            string friendState = "IdleDefault";
+            if (friend.likeability >= 90)
+            {
+                friendState = "IdleFriendly";
+            }
+            else if (friend.hp < (friend.maxHp * 0.2f))
+            {
+                friendState = "IdleWeak";
+            }
+            else if (friend.likeability < 50 && game.player.hp < game.player.maxHp * 0.2f)
+            {
+                friendState = "IdleStrong";
+            }
+
             string freindIdleText =
-                friendDialogue["IdleDefault"][new Random().Next(friendDialogue["IdleDefault"].Count)];
+                friendDialogue[friendState][new Random().Next(friendDialogue[friendState].Count)];
             Print.ColorText("@" + freindIdleText, friend.name, ConsoleColor.Red);
 
             friend.ShowInfoInEncounter();
-            game.player.ShowInfoInEncounter();
+            game.player.ShowInfoInEncounter(isDungeon);
 
             // player 행동 선택
             PlayerAction selectedPlayerAction = InputAct.InputAction(GameSceneType.Encounter);
@@ -310,7 +325,7 @@
                 {
                     Print.WriteLine("당신은 헐레벌떡 도망쳤다.");
                     InputAct.EnterKeyInput();
-                    break;    
+                    break;
                 }
                 else
                 {
@@ -340,31 +355,39 @@
                 else
                 {
                     // 던전에서는 시작점에서 다시 시작, 얻었던 골드, 친구 초기화
-                    
                 }
+
                 return null;
             }
 
-            if (friend.isDead())
+            if (isDungeon == false)
             {
-                Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Die"]);
-                InputAct.EnterKeyInput();
+                if (friend.isDead())
+                {
+                    Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Die"]);
+                    InputAct.EnterKeyInput();
 
-                game.player.KillFriend(friend);
-                break;
+                    game.player.KillFriend(friend);
+                    break;
+                }
+                else if (friend.isFriend())
+                {
+                    Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Befriend"], ConsoleColor.Green);
+                    InputAct.EnterKeyInput();
+
+                    // 친구 넣기
+                    game.player.AddFriend(friend);
+                    break;
+                }
             }
-            else if (friend.isFriend())
+            else
             {
-                Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Befriend"], ConsoleColor.Green);
-                InputAct.EnterKeyInput();
-
-                // 친구 넣기
-                game.player.AddFriend(friend);
-                break;
+                if (friend.isDead() || friend.isFriend())
+                    return friend;
             }
         }
 
-        return friend;
+        return null;
     }
 
 
@@ -508,9 +531,9 @@
         do
         {
             List<Potion> potions = player.inventory.GetList<Potion>();
-            List<Item> items = potions.Cast<Item>().ToList();
-            
-            Print.ItemList(items, player,false);
+            List<Item>   items   = potions.Cast<Item>().ToList();
+
+            Print.ItemList(items, player, false);
             Print.InputEnterNumber("사용할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
 
             inputKey = InputAct.GetInputKeyWithEnter();
@@ -525,14 +548,14 @@
             else
             {
                 // 포션 번호 잘 눌렀을 때
-                player.inventory.UsePotion(player,potions[inputKey - 1]);
+                player.inventory.UsePotion(player, potions[inputKey - 1]);
 
-                Print.ColorText($"{player.name}의 HP가 @ 회복 되었습니다.", potions[inputKey - 1].amount.ToString(), ConsoleColor.Green,false);
+                Print.ColorText($"{player.name}의 HP가 @ 회복 되었습니다.", potions[inputKey - 1].amount.ToString(),
+                    ConsoleColor.Green, false);
                 Print.WriteLine($"현재 HP : {player.hp}/{player.maxHp}", false);
-                
+
                 InputAct.EnterKeyInput();
             }
-            
         } while (true);
     }
 
@@ -692,6 +715,7 @@
                     dungeon = new Dungeon(DungeonType.Hard);
                     break;
             }
+
             dungeon?.DungeonScene(game);
         }
     }
@@ -761,7 +785,7 @@
     static void SelectSave(Game game)
     {
         game.SaveGame();
-        Print.WriteLine("\n저장완료💾",false, ConsoleColor.Green);
+        Print.WriteLine("\n저장완료💾", false, ConsoleColor.Green);
         InputAct.EnterKeyInput();
         Console.Clear();
     }
@@ -826,7 +850,7 @@
             string[] jobName    = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
             string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
 
-            Print.WriteLine("> 원하는 직업의 번호를 입력해 주세요.", true,ConsoleColor.DarkGray);
+            Print.WriteLine("> 원하는 직업의 번호를 입력해 주세요.", true, ConsoleColor.DarkGray);
             Print.AbleInputMenu(jobName);
 
             int inputKey = InputAct.GetInputKey();

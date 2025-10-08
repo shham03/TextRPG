@@ -2,6 +2,7 @@
 
 public class Dungeon
 {
+    DungeonType dungeonType=DungeonType.Easy;
     public DungeonRoomState[][] dungeonRooms { get; private set; }
 
     // 플레이어 위치 튜플 써보기
@@ -12,12 +13,19 @@ public class Dungeon
     private int minGold;
     private int maxGold;
 
+
+    public int gold { get; private set; }
+    public int exp  { get; private set; }
+
+    public List<Friend> friends { get; private set; }
+
     public Dungeon()
     {
     }
 
     public Dungeon(DungeonType type)
     {
+        dungeonType = type;
         playerPos = new(0, 0);
 
         int dungeonRoomLength = 3;
@@ -84,12 +92,12 @@ public class Dungeon
 
     public void DungeonScene(Game game)
     {
-        int gold = 0;
-        int exp  = 0;
-
-        List<Friend> friends = new List<Friend>();
-
         Random rnd = new Random();
+
+        gold    = 0;
+        exp     = 0;
+        friends = new List<Friend>();
+
 
         while (true)
         {
@@ -115,23 +123,20 @@ public class Dungeon
             }
 
             remainMoveCount -= 1;
-            
+
             Console.Clear();
             Print.Dungeon(this);
-
 
 
             if (remainMoveCount == 0)
             {
                 if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] != DungeonRoomState.Exit)
                 {
-                    
-                    Print.WriteLine("클리어 실패!",false);
+                    Print.WriteLine("클리어 실패!", false);
                     InputAct.EnterKeyInput();
                     // 공략 실패
                     break;
                 }
-                
             }
 
 
@@ -144,32 +149,77 @@ public class Dungeon
                 gold += addedGold;
 
                 dungeonRooms[(int)playerPos.X][(int)playerPos.Y] = DungeonRoomState.Empty;
-                
             }
             else if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] == DungeonRoomState.Encounter)
             {
-                Friend encounterFriend = GameScene.EncounterScene(game, true);
-                
+                Friend encounterFriend = GameScene.EncounterScene(game, true, dungeonType);
+
                 dungeonRooms[(int)playerPos.X][(int)playerPos.Y] = DungeonRoomState.Empty;
 
                 if (encounterFriend == null)
                 {
+                    if (friends.Count > 0)
+                    {
+                        Print.ColorText("@(이)가 당신을 안전한 곳으로 데리고 왔다.", Util.RandomPick(friends).name, ConsoleColor.Green);
+                    }
+                    else
+                    {
+                        Print.WriteLine("힘겹게 몸을 이끌어 안전한 곳으로 대피했다.");
+                    }
+
+                    game.player.Heal(game.player.maxHp / 2);
                     playerPos = new Vector2(0, 0);
+                    InputAct.EnterKeyInput();
+
+                    Print.WriteLine("대피하며 모아둔 골드, 경험치를 잃었다.");
+                    gold = 0;
+                    exp  = 0;
+                    InputAct.EnterKeyInput();
+
+                    if (friends.Count > 0)
+                    {
+                        Print.WriteLine("던전에서 만난 친구들이 떠났다.");
+                        friends.Clear();
+                        InputAct.EnterKeyInput();
+                    }
                 }
                 else
                 {
                     // 무찌른 던전 friends에 넣어놓기
-                    friends.Add(encounterFriend);
+                    exp += encounterFriend.exp;
+                    encounterFriend.AddExp(-encounterFriend.exp);
+
+                    gold += encounterFriend.gold;
+                    encounterFriend.AddGold(-encounterFriend.gold);
+
+                    if (encounterFriend.isFriend())
+                        friends.Add(encounterFriend);
+                    
+                    Print.WriteLine($"{encounterFriend.name}의 골드와 경험치를 모아두었다.");
+                    InputAct.EnterKeyInput();
                 }
             }
             else if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] == DungeonRoomState.Exit)
             {
-                Print.WriteLine("던전을 클리어!",false);
+                // 모아놓은 골드, 경험치 2배로 받기 / 모두 친구 되기
+                Print.DungeonClear();
+                
+                Print.WriteLine("모아둔 골드와 경험치를 2배로 얻습니다.",false);
+                Print.WriteLine($"골드 : {gold*2} | 경험치 : {exp*2}",false);
+                
                 InputAct.EnterKeyInput();
+                
+                game.player.AddGold(gold * 2);
+                game.player.AddExp(exp * 2);
+
+                for (int i = 0; i < friends.Count; ++i)
+                {
+                    game.player.AddFriend(friends[i]);
+                    Print.ColorText("@가 친구가 되었습니다.", friends[i].name, ConsoleColor.Green);
+                    InputAct.EnterKeyInput();
+                }
                 break;
             }
-
-            
         }
     }
 }

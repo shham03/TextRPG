@@ -1,7 +1,64 @@
 {
   "player": {
-    "job": "Trainer",
-    "friends": [],
+    "job": "Breeder",
+    "friends": [
+      {
+        "likeability": 47,
+        "name": "⭐탱글탱글 피부의 전기 쥐",
+        "atk": 10,
+        "def": 1,
+        "speed": 15,
+        "maxHp": 30,
+        "hp": 30,
+        "maxStamina": 50,
+        "stamina": 50,
+        "level": 3,
+        "exp": 0,
+        "fp": 79.0,
+        "friendlyAbility": 0,
+        "gold": 0,
+        "equipSlot": {
+          "weaponId": "",
+          "armorId": "",
+          "helmetId": "",
+          "gloveId": "",
+          "shoesId": "",
+          "ringId": "",
+          "necklaceId": ""
+        },
+        "inventory": {
+          "items": []
+        }
+      },
+      {
+        "likeability": 73,
+        "name": "😳볼 빨간 골렘",
+        "atk": 10,
+        "def": 1,
+        "speed": 5,
+        "maxHp": 10,
+        "hp": 10,
+        "maxStamina": 50,
+        "stamina": 50,
+        "level": 1,
+        "exp": 0,
+        "fp": 100.0,
+        "friendlyAbility": 0,
+        "gold": 0,
+        "equipSlot": {
+          "weaponId": "",
+          "armorId": "",
+          "helmetId": "",
+          "gloveId": "",
+          "shoesId": "",
+          "ringId": "",
+          "necklaceId": ""
+        },
+        "inventory": {
+          "items": []
+        }
+      }
+    ],
     "name": "sura",
     "atk": 10,
     "def": 2,
@@ -9,12 +66,12 @@
     "maxHp": 50,
     "hp": 50,
     "maxStamina": 50,
-    "stamina": 50,
+    "stamina": 20,
     "level": 1,
     "exp": 0,
     "fp": 20.0,
     "friendlyAbility": 10,
-    "gold": 950,
+    "gold": 1400,
     "equipSlot": {
       "weaponId": "",
       "armorId": "",
@@ -37,7 +94,7 @@
           "infoMsg": "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.",
           "count": 1,
           "price": 100,
-          "id": "054bd0e6-cde3-4b45-bd3a-8376a4c2db3b"
+          "id": "6a4d4f20-8f8d-4de5-9f4e-75e301fcecc1"
         },
         {
           "$type": "Weapon, TextRPG",
@@ -50,16 +107,7 @@
           "infoMsg": "털을 자를 수도, 호신용으로 쓸 수도 있다.",
           "count": 1,
           "price": 100,
-          "id": "ef735b83-fef9-4805-91a9-e2c76a5b9a45"
-        },
-        {
-          "$type": "Potion, TextRPG",
-          "amount": 5,
-          "name": "쪼꼬만 츄르",
-          "infoMsg": "누군가가 환장한다.",
-          "count": 6,
-          "price": 10,
-          "id": "a45d0e4e-06f9-40ff-959f-8efa15326672"
+          "id": "4b6ffb57-48f8-4496-abd3-a932482cbc3a"
         }
       ]
     }
@@ -73,7 +121,7 @@
         "infoMsg": "누군가가 환장한다.",
         "count": 1,
         "price": 10,
-        "id": "a536eb01-eeb0-48b3-9c5e-0df8d3956446"
+        "id": "bfafaadb-3d07-4d51-bd11-29f89cf90317"
       },
       {
         "$type": "Armor, TextRPG",
@@ -86,7 +134,7 @@
         "infoMsg": "튼튼한 가죽으로 된 앞치마. 기본 앞치마보다 투박하다.",
         "count": 1,
         "price": 500,
-        "id": "4dd8d426-01e9-4844-ba31-d27c225f4fb6"
+        "id": "314cca64-f560-474a-b78e-2e5b97d8aed6"
       },
       {
         "$type": "Weapon, TextRPG",
@@ -99,7 +147,7 @@
         "infoMsg": "딱 내 몸을 지키기에 안성맞춤인 칼이다.",
         "count": 1,
         "price": 300,
-        "id": "b73db76e-a7cd-4b8e-aa77-b208d70fad5a"
+        "id": "92835ae2-65a4-4240-9a48-368abac23227"
       },
       {
         "$type": "Helmet, TextRPG",
@@ -112,7 +160,7 @@
         "infoMsg": "햇볕을 가려주는 단순한 모자.",
         "count": 1,
         "price": 100,
-        "id": "014e552e-3f83-471f-9f02-1d3d2ad9e7de"
+        "id": "a0868364-7123-42a7-8b41-e36019bf2985"
       },
       {
         "$type": "Glove, TextRPG",
@@ -125,7 +173,7 @@
         "infoMsg": "가벼운 천으로 만든 장갑.",
         "count": 1,
         "price": 100,
-        "id": "9c0428ab-85c0-45c9-a728-ba8a2d380730"
+        "id": "886f63b1-e483-4f64-b55c-ac745d21a129"
       },
       {
         "$type": "Shoes, TextRPG",
@@ -138,7 +186,7 @@
         "infoMsg": "편안한 슬리퍼.",
         "count": 1,
         "price": 100,
-        "id": "ffb0fc54-b090-4068-81ea-ede86bb51519"
+        "id": "5f0c8565-093e-4dce-beb7-319f581bc819"
       },
       {
         "$type": "Ring, TextRPG",
@@ -151,7 +199,7 @@
         "infoMsg": "저렴한 반지.",
         "count": 1,
         "price": 100,
-        "id": "fbc90a84-92aa-4201-9ece-db6f5194b2f4"
+        "id": "020455da-4640-42a8-87e0-e5c12428904f"
       },
       {
         "$type": "Necklace, TextRPG",
@@ -164,7 +212,7 @@
         "infoMsg": "딸랑딸랑 거린다.",
         "count": 1,
         "price": 100,
-        "id": "f9c235ca-4c9a-4c5a-a555-b21860d4cbbc"
+        "id": "ee69a2c7-ba57-4442-ab45-383b8a1ea300"
       }
     ]
   }

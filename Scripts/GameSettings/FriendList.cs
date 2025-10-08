@@ -54,14 +54,25 @@
         "요리사",
     };
 
-    public static Friend MakeFriend(int playerLevel)
+    public static Friend MakeFriend(int playerLevel, bool isDungeon= false, DungeonType dungeonType = DungeonType.Easy)
     {
         Random rnd = new Random();
         
         string friendName = prefix[rnd.Next(prefix.Length)] + " " + name[rnd.Next(0, name.Length)];
-        Friend friend     = new Friend(friendName,playerLevel);
+
+        if (isDungeon)
+        {
+            Friend friend = new Friend(friendName, playerLevel,  dungeonType);
+            
+            return friend;
+        }
+        else
+        {
+            Friend friend     = new Friend(friendName,playerLevel);
+            
+            return  friend;
+        }
         
-        return  friend;
     }
 
 }
