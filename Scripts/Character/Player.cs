@@ -190,7 +190,7 @@ public class Player : Character
         }
 
         // 체력 회복
-        hp = maxHp;
+        hp = maxHp / 2;
     }
 
     protected override void LevelUp()
@@ -213,6 +213,33 @@ public class Player : Character
         {
             friends[i].Rest();
         }
+    }
+
+    public int GetTotalLevel()
+    {
+        int totalLevel = level;
+        totalLevel += friends.Sum(f => f.level);
+        return totalLevel; 
+    }
+
+    public int GetAverageLevel()
+    {
+        return GetTotalLevel() / (friends.Count + 1);
+    }
+    
+    public int GetTotalAtk()
+    {
+        int totalAtk = atk + GetEquipAtk();
+        totalAtk += friends.Sum(f => f.atk);
+        
+        return totalAtk;
+    }
+    
+    public int GetTotalDef()
+    {
+        int totalDef = def + GetEquipDef();
+        totalDef += friends.Sum(f => f.def);
+        return totalDef;
     }
 }
 

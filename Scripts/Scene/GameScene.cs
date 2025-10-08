@@ -60,28 +60,12 @@
                 TownPatrolScene(game);
                 break;
 
-            case PlayerAction.Dungeon:
+            case PlayerAction.SelectDungeon:
+                SelectDungeonScene(game);
                 break;
 
             case PlayerAction.RandomExplore:
                 RandomExploreScene(game);
-                break;
-
-            // 그냥 넘어가기 (함수 끝나서 이전으로 돌아가게 됨)
-            case PlayerAction.None:
-            case PlayerAction.PrevScene:
-                break;
-        }
-    }
-
-    // 위 함수와 역할은 같지만,
-    // Encounter 처럼 플레이어 선택이 아니지만 발생하는 것들을 뿌려줄 수 있음.
-    public static void RunAction(GameSceneType gameSceneType, Game game)
-    {
-        switch (gameSceneType)
-        {
-            case GameSceneType.Encounter:
-                EncounterScene(game);
                 break;
         }
     }
@@ -162,7 +146,8 @@
                     List<List<string>> encounterString = TextData.BaseTable.encounterIntro;
                     textSequenceIdx = rnd.Next(encounterString.Count);
                     OutputDioalogueSequence(encounterString[textSequenceIdx]);
-                    RunAction(GameSceneType.Encounter, game);
+
+                    EncounterScene(game);
                 },
                 rate = 50
             },
@@ -292,12 +277,11 @@
 
 
     // 친구(몬스터) 조우 Scene
-    static void EncounterScene(Game game)
+    public static Friend EncounterScene(Game game,bool isDungeon=false)
     {
-        Friend friend = FriendList.MakeFriend(game.player.level);
+        Friend friend = FriendList.MakeFriend(isDungeon ? game.player.GetAverageLevel() : game.player.level);
 
-        Print.ColorText("@(이)가 나타났다!", friend.name, ConsoleColor.Red, true);
-
+        Print.ColorText("@(이)가 나타났다!", friend.name, ConsoleColor.Red, !isDungeon);
         InputAct.EnterKeyInput();
 
         var friendDialogue = TextData.BaseTable.friend;
@@ -318,9 +302,19 @@
 
             if (PlayerAction.Run == selectedPlayerAction)
             {
-                Print.WriteLine("당신은 헐레벌떡 도망쳤다.");
-                InputAct.EnterKeyInput();
-                break;
+                if (isDungeon == false)
+                {
+                    Print.WriteLine("당신은 헐레벌떡 도망쳤다.");
+                    InputAct.EnterKeyInput();
+                    break;    
+                }
+                else
+                {
+                    Print.WriteLine("던전에는 도망칠 곳이 없다!");
+                    InputAct.EnterKeyInput();
+                    continue;
+                }
+                
             }
 
             encounterFriend.Interaction(game, friend, selectedPlayerAction);
@@ -330,9 +324,17 @@
                 Print.ColorText("[@](은)는 눈앞이 깜깜해졌다!", game.player.name, ConsoleColor.Red);
                 InputAct.EnterKeyInput();
 
-                // 죽으면 친구, 골드 랜덤 잃기
-                game.player.Dead();
-                break;
+                // 기본 죽으면 친구, 골드 랜덤 잃기
+                if (isDungeon == false)
+                {
+                    game.player.Dead();
+                }
+                else
+                {
+                    // 던전에서는 시작점에서 다시 시작, 얻었던 골드, 친구 초기화
+                    
+                }
+                return null;
             }
 
             if (friend.isDead())
@@ -353,6 +355,8 @@
                 break;
             }
         }
+
+        return friend;
     }
 
 
@@ -398,7 +402,7 @@
     // 장비 Scene
     static void EquipScene(Game game)
     {
-        int    inputKey = -1;
+        int    inputKey = 0;
         Player player   = game.player;
 
         List<Equipment> equipments = player.inventory.GetList<Equipment>();
@@ -441,10 +445,7 @@
     static void SelectPlaceScene(Game game)
     {
         CommonSceneRoutine(GameSceneType.SelectPlace, game,
-            () =>
-            {
-                // 행동 선택만 하는 Scene이라 뭐 없음..
-            });
+            () => { Print.SelectPlace(); });
     }
 
     // 마을 Scene
@@ -509,7 +510,7 @@
         if (game.player.gold >= lossGold)
         {
             game.player.Rest();
-            
+
             game.player.AddGold(-lossGold);
             Print.OutputRandomDialogueOnce(innNpcName, innDialogue[innNpcName]["Buy"]);
             InputAct.EnterKeyInput();
@@ -541,14 +542,14 @@
     static void TrainingScene(Game game)
     {
         int trainingStamina = 10;
-        
-        int inputKey        = -1;
+
+        int inputKey = 0;
 
         var friendDialogue = TextData.BaseTable.friend;
 
         List<Friend> friends = game.player.friends;
         friends.Sort((a, b) => b.level.CompareTo(a.level));
-        
+
         while (true)
         {
             Print.FriendList(game.player);
@@ -557,7 +558,6 @@
             inputKey = InputAct.GetInputKeyWithEnter();
             if (inputKey == 0)
                 break;
-
 
             if (inputKey <= friends.Count && inputKey >= 1)
             {
@@ -571,11 +571,11 @@
 
                 if (friends[inputKey - 1].stamina < trainingStamina)
                 {
-                    Print.ColorText("@(은)는 힘들어서 훈련할 수 없다.",friends[inputKey-1].name,ConsoleColor.DarkRed);
+                    Print.ColorText("@(은)는 힘들어서 훈련할 수 없다.", friends[inputKey - 1].name, ConsoleColor.DarkRed);
                     InputAct.EnterKeyInput();
                     continue;
                 }
-                
+
                 friends[inputKey - 1].AddStamina(-trainingStamina);
 
                 string dialogue = "";
@@ -583,29 +583,27 @@
                 {
                     // 실패
                     dialogue = Util.RandomPick(friendDialogue["TrainingFail"]);
-                    Print.ColorText("@"+dialogue,friends[inputKey-1].name,ConsoleColor.DarkRed);
+                    Print.ColorText("@" + dialogue, friends[inputKey - 1].name, ConsoleColor.DarkRed);
                     InputAct.EnterKeyInput();
-                    
                 }
                 else if (successRate < 0.85f)
                 {
                     // 성공
                     dialogue = Util.RandomPick(friendDialogue["TrainingSuccess"]);
-                    Print.ColorText("@"+dialogue,friends[inputKey-1].name,ConsoleColor.Green);
+                    Print.ColorText("@" + dialogue, friends[inputKey - 1].name, ConsoleColor.Green);
                     InputAct.EnterKeyInput();
-                    
+
                     if (friends[inputKey - 1].AddExp(5))
                     {
                         Print.LevelUp(friends[inputKey - 1].name, friends[inputKey - 1].level);
                         InputAct.EnterKeyInput();
                     }
-
                 }
                 else
                 {
                     // 대성공
                     dialogue = Util.RandomPick(friendDialogue["TrainingGreat"]);
-                    Print.ColorText("@"+dialogue,friends[inputKey-1].name,ConsoleColor.Yellow);
+                    Print.ColorText("@" + dialogue, friends[inputKey - 1].name, ConsoleColor.Yellow);
                     InputAct.EnterKeyInput();
 
                     if (friends[inputKey - 1].AddExp(10))
@@ -614,13 +612,43 @@
                         InputAct.EnterKeyInput();
                     }
                 }
-                
-                
             }
-
 
             if (inputKey == 0)
                 break;
+        }
+    }
+
+    static void SelectDungeonScene(Game game)
+    {
+        int inputKey = 0;
+
+        while (true)
+        {
+            PlayerAction playerAction = CommonSceneRoutine(GameSceneType.SelectDungeon,
+                () =>
+                {
+                    Print.SelectDungeon();
+                    Print.TotalStat(game.player);
+                });
+
+            if (playerAction == PlayerAction.PrevScene)
+                return;
+
+            Dungeon dungeon = null;
+            switch (playerAction)
+            {
+                case PlayerAction.DungeonEasy:
+                    dungeon = new Dungeon(DungeonType.Easy);
+                    break;
+                case PlayerAction.DungeonNormal:
+                    dungeon = new Dungeon(DungeonType.Normal);
+                    break;
+                case PlayerAction.DungeonHard:
+                    dungeon = new Dungeon(DungeonType.Hard);
+                    break;
+            }
+            dungeon?.DungeonScene(game);
         }
     }
 
@@ -701,14 +729,14 @@
         {
             Print.WriteLine($"\n돌아와서 기뻐! {game.player.name}!", ConsoleColor.Green, false);
             InputAct.EnterKeyInput();
-            Console.Clear();    
+            Console.Clear();
         }
         else
         {
             Print.WriteLine("새 게임을 시작합니다.");
             InputAct.EnterKeyInput();
-            
-            RunAction(PlayerAction.NewGame,game);
+
+            RunAction(PlayerAction.NewGame, game);
         }
     }
 

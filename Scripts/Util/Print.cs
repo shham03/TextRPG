@@ -1,4 +1,6 @@
-﻿public static class Print
+﻿using System.Numerics;
+
+public static class Print
 {
     public static string playerName = "";
 
@@ -169,9 +171,9 @@
     public static void LevelUp(string name, int level)
     {
         Console.Clear();
-        ColorText(name,ConsoleColor.Green,false);
+        ColorText(name, ConsoleColor.Green, false);
         Console.Write("(은)는 레벨 ");
-        ColorText(level.ToString(), ConsoleColor.Green,false);
+        ColorText(level.ToString(), ConsoleColor.Green, false);
         Console.Write("(이)가 되었다.");
     }
 
@@ -181,7 +183,7 @@
 
         doubleLine();
         Console.WriteLine("[친구 목록]");
-        
+
         if (player.friends.Count <= 0)
         {
             Console.WriteLine("친구가 없습니다.");
@@ -197,7 +199,7 @@
                 characterInfo += (PaddingRight($"레벨 {friend.level}({friend.exp}/{friend.level * 10})", 14) + "| ");
                 characterInfo += (PaddingRight($"체력 {friend.hp}/{friend.maxHp}", 12) + "| ");
                 characterInfo += (PaddingRight($"스테미나 {friend.stamina}/{friend.maxStamina}", 16) + "| ");
-                string nextInfo =  $"공격력 {friend.atk}";
+                string nextInfo = $"공격력 {friend.atk}";
                 if (friend.GetEquipAtk() > 0)
                     nextInfo += $"+({friend.GetEquipAtk()})";
                 characterInfo += (PaddingRight(nextInfo, 14) + "| ");
@@ -351,35 +353,63 @@
             Console.WriteLine();
     }
 
+    public static void SelectPlace()
+    {
+        Console.WriteLine(@"
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⡈⠛⢉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⣿⢿⣿⣿⣿⣿⣿⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢰⣿⡏⠀⢸⣿⣿⣿⣿⡇⢸⣷⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣼⣿⠁⠀⢸⣿⣿⣿⣿⠁⠀⠙⠻⢿⣿⣶⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠛⠋⠀⠀⠸⣿⣿⣿⡏⠀⠀⠀⠀⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣄⠙⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣦⠈⢿⣿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡟⠀⠀⠻⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⠟⠁⠀⠀⠀⠘⢿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢾⣿⠟⠁⠀⠀⠀⠀⠀⠀⠈⢻⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+
+    }
+
     // 타이틀 출력
     public static void Title()
     {
         Console.Clear();
+        Console.WriteLine();
+        Console.WriteLine(" _______        __                 __         __ ");
+        Console.WriteLine("|    ___|.----.|__|.-----.-----.--|  |.-----.|  |");
+        Console.WriteLine("|    ___||   _||  ||  -__|     |  _  ||__ --||__|");
+        Console.WriteLine("|___|    |__|  |__||_____|__|__|_____||_____||__|");
+        Console.WriteLine("                                                 ");
+        Console.WriteLine("  ___        __                 __ _______ __    ");
+        Console.WriteLine(".'  _|.----.|__|.-----.-----.--|  |     __|  |   ");
+        Console.WriteLine("|   _||   _||  ||  -__|     |  _  |__     |__|   ");
+        Console.WriteLine("|__|  |__|  |__||_____|__|__|_____|_______|__|   ");
+        Console.WriteLine("                                                 ");
 
-        ColorText("                _                                  ", ConsoleColor.DarkGray, true);
-        ColorText("              (`  ).                   _           ", ConsoleColor.DarkGray, true);
-        ColorText("             (     ).              .:(`  )`.       ", ConsoleColor.DarkGray, true);
-        ColorText(")           _(       '`.          :(   .    )      ", ConsoleColor.DarkGray, true);
-        ColorText("        .=(`(      .     )     .--  `.  (    ) )      ", ConsoleColor.DarkGray, true);
-        ColorText("       ((    (..__.:'-'   .+(   )   ` _`  ) )       ", ConsoleColor.DarkGray, true);
-        ColorText("          ⭐   🥰Friends!Friends!😘   ⭐         ", ConsoleColor.Yellow, true);
-        ColorText("`.     `(       ) )       (   .  )     (   )  ._   ", ConsoleColor.DarkGray, true);
-        ColorText("  )      ` __.:'   )     (   (   ))     `-'.-(`  ) ", ConsoleColor.DarkGray, true);
-        ColorText(")  )  ( )       --'       `- __.'         :(      )) ", ConsoleColor.DarkGray, true);
     }
 
     public static void BaseScene()
     {
         Console.Clear();
-        Console.WriteLine("          /\\");
-        Console.WriteLine("         /**\\");
-        Console.WriteLine("        /****\\   /\\");
-        Console.WriteLine("       /      \\ /**\\");
-        Console.WriteLine("      /  /\\    /    \\        /\\    /\\  /\\      /\\");
-        Console.WriteLine("     /  /  \\  /      \\      /  \\/\\/  \\/  \\  /\\/  \\/\\");
-        Console.WriteLine("    /  /    \\/ /\\     \\    /    \\ \\  /    \\/ /   /  \\");
-        Console.WriteLine("   /  /      \\/  \\/\\   \\  /      \\    /   /    \\");
-        Console.WriteLine("__/__/_______/___/__\\___\\____________________________");
+        Console.WriteLine(@"
+                                 _
+                       .-.      / \        _
+           ^^         /   \    /^./\__   _/ \
+         _        .--'\/\_ \__/.      \ /    \  ^^  ___
+        / \_    _/ ^      \/  __  :'   /\/\  /\  __/   \
+       /    \  /    .'   _/  /  \   ^ /    \/  \/ .`'\_/\
+      /\/\  /\/ :' __  ^/  ^/    `--./.'  ^  `-.\ _    _:\ _
+     /    \/  \  _/  \-' __/.' ^ _   \_   .'\   _/ \ .  __/ \
+   /\  .-   `. \/     \ / -.   _/ \ -. `_/   \ /    `._/  ^  \
+  /  `-.__ ^   / .-'.--'    . /    `--./ .-'  `-.  `-. `.  -  `.
+@/        `.  / /      `-.   /  .-'   / .   .'   \    \  \  .-  \%
+@(88%@)@%% @)&@&(88&@.-_=_-=_-=_-=_-=_.8@% &@&&8(8%@%8)(8@%8 8%@)%
+@88:::&(&8&&8::JGS:&`.~-_~~-~~_~-~_~-~~=.'@(&%::::%@8&8)::&#@8::::
+`::::::8%@@%:::::@%&8:`.=~~-.~~-.~~=..~'8::::::::&@8:::::&8::::::'
+ `::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::'");
+
     }
 
     // TextData 의 스크립트 출력
@@ -512,6 +542,15 @@
         doubleLine();
     }
 
+    public static void TotalStat(Player player)
+    {
+        SingleLine();
+        ColorText("[총 전투력] @", $" {player.name}(과)와 친구들의 전투력의 합", ConsoleColor.DarkGray, false);
+        Console.WriteLine(
+            $"총 레벨 : {player.GetTotalLevel()} | 평균 레벨 : {player.GetAverageLevel()} | 총 공격력 : {player.GetTotalAtk()} | 총 방어력 : {player.GetTotalDef()}");
+        SingleLine();
+    }
+
     public static void Damage(Character attacker, Character defender, int damage)
     {
         ColorText("@(이)가", attacker.name, ConsoleColor.DarkRed, true, false);
@@ -532,6 +571,64 @@
         }
     }
 
+    public static void Dungeon(Dungeon dungeon)
+    {
+        doubleLine();
+        for (int i = 0; i < dungeon.dungeonRooms.Length; ++i)
+        {
+            for (int j = 0; j < dungeon.dungeonRooms[i].Length; ++j)
+            {
+                if (new Vector2(i, j) == dungeon.playerPos)
+                {
+                    ColorText("● ", ConsoleColor.Cyan, false);
+                    continue;
+                }
+                
+                if (i == 0 && j == 0)
+                {
+                    Console.Write("○ ");
+                    continue;
+                }
+
+                if (i == dungeon.dungeonRooms[i].Length - 1 && j == dungeon.dungeonRooms[i].Length - 1)
+                {
+                    Console.Write("◎ ");
+                    continue;
+                }
+
+                if (dungeon.dungeonRooms[i][j] != DungeonRoomState.Empty)
+                {
+                    Console.Write("● ");
+                }
+                else
+                {
+                    Console.Write("○ ");
+                }
+            }
+            Console.WriteLine();
+        }
+        SingleLine();
+        Console.WriteLine($"남은 이동 횟수 : {dungeon.remainMoveCount}");
+        WriteLine("> 방향키로 이동할 수 있습니다. | ◎ : 출구", ConsoleColor.DarkGray,false);
+        doubleLine();
+    }
+
+public static void SelectDungeon()
+    {
+        Console.WriteLine();
+        Console.WriteLine("           ,    ,    /\\   /\\             /(   )\\");
+        Console.WriteLine("          /( /\\ )\\  _\\ \\_/ /_            \\ \\_/ /   , /\\ ,");
+        Console.WriteLine("          |\\_||_/| < \\_   _/ >           /_   _\\  /| || |\\");
+        Console.WriteLine("          \\______/  \\|0   0|/           | \\> </ | |\\_||_/|");
+        Console.WriteLine("            _\\/_   _(_  ^  _)_          (_  ^  _)  \\____/");
+        Console.WriteLine("           ( () ) /`\\|V\"\"\"V|/`\\       /`\\|IIIII|/`\\ _\\/_");
+        Console.WriteLine("             {}   \\  \\_____/  /       \\  \\_____/  /  ()");
+        Console.WriteLine("             ()   /\\   )=(   /\\       /\\   )=(   /\\  ()");
+        Console.WriteLine("             {}  /  \\_/\\=/\\_/  \\     /  `-.\\=/.-'  \\ ()");
+        Console.WriteLine();
+        
+    }
+
     public static void Town()
     {
         // 퍼온 아스키 아트 > < 
@@ -547,12 +644,14 @@
 
     static void SingleLine()
     {
-        Console.WriteLine("--------------------------------------------------------------------------------------------");
+        Console.WriteLine(
+            "--------------------------------------------------------------------------------------------");
     }
 
     static void doubleLine()
     {
-        Console.WriteLine("============================================================================================");
+        Console.WriteLine(
+            "============================================================================================");
     }
 
     public static void OutputRandomDialogueOnce(List<string> dialogues)

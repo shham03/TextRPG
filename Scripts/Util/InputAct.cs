@@ -70,6 +70,21 @@ public static class InputAct
         return playerAction;
     }
 
+    public static ConsoleKey InputArrow()
+    {
+        while (true)
+        {
+            ConsoleKey inputKey = Console.ReadKey().Key;
+            
+            if (inputKey == ConsoleKey.UpArrow ||
+                inputKey == ConsoleKey.DownArrow ||
+                inputKey == ConsoleKey.LeftArrow ||
+                inputKey == ConsoleKey.RightArrow)
+                return inputKey;
+        }   
+        
+    }
+
     // 현재 가능한 input menu list
     static List<PlayerAction> GetAbleInputMenu(GameSceneType nowSceneType)
     {
@@ -114,7 +129,14 @@ public static class InputAct
                 ableInput.Add(PlayerAction.PrevScene);
                 ableInput.Add(PlayerAction.Town);
                 ableInput.Add(PlayerAction.RandomExplore);
-                ableInput.Add(PlayerAction.Dungeon);
+                ableInput.Add(PlayerAction.SelectDungeon);
+                break;
+            
+            case GameSceneType.SelectDungeon:
+                ableInput.Add(PlayerAction.PrevScene);
+                ableInput.Add(PlayerAction.DungeonEasy);
+                ableInput.Add(PlayerAction.DungeonNormal );
+                ableInput.Add(PlayerAction.DungeonHard);
                 break;
 
             case GameSceneType.Town:
@@ -174,9 +196,13 @@ public enum PlayerAction
 
     SelectPlace, // 이동
     Town,
-    Dungeon,
     RandomExplore, // 랜덤 모험
 
+    SelectDungeon,
+    DungeonEasy,
+    DungeonHard,
+    DungeonNormal,
+    
     // 마을에 있는 것들
     TownPatrol,
     Shop,
@@ -204,17 +230,18 @@ public enum GameSceneType
     FriendList,
 
     Encounter,
+    DungeonEncounter,
 
     SelectPlace,
     RandomExplore,
 
     Town,
+    TownPatrol,
     Inn,
     Shop,
 
-    TownPatrol,
     Training,
-    Dungeon,
+    SelectDungeon,
 }
 
 public enum InventoryScene
