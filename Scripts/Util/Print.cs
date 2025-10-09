@@ -516,7 +516,7 @@ public static class Print
             Console.Write($" + ({player.GetEquipDef()})");
 
         Console.WriteLine();
-        Console.WriteLine(PaddingRight("속도", 10) + $": {player.speed}");
+        Console.Write(PaddingRight("속도", 10) + $": {player.speed}");
         if (player.GetEquipSpeed() > 0)
         {
             Console.Write($" + ({player.GetEquipSpeed()})");

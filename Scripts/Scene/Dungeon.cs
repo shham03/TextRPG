@@ -229,7 +229,12 @@ public class Dungeon
                 InputAct.EnterKeyInput();
                 
                 game.player.AddGold(gold * 2);
-                game.player.AddExp(exp * 2);
+
+                if (game.player.AddExp(exp * 2))
+                {
+                    Print.LevelUp(game.player.name, game.player.level);
+                    InputAct.EnterKeyInput();
+                }
 
                 for (int i = 0; i < friends.Count; ++i)
                 {
