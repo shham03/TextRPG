@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System.Drawing;
+using System.Numerics;
 using System.Reflection.Metadata;
 
 public static class Print
@@ -360,21 +361,20 @@ public static class Print
 
     public static void SelectPlace()
     {
-        Console.WriteLine(@"
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⣿⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⡈⠛⢉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⣿⢿⣿⣿⣿⣿⣿⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢰⣿⡏⠀⢸⣿⣿⣿⣿⡇⢸⣷⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⣼⣿⠁⠀⢸⣿⣿⣿⣿⠁⠀⠙⠻⢿⣿⣶⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠛⠋⠀⠀⠸⣿⣿⣿⡏⠀⠀⠀⠀⠀⠈⠉⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣄⠙⣿⣿⣷⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣦⠈⢿⣿⣿⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⡟⠀⠀⠻⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⠟⠁⠀⠀⠀⠘⢿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢾⣿⠟⠁⠀⠀⠀⠀⠀⠀⠈⢻⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-
+        Console.WriteLine(@".-'\");
+        Console.WriteLine(@"   .-'  `/\");
+        Console.WriteLine(@".-'      `/\");
+        Console.WriteLine(@"\         `/\");
+        Console.WriteLine(@" \         `/\");
+        Console.WriteLine(@"  \    _-   `/\       _.--.");
+        Console.WriteLine(@"   \    _-   `/`-..--\     )");
+        Console.WriteLine(@"    \    _-   `,','  /    ,')");
+        Console.WriteLine(@"     `-_   -   ` -- ~   ,','");
+        Console.WriteLine(@"      `-              ,','");
+        Console.WriteLine(@"       \,--.    ____==-~");
+        Console.WriteLine(@"        \   \_-~\");
+        Console.WriteLine(@"         `_-~_.-'");
+        Console.WriteLine(@"          \-~");
     }
 
     // 타이틀 출력
@@ -672,8 +672,8 @@ public static void SelectDungeon(Player player)
         Console.WriteLine();
         
         DoubleLine();
-        Console.WriteLine("⚠️던전에서 나타나는 친구들은 던전 밖 친구들과 달리 강력합니다.");
-        Console.WriteLine($"[총 방어력 입장 제한] 쉬움 : {DefaultSettings.dungeonEasyDefLimit}⬆️ | 보통 : {DefaultSettings.dungeonNormalLimit}⬆️ | 어려움 : {DefaultSettings.dungeonHardLimit}⬆️");
+        ColorText("@ 던전에서 나타나는 친구들은 던전 밖 친구들과 달리 강력합니다.","[주의]",ConsoleColor.Red,false);
+        Console.WriteLine($"[총 방어력 입장 제한] 쉬움 : {DefaultSettings.dungeonEasyDefLimit}▲ | 보통 : {DefaultSettings.dungeonNormalLimit}▲ | 어려움 : {DefaultSettings.dungeonHardLimit}▲");
         SingleLine();
         TotalStat(player);
         DoubleLine();

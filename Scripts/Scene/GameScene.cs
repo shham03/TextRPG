@@ -819,7 +819,7 @@
     static void SelectSave(Game game)
     {
         game.SaveGame();
-        Print.WriteLine("\n저장완료💾", false, ConsoleColor.Green);
+        Print.WriteLine("\n저장완료", false, ConsoleColor.Green);
         InputAct.EnterKeyInput();
         Console.Clear();
     }
@@ -881,7 +881,7 @@
         int selectJob = 0;
         while (true)
         {
-            string[] jobName    = { "🚴‍♂️트레이너", "🖌️아티스트", "🐯브리더", "🩺닥터" };
+            string[] jobName    = { "트레이너", "아티스트", "브리더", "닥터" };
             string[] jobNameEng = { "Trainer", "Artist", "Breeder", "Doctor" };
 
             Print.WriteLine("> 원하는 직업의 번호를 입력해 주세요.", true, ConsoleColor.DarkGray);
@@ -895,7 +895,7 @@
                 Print.WriteLine(jobName[inputKey - 1], true, ConsoleColor.Yellow);
                 Console.WriteLine(TextData.BaseTable.createPlayerJobInfo[jobNameEng[inputKey - 1]]);
 
-                Print.AbleInputMenu(new string[] { "✔️결정", "⬅️다시 선택" });
+                Print.AbleInputMenu(new string[] { "결정", "다시 선택" });
 
                 while (true)
                 {
