@@ -21,3 +21,4 @@ packages/
 *.vs/
 _ReSharper*/
 *.DotSettings.user
+bin/Debug/net9.0/save.json

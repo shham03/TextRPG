@@ -252,7 +252,8 @@ public class Player : Character
 
     public int GetAverageLevel()
     {
-        return GetTotalLevel() / (friends.Count + 1);
+        int level = GetTotalLevel() / (int)((friends.Count + 1) * 1.5f);
+        return level;
     }
 
     public int GetTotalHp()

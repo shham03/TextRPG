@@ -97,7 +97,8 @@ public class Dungeon
         gold    = 0;
         exp     = 0;
         friends = new List<Friend>();
-
+        
+        Vector2 prePlayerPos = playerPos;
 
         while (true)
         {
@@ -121,13 +122,15 @@ public class Dungeon
                     playerPos.Y = playerPos.Y + 1 >= dungeonRooms.Length ? playerPos.Y : playerPos.Y + 1;
                     break;
             }
-
-            remainMoveCount -= 1;
+            
+            if(prePlayerPos ==  playerPos)
+                continue;
+            else
+                remainMoveCount -= 1;
 
             Console.Clear();
             Print.Dungeon(this);
-
-
+            
             if (remainMoveCount == 0)
             {
                 if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] != DungeonRoomState.Exit)
@@ -199,7 +202,17 @@ public class Dungeon
                     encounterFriend.AddGold(-encounterFriend.gold);
 
                     if (encounterFriend.isFriend())
+                    {
                         friends.Add(encounterFriend);
+                        Print.ColorText("@(은)는 우리의 던전을 나갈 때까지 함께하기로 했다.",encounterFriend.name, ConsoleColor.Green);
+                        InputAct.EnterKeyInput();
+
+                    }
+                    else
+                    {
+                        Print.ColorText("@(은)는 가루가 되어 사라졌다.",encounterFriend.name, ConsoleColor.DarkRed);
+                        InputAct.EnterKeyInput();
+                    }
                     
                     Print.WriteLine($"{encounterFriend.name}의 골드와 경험치를 모아두었다.");
                     InputAct.EnterKeyInput();

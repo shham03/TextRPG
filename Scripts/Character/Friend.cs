@@ -39,7 +39,7 @@ public class Friend : Character
         // 스탯 설정 // 일단 모두 레벨에 맞게 설정
         Random rnd = new Random();
         
-        level = rnd.Next(_level - 5 < 1 ? 1 : _level - 5, level + 5);
+        level = rnd.Next(_level - 3 < 1 ? 1 : _level - 2, level + 3);
         exp   = level * rnd.Next(2, 3);
         
         maxHp = hp = level * 10;
