@@ -1,5 +1,23 @@
-.idea/.idea.TextRPG/.idea/vcs.xml
-.idea/.idea.TextRPG/.idea/indexLayout.xml
-.idea/.idea.TextRPG/.idea/encodings.xml
-.idea/.idea.SuraTextRPG/.idea/indexLayout.xml
-.idea/.idea.SuraTextRPG/.idea/encodings.xml
+# Rider & JetBrains
+.idea/
+*.sln.iml
+*.iws
+out/
+
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+
+# NuGet 패키지
+*.nupkg
+*.snupkg
+packages/
+
+
+# 기타
+*.vs/
+_ReSharper*/
+*.DotSettings.user
