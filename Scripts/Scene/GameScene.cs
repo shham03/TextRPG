@@ -283,37 +283,37 @@
     // 친구(몬스터) 조우 Scene
     public static Friend EncounterScene(Game game, bool isDungeon = false, DungeonType dungeonType = DungeonType.Easy)
     {
-        Friend friend = FriendList.MakeFriend(isDungeon ? game.player.GetAverageLevel() : game.player.level,
+        Friend encounterFriend = FriendList.MakeFriend(isDungeon ? game.player.GetAverageLevel() : game.player.level,
             isDungeon, dungeonType);
 
-        Print.ColorText("@(이)가 나타났다!", friend.name, ConsoleColor.Red, !isDungeon);
+        Print.ColorText("@(이)가 나타났다!", encounterFriend.name, ConsoleColor.Red, !isDungeon);
         InputAct.EnterKeyInput();
 
         var friendDialogue = TextData.BaseTable.friend;
 
-        EncounterFriend encounterFriend = new EncounterFriend();
+        Encounter encounter = new Encounter(game, encounterFriend);
 
         while (true)
         {
-            string friendState = "IdleDefault";
-            if (friend.likeability >= 90)
+            string encounterFriendState = "IdleDefault";
+            if (encounterFriend.likeability >= 90)
             {
-                friendState = "IdleFriendly";
+                encounterFriendState = "IdleFriendly";
             }
-            else if (friend.hp < (friend.maxHp * 0.2f))
+            else if (encounterFriend.hp < (encounterFriend.maxHp * 0.2f))
             {
-                friendState = "IdleWeak";
+                encounterFriendState = "IdleWeak";
             }
-            else if (friend.likeability < 50 && game.player.hp < game.player.maxHp * 0.2f)
+            else if (encounterFriend.likeability < 50 && game.player.hp < game.player.maxHp * 0.2f)
             {
-                friendState = "IdleStrong";
+                encounterFriendState = "IdleStrong";
             }
 
             string freindIdleText =
-                friendDialogue[friendState][new Random().Next(friendDialogue[friendState].Count)];
-            Print.ColorText("@" + freindIdleText, friend.name, ConsoleColor.Red);
+                friendDialogue[encounterFriendState][new Random().Next(friendDialogue[encounterFriendState].Count)];
+            Print.ColorText("@" + freindIdleText, encounterFriend.name, ConsoleColor.Red);
 
-            friend.ShowInfoInEncounter();
+            encounterFriend.ShowInfoInEncounter();
             game.player.ShowInfoInEncounter(isDungeon);
 
             // player 행동 선택
@@ -340,21 +340,24 @@
                 continue;
             }
 
-            encounterFriend.Interaction(game, friend, selectedPlayerAction);
+            if (isDungeon)
+            {
+                encounter.InteractionDungeon(selectedPlayerAction);
+            }
+            else
+            {
+                encounter.Interaction(selectedPlayerAction);
+            }
 
             if (game.player.isDead())
             {
                 Print.ColorText("[@](은)는 눈앞이 깜깜해졌다!", game.player.name, ConsoleColor.Red);
                 InputAct.EnterKeyInput();
 
-                // 기본 죽으면 친구, 골드 랜덤 잃기
+                // 던전이 아닐 때 죽으면 내 친구, 내 골드, 경험치 잃기
                 if (isDungeon == false)
                 {
                     game.player.Dead();
-                }
-                else
-                {
-                    // 던전에서는 시작점에서 다시 시작, 얻었던 골드, 친구 초기화
                 }
 
                 return null;
@@ -362,28 +365,28 @@
 
             if (isDungeon == false)
             {
-                if (friend.isDead())
+                if (encounterFriend.isDead())
                 {
-                    Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Die"]);
+                    Print.OutputRandomDialogueOnceSubject(encounterFriend.name, friendDialogue["Die"]);
                     InputAct.EnterKeyInput();
 
-                    game.player.KillFriend(friend);
+                    game.player.KillFriend(encounterFriend);
                     break;
                 }
-                else if (friend.isFriend())
+                else if (encounterFriend.isFriend())
                 {
-                    Print.OutputRandomDialogueOnceSubject(friend.name, friendDialogue["Befriend"], ConsoleColor.Green);
+                    Print.OutputRandomDialogueOnceSubject(encounterFriend.name, friendDialogue["Befriend"], ConsoleColor.Green);
                     InputAct.EnterKeyInput();
 
                     // 친구 넣기
-                    game.player.AddFriend(friend);
+                    game.player.AddFriend(encounterFriend);
                     break;
                 }
             }
             else
             {
-                if (friend.isDead() || friend.isFriend())
-                    return friend;
+                if (encounterFriend.isDead() || encounterFriend.isFriend())
+                    return encounterFriend;
             }
         }
 
@@ -534,6 +537,7 @@
             List<Item>   items   = potions.Cast<Item>().ToList();
 
             Print.ItemList(items, player, false);
+            Print.WriteLine($"포션은 {player.name} 먼저 사용 후, 남은 양은 친구들에게 사용됩니다.",false,ConsoleColor.DarkGray);
             Print.InputEnterNumber("사용할 아이템 번호를 입력하고 Enter를 입력해 주세요.");
 
             inputKey = InputAct.GetInputKeyWithEnter();
@@ -549,12 +553,12 @@
             {
                 // 포션 번호 잘 눌렀을 때
                 player.inventory.UsePotion(player, potions[inputKey - 1]);
-
-                Print.ColorText($"{player.name}의 HP가 @ 회복 되었습니다.", potions[inputKey - 1].amount.ToString(),
-                    ConsoleColor.Green, false);
-                Print.WriteLine($"현재 HP : {player.hp}/{player.maxHp}", false);
-
-                InputAct.EnterKeyInput();
+                //
+                // Print.ColorText($"{player.name}의 HP가 @ 회복 되었습니다.", potions[inputKey - 1].amount.ToString(),
+                //     ConsoleColor.Green, false);
+                // Print.WriteLine($"현재 HP : {player.hp}/{player.maxHp}", false);
+                //
+                // InputAct.EnterKeyInput();
             }
         } while (true);
     }
@@ -565,13 +569,13 @@
         Console.Clear();
         var innDialogue = TextData.NpcTable.inn;
         var innNpcName  = TextData.NpcTable.npcName["Town"]["Inn"];
-
-        if (game.player.hp >= game.player.maxHp && game.player.stamina >= game.player.maxStamina)
-        {
-            Print.WriteLine("쉴 필요가 없다.");
-            InputAct.EnterKeyInput();
-            return;
-        }
+        //
+        // if (game.player.hp >= game.player.maxHp && game.player.stamina >= game.player.maxStamina)
+        // {
+        //     Print.WriteLine("쉴 필요가 없다.");
+        //     InputAct.EnterKeyInput();
+        //     return;
+        // }
 
         int lossGold = 100;
         if (game.player.gold >= lossGold)
@@ -695,28 +699,58 @@
             PlayerAction playerAction = CommonSceneRoutine(GameSceneType.SelectDungeon,
                 () =>
                 {
-                    Print.SelectDungeon();
-                    Print.TotalStat(game.player);
+                    Print.SelectDungeon(game.player);
                 });
 
             if (playerAction == PlayerAction.PrevScene)
                 return;
 
+            if (game.player.stamina < DefaultSettings.dungeonStamina)
+            {
+                Print.WriteLine("\n스테미나가 부족합니다.",false);
+                Print.WriteLine($"필요 스테미나 : {DefaultSettings.dungeonStamina} | 현재 스테미나 : {game.player.stamina}",false);
+                InputAct.EnterKeyInput();
+                continue;
+            }
+            
             Dungeon dungeon = null;
             switch (playerAction)
             {
                 case PlayerAction.DungeonEasy:
+                    if (game.player.GetTotalDef() < DefaultSettings.dungeonEasyDefLimit)
+                    {
+                        Print.WriteLine("\n방어력이 낮아 입장할 수 없습니다.",false);
+                        InputAct.EnterKeyInput();
+                        continue;
+                    }
                     dungeon = new Dungeon(DungeonType.Easy);
                     break;
                 case PlayerAction.DungeonNormal:
+                    if (game.player.GetTotalDef() < DefaultSettings.dungeonNormalLimit)
+                    {
+                        Print.WriteLine("\n방어력이 낮아 입장할 수 없습니다.",false);
+                        InputAct.EnterKeyInput();
+                        continue;
+                    }
                     dungeon = new Dungeon(DungeonType.Normal);
                     break;
                 case PlayerAction.DungeonHard:
+                    if (game.player.GetTotalDef() < DefaultSettings.dungeonHardLimit)
+                    {
+                        Print.WriteLine("\n방어력이 낮아 입장할 수 없습니다.",false);
+                        InputAct.EnterKeyInput();
+                        continue;
+                    }
                     dungeon = new Dungeon(DungeonType.Hard);
                     break;
             }
 
-            dungeon?.DungeonScene(game);
+
+            if (dungeon != null)
+            {
+                game.player.AddStamina(-DefaultSettings.dungeonStamina);
+                dungeon.DungeonScene(game);
+            }
         }
     }
 

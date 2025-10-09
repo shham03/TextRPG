@@ -36,8 +36,7 @@ public class Inventory
 
     public void UsePotion(Character character, Item item)
     {
-
-        if (item.Use(character) == 0)
+        if (item.Use() == 0)
         {
             RemoveItem(item);
         }

@@ -108,7 +108,7 @@ public class Character
         atk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
         def = DefaultSettings.defaultDef + (int)(level * 0.2f);
 
-        maxHp = DefaultSettings.defaultMaxHp + ((level-1) * 5);
+        maxHp = DefaultSettings.defaultMaxHp + ((level-1));
         hp    = maxHp;
 
         speed = DefaultSettings.defaultSpeed + (level - 1);
@@ -133,9 +133,10 @@ public class Character
         hp = (hp -= dmg) < 0 ? 0 : hp;
     }
 
-    public void Heal(int heal)
+    public virtual void Heal(int heal)
     {
         hp = (hp += heal) > maxHp ? maxHp : hp;
+        
     }
 
     public void MaxHeal()
@@ -154,6 +155,11 @@ public class Character
     {
     }
 
+    public virtual void UsePotion(Potion potion)
+    {
+        
+    }
+
     // 내공격력 - 상대 방어력 만큼 데미지
     public int Attack(Character target, bool isDefence = false, bool isCareless = false)
     {
@@ -162,11 +168,31 @@ public class Character
         
         int dmg = totalAtk - (isDefence ? targetDef * 2 : targetDef);
         dmg = isCareless ? (int)(dmg * 1.2f) : dmg;
-        dmg = int.Clamp(dmg, 0, dmg);
+        if (dmg < 0) dmg = 0;
 
         target.Damage(dmg);
 
         return dmg;
+    }
+
+    // 다른 방어력 사용
+    public int Attack(Character target, int totalDef, bool isDefence = false, bool isCareless = false)
+    {
+        int totalAtk  = atk + GetEquipAtk();
+        int targetDef = totalDef;
+        
+        int dmg = totalAtk - (isDefence ? targetDef * 2 : targetDef);
+        dmg = isCareless ? (int)(dmg * 1.2f) : dmg;
+        if (dmg < 0) dmg = 0;
+
+        target.Damage(dmg);
+
+        return dmg;
+    }
+
+    public virtual int AllOutAttack(Character target, bool isDefence = false, bool isCareless = false)
+    {
+        return 0;
     }
 
     public int GetEquipAtk()

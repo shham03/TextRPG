@@ -60,7 +60,7 @@ public class Player : Character
 
     public void ShowInventory()
     {
-        Print.ItemList(inventory.items,this);
+        Print.ItemList(inventory.items, this);
     }
 
     // 진짜 inventory 만들어야겠다... 이대로 쓰고 싶지 않아...
@@ -85,8 +85,8 @@ public class Player : Character
         float avgFp = (fp + GetEquipFriendlyAbility() + target.fp) / 2;
         // hp 적을수록 친화율 높아짐
         avgFp += ((float)(target.maxHp - target.hp) / 2);
-        
-        
+
+
         float prob = (float)new Random().NextDouble();
         if (avgFp * 0.01f > prob)
         {
@@ -100,7 +100,7 @@ public class Player : Character
     public void AddFriend(Friend friend, bool encounter = true)
     {
         friends.Add(friend);
-        
+
         int friendGold = friend.gold;
 
         if (encounter)
@@ -108,9 +108,9 @@ public class Player : Character
             Print.ColorText("@(이)가  ", friend.name, ConsoleColor.Green, true, false);
             Print.ColorText("@골드를 건넸다.", friendGold.ToString(), ConsoleColor.Yellow, false, true);
             InputAct.EnterKeyInput();
-            AddGold(friendGold);    
+            AddGold(friendGold);
         }
-        
+
         friend.AddGold(-friendGold);
 
         int friendExp = friend.exp;
@@ -125,6 +125,7 @@ public class Player : Character
                 InputAct.EnterKeyInput();
             }
         }
+
         friend.AddExp(-friendExp);
 
         switch (job)
@@ -212,6 +213,11 @@ public class Player : Character
         PlayerEvent.levelUp.Invoke(level);
     }
 
+    public override void Heal(int heal)
+    {
+        hp = (hp += heal) > maxHp ? maxHp : hp;
+    }
+
     public override void Rest()
     {
         base.Rest();
@@ -222,11 +228,26 @@ public class Player : Character
         }
     }
 
+    public override int AllOutAttack(Character target, bool isDefence = false, bool isCareless = false)
+    {
+        int totalAtk  = GetTotalAtk();
+        int targetDef = target.def + target.GetEquipDef();
+        
+        
+        int dmg = totalAtk - (isDefence ? targetDef * 2 : targetDef);
+        dmg = isCareless ? (int)(dmg * 1.2f) : dmg;
+        if (dmg < 0) dmg = 0;
+
+        target.Damage(dmg);
+        
+        return dmg;
+    }
+
     public int GetTotalLevel()
     {
         int totalLevel = level;
         totalLevel += friends.Sum(f => f.level);
-        return totalLevel; 
+        return totalLevel;
     }
 
     public int GetAverageLevel()
@@ -243,24 +264,92 @@ public class Player : Character
 
     public int GetTotalMaxHp()
     {
-        int totalMaxHp =  maxHp;
+        int totalMaxHp = maxHp;
         totalMaxHp += friends.Sum(f => f.maxHp);
         return totalMaxHp;
     }
-    
+
     public int GetTotalAtk()
     {
         int totalAtk = atk + GetEquipAtk();
-        totalAtk += friends.Sum(f => f.atk);
-        
+        totalAtk += friends.Sum((f) =>
+        {
+            if(f.hp > 0)
+                return f.atk;
+            else
+                return 0;
+            
+        });
+
         return totalAtk;
     }
-    
+
     public int GetTotalDef()
     {
         int totalDef = def + GetEquipDef();
-        totalDef += friends.Sum(f => f.def);
+        totalDef += friends.Sum((f) =>
+        {
+            if (f.hp > 0)
+                return f.def;
+            else
+                return 0;
+        });
         return totalDef;
+    }
+
+    public Character GetTarget()
+    {
+        List<Character> targets = new List<Character>(); //friends.Cast<Character>().ToList();
+        
+        targets.Add(this);
+
+        for (int i = 0; i < friends.Count; ++i)
+        {
+            if(friends[i].hp>0)
+                targets.Add(friends[i]);
+        }
+        
+        return Util.RandomPick(targets);
+    }
+
+    public int GetAliveFriendsCount()
+    {
+        int count = 0;
+        for (int i = 0; i < friends.Count; ++i)
+        {
+            if (friends[i].hp > 0)
+                count += 1;
+        }
+
+        return count;
+    }
+
+    public override void UsePotion(Potion potion)
+    {
+        int remainAmount = potion.amount;
+
+        int nowHealAmount = this.maxHp - this.hp > remainAmount ? remainAmount : remainAmount - (this.maxHp - this.hp);
+
+        this.Heal(nowHealAmount);
+        remainAmount -= nowHealAmount;
+
+        if (nowHealAmount > 0)
+        {
+            for (int i = 0; i < friends.Count; ++i)
+            {
+                if (remainAmount <= 0)
+                    break;
+                else
+                {
+                    nowHealAmount = friends[i].maxHp - friends[i].hp > remainAmount
+                        ? remainAmount : remainAmount - (friends[i].maxHp - friends[i].hp);
+                    friends[i].Heal(nowHealAmount);
+                    remainAmount -= nowHealAmount;
+                }
+            }
+        }
+        
+        inventory.UsePotion(potion);
     }
 }
 

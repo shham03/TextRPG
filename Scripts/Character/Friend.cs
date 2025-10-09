@@ -37,46 +37,46 @@ public class Friend : Character
     public Friend(string _name, int _level, DungeonType dungeonType) : base(_name)
     {
         // 스탯 설정 // 일단 모두 레벨에 맞게 설정
-        level = new Random().Next(_level - 5 < 1 ? 1 : _level - 5, level + 5);
-        exp = level * new Random().Next(2, 5);
+        Random rnd = new Random();
+        
+        level = rnd.Next(_level - 5 < 1 ? 1 : _level - 5, level + 5);
+        exp   = level * rnd.Next(2, 3);
         
         maxHp = hp = level * 10;
 
         atk        = defaultAtk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
-        def        = defaultDef = DefaultSettings.defaultDef + (int)(level * 0.2f);
+        def        = defaultDef = DefaultSettings.defaultDef + (int)((level * 0.2f) * rnd.Next(1, 10));
         speed      = level * 5;
         maxStamina = stamina = DefaultSettings.defaultMaxStamina;
 
         gold = level * 10;
 
-        fp          = new Random().Next(100 / level, 100);
-        likeability = new Random().Next(100);
+        fp          = rnd.Next(100 / level, 100);
+        likeability = rnd.Next(100);
 
         switch (dungeonType)
         {
             case DungeonType.Easy:
-                exp = exp * 2;
-                atk = atk * 2;
-
+                exp  = exp * 2;
+                atk  = defaultAtk = defaultAtk * 2;
+                def  = defaultDef = defaultDef * 2;
                 gold = gold * 2;
-                exp = exp * 2;
 
                 fp = fp * 0.9f;
                 break;
             case DungeonType.Normal:
                 exp  = exp * 3;
-                atk  = atk * 3;
-                def  = def * 3;
+                atk  = defaultAtk = defaultAtk * 5;
+                def  = defaultDef = defaultDef * 5;
                 gold = (int)(gold * 2.5f);
-                exp  = exp * 3;
                 fp   = fp * 0.8f;
                 break;
             case DungeonType.Hard:
                 exp  = exp * 5;
-                atk  = atk * 5;
-                def  = def * 4;
+                atk  = defaultAtk = defaultAtk * 10;
+                def  = defaultDef = defaultDef * 10;
                 gold = gold * 3;
-                exp  = exp * 4;
+                exp  = exp * 2;
                 fp   = fp * 0.6f;
                 break;
         }
@@ -107,6 +107,22 @@ public class Friend : Character
         return false;
     }
 
+    public override void Heal(int heal)
+    {
+        if (hp <= 0 && heal > 0)
+        {
+            Print.ColorText("쓰러졌던 @(이)가 기운을 차립니다.",name,ConsoleColor.Green);
+            InputAct.EnterKeyInput();
+        }
+        
+        hp = (hp += heal) > maxHp ? maxHp : hp;
+        
+        Print.ColorText($"{name}의 HP가 @ 회복 되었습니다.", heal.ToString(),
+            ConsoleColor.Green, false);
+        Print.WriteLine($"현재 HP : {hp}/{maxHp}", false);
+        InputAct.EnterKeyInput();
+    }
+
     protected override void LevelUp()
     {
         level += 1;
@@ -129,6 +145,7 @@ public class Friend : Character
     {
         Print.FriendInfoEncounter(this);
     }
+    
 }
 
 

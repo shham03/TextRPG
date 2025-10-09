@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using System.Reflection.Metadata;
 
 public static class Print
 {
@@ -49,7 +50,7 @@ public static class Print
     public static void ShopItemList(List<Item> itemList, bool buyMode = false)
     {
         Console.Clear();
-        doubleLine();
+        DoubleLine();
         if (itemList.Count == 0)
         {
             Console.WriteLine("아이템이 없습니다.");
@@ -67,7 +68,7 @@ public static class Print
                 itemInfo += PaddingRight(price + "골드", 10);
                 itemInfo += "| ";
 
-                itemInfo += PaddingRight(itemList[i].name, 16);
+                itemInfo += PaddingRight(itemList[i].name, 22);
                 itemInfo += "| ";
 
                 itemInfo += PaddingRight(itemList[i].GetViewingInfo(true), 16);
@@ -77,7 +78,7 @@ public static class Print
             }
         }
 
-        doubleLine();
+        DoubleLine();
     }
 
     // 장비된 아이템 보여주는 거
@@ -105,7 +106,7 @@ public static class Print
                     equipped =  true;
                 }
 
-                itemInfo += PaddingRight(nextInfo + items[i].name, 16);
+                itemInfo += PaddingRight(nextInfo + items[i].name, 24);
                 itemInfo += "| ";
 
                 itemInfo += PaddingRight(items[i].GetViewingInfo(), 16);
@@ -154,7 +155,7 @@ public static class Print
                     equipped =  true;
                 }
 
-                itemInfo += PaddingRight(nextInfo + equipments[i].name, 16);
+                itemInfo += PaddingRight(nextInfo + equipments[i].name, 24);
                 itemInfo += "| ";
 
                 itemInfo += PaddingRight(equipments[i].GetViewingInfo(), 16);
@@ -185,7 +186,7 @@ public static class Print
     {
         Console.Clear();
 
-        doubleLine();
+        DoubleLine();
         Console.WriteLine("[친구 목록]");
 
         if (player.friends.Count <= 0)
@@ -217,7 +218,7 @@ public static class Print
             }
         }
 
-        doubleLine();
+        DoubleLine();
     }
 
     // 예쁜 패딩 하기
@@ -474,17 +475,17 @@ public static class Print
             return;
         }
 
-        doubleLine();
+        DoubleLine();
         Console.WriteLine(PaddingRight("이름", 10) + $": [{character.name}]");
         Console.WriteLine(PaddingRight("체력", 10) + $": {character.hp} / {character.maxHp}");
         Console.WriteLine(PaddingRight("공격력", 10) + $": {character.atk}");
         Console.WriteLine(PaddingRight("방어력", 10) + $": {character.def}");
-        doubleLine();
+        DoubleLine();
     }
 
     static void PlayerShowInfo(Player player)
     {
-        doubleLine();
+        DoubleLine();
 
         Console.WriteLine(PaddingRight("이름", 10) + $": [{player.name}]");
         Console.WriteLine(PaddingRight("레벨", 10) + $": {player.level} ({player.exp} / {player.level * 10})");
@@ -494,7 +495,7 @@ public static class Print
         Console.WriteLine(PaddingRight("체력", 10) + $": {player.hp} / {player.maxHp}");
         Console.WriteLine(PaddingRight("스테미나", 10) + $": {player.stamina} / {player.maxStamina}");
 
-        Console.Write(PaddingRight("친화율", 10) + $": {player.fp}%");
+        Console.Write(PaddingRight("친화율", 10) + $": {player.fp:F2}%");
         if (player.GetEquipFp() > 0)
             Console.Write($" + ({player.GetEquipFp()}%)");
 
@@ -518,7 +519,7 @@ public static class Print
         if (player.GetEquipSpeed() > 0)
             Console.Write($" + ({player.GetEquipSpeed()})");
 
-        doubleLine();
+        DoubleLine();
     }
 
     public static void PlayerInfoEncounter(Player player)
@@ -534,7 +535,7 @@ public static class Print
             Console.Write($" + ({player.GetEquipDef()})");
         
         Console.WriteLine();
-        Console.Write(PaddingRight("친화율", 10) + $": {player.fp}%");
+        Console.Write(PaddingRight("친화율", 10) + $": {player.fp:F2}%");
         if (player.GetEquipFp() > 0)
             Console.Write($" + ({player.GetEquipFp()}%)");
 
@@ -547,11 +548,12 @@ public static class Print
     public static void PlayerInfoDungeon(Player player)
     {
         Console.WriteLine($"[{player.name}와 친구들]");
-        Console.WriteLine(PaddingRight("총 체력", 10) + $": {player.GetTotalHp()}/{player.GetTotalMaxHp()}");
+        Console.Write(PaddingRight("총 체력", 10) + $": {player.GetTotalHp()}/{player.GetTotalMaxHp()}");
+        WriteLine($" ({player.name}의 체력 : {player.hp}/{player.maxHp})",false,ConsoleColor.DarkGray);
         Console.WriteLine(PaddingRight("총 공격력", 10) + $": {player.GetTotalAtk()}");
         Console.WriteLine(PaddingRight("총 방어력", 10) + $": {player.GetTotalDef()}");
         
-        Console.Write(PaddingRight("친화율", 10) + $": {player.fp}%");
+        Console.Write(PaddingRight("친화율", 10) + $": {player.fp:F2}%");
         if (player.GetEquipFp() > 0)
             Console.Write($" + ({player.GetEquipFp()}%)");
 
@@ -560,23 +562,25 @@ public static class Print
         if (player.GetEquipFriendlyAbility() > 0)
             Console.Write($" + ({player.GetEquipFriendlyAbility()})");
         
+        Console.WriteLine();
+        Console.WriteLine($"남은 친구들 : {player.GetAliveFriendsCount()}/{player.friends.Count}");
+        DoubleLine();
     }
 
     public static void FriendInfoEncounter(Friend friend)
     {
-        doubleLine();
+        DoubleLine();
         Console.WriteLine($"[Lv.{friend.level} | {friend.name}]");
         Console.WriteLine(PaddingRight("체력", 10) + $": {friend.hp} / {friend.maxHp}");
         Console.WriteLine(PaddingRight("공격력", 10) + $": {friend.atk}");
         Console.WriteLine(PaddingRight("방어력", 10) + $": {friend.def}");
         Console.WriteLine(PaddingRight("친화율", 10) + $": {friend.fp:F2}%");
         Console.WriteLine(PaddingRight("호감도", 10) + $": {friend.likeability}");
-        doubleLine();
+        DoubleLine();
     }
 
     public static void TotalStat(Player player)
     {
-        SingleLine();
         ColorText("[총 전투력] @", $" {player.name}(과)와 친구들의 전투력의 합", ConsoleColor.DarkGray, false);
         Console.WriteLine(
             $"평균 레벨 : {player.GetAverageLevel()} | 총 공격력 : {player.GetTotalAtk()} | 총 방어력 : {player.GetTotalDef()}");
@@ -586,6 +590,13 @@ public static class Print
     {
         ColorText("@(이)가", attacker.name, ConsoleColor.DarkRed, true, false);
         ColorText("@에게", defender.name, ConsoleColor.DarkRed, false, false);
+        ColorText("@의 데미지!", damage.ToString(), ConsoleColor.Red, false);
+    }
+    
+    public static void Damage(string attacker, string defender, int damage)
+    {
+        ColorText("@(이)가", attacker, ConsoleColor.DarkRed, true, false);
+        ColorText("@에게", defender, ConsoleColor.DarkRed, false, false);
         ColorText("@의 데미지!", damage.ToString(), ConsoleColor.Red, false);
     }
 
@@ -605,7 +616,7 @@ public static class Print
 
     public static void Dungeon(Dungeon dungeon)
     {
-        doubleLine();
+        DoubleLine();
         for (int i = 0; i < dungeon.dungeonRooms.Length; ++i)
         {
             for (int j = 0; j < dungeon.dungeonRooms[i].Length; ++j)
@@ -643,10 +654,10 @@ public static class Print
         Console.WriteLine($"남은 이동 횟수 : {dungeon.remainMoveCount}");
         Console.WriteLine($"누적 골드 : {dungeon.gold} | 누적 경험치 : {dungeon.exp} | 모인 친구 : {dungeon.friends.Count}");
         WriteLine("> 방향키로 이동할 수 있습니다. | ◎ : 출구", false,ConsoleColor.DarkGray);
-        doubleLine();
+        DoubleLine();
     }
 
-public static void SelectDungeon()
+public static void SelectDungeon(Player player)
     {
         Console.WriteLine();
         Console.WriteLine("           ,    ,    /\\   /\\             /(   )\\");
@@ -660,9 +671,12 @@ public static void SelectDungeon()
         Console.WriteLine("             {}  /  \\_/\\=/\\_/  \\     /  `-.\\=/.-'  \\ ()");
         Console.WriteLine();
         
-        SingleLine();
+        DoubleLine();
         Console.WriteLine("⚠️던전에서 나타나는 친구들은 던전 밖 친구들과 달리 강력합니다.");
-        Console.WriteLine("[총 방어력 입장 제한] 쉬움 : 5⬆️ | 보통 : 10⬆️ | 어려움 : 20⬆️");
+        Console.WriteLine($"[총 방어력 입장 제한] 쉬움 : {DefaultSettings.dungeonEasyDefLimit}⬆️ | 보통 : {DefaultSettings.dungeonNormalLimit}⬆️ | 어려움 : {DefaultSettings.dungeonHardLimit}⬆️");
+        SingleLine();
+        TotalStat(player);
+        DoubleLine();
     }
 
     public static void Town()
@@ -695,13 +709,27 @@ public static void SelectDungeon()
         Console.WriteLine(@"        \/        \/        \/         \/       \/  ");
     }
 
+    public static void DungeonFail()
+    {
+        Console.Clear();
+        Console.WriteLine(@"            ('-.                        ");
+        Console.WriteLine(@"           ( OO ).-.                    ");
+        Console.WriteLine(@"   ,------./ . --. /  ,-.-')  ,--.      ");
+        Console.WriteLine(@"('-| _.---'| \-.  \   |  |OO) |  |.-')  ");
+        Console.WriteLine(@"(OO|(_\  .-'-'  |  |  |  |  \ |  | OO ) ");
+        Console.WriteLine(@"/  |  '--.\| |_.'  |  |  |(_/ |  |`-' | ");
+        Console.WriteLine(@"\_)|  .--' |  .-.  | ,|  |_.'(|  '---.' ");
+        Console.WriteLine(@"  \|  |_)  |  | |  |(_|  |    |      |  ");
+        Console.WriteLine(@"   `--'    `--' `--'  `--'    `------'  ");
+    }
+
     static void SingleLine()
     {
         Console.WriteLine(
             "--------------------------------------------------------------------------------------------");
     }
 
-    static void doubleLine()
+    static void DoubleLine()
     {
         Console.WriteLine(
             "============================================================================================");

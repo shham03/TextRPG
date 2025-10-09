@@ -20,7 +20,7 @@
         "🦴비쩍 마른",
         "👂귀가 늘어진",
         "🍯꿀처럼 끈적한",
-        "⭐탱글탱글 피부의",
+        "⭐탱글탱글",
         "🌟반짝이는🌟",
         "🧸몽실몽실",
         "👵쭈글쭈글",
@@ -52,6 +52,8 @@
         "나무꾼",
         "짐꾼",
         "요리사",
+        "광대",
+        "초코칩괴물",
     };
 
     public static Friend MakeFriend(int playerLevel, bool isDungeon= false, DungeonType dungeonType = DungeonType.Easy)

@@ -39,7 +39,7 @@ public class Item
         count += 1;
     }
 
-    public virtual int Use(Character character)
+    public virtual int Use()
     {
         return count;
     }
@@ -62,11 +62,10 @@ public class Potion : Item
         count += 1;
     }
 
-    public override int Use(Character character)
+    public override int Use()
     {
         if (count > 0)
         {
-            character.Heal(amount);
             count -= 1;
         }
 

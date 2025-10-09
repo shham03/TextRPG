@@ -189,7 +189,6 @@ public class Shop
             return bType.CompareTo(aType);
         });
         
-        items.Sort();
     }
     
     

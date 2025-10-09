@@ -30,18 +30,18 @@ public class Dungeon
 
         int dungeonRoomLength = 3;
         minGold = 10;
-        maxGold = 50;
+        maxGold = 30;
 
         if (type == DungeonType.Normal)
         {
             dungeonRoomLength = 5;
-            maxGold           = 100;
+            maxGold           = 50;
         }
         else if (type == DungeonType.Hard)
         {
             dungeonRoomLength = 8;
-            minGold           = 100;
-            maxGold           = 200;
+            minGold           = 50;
+            maxGold           = 100;
         }
 
         int eventCount = dungeonRoomLength - 1;
@@ -132,9 +132,15 @@ public class Dungeon
             {
                 if (dungeonRooms[(int)playerPos.X][(int)playerPos.Y] != DungeonRoomState.Exit)
                 {
-                    Print.WriteLine("클리어 실패!", false);
+                    Print.WriteLine("더 이상 이동할 수 없습니다.", false, ConsoleColor.Red);
                     InputAct.EnterKeyInput();
                     // 공략 실패
+                    
+                    Print.DungeonFail();
+                    Print.WriteLine("모아둔 골드, 경험치를 잃습니다.",false);
+                    Print.WriteLine("던전에서 만난 친구들이 떠납니다.",false);
+                    InputAct.EnterKeyInput();
+                    
                     break;
                 }
             }
@@ -214,7 +220,7 @@ public class Dungeon
 
                 for (int i = 0; i < friends.Count; ++i)
                 {
-                    game.player.AddFriend(friends[i]);
+                    game.player.AddFriend(friends[i],false);
                     Print.ColorText("@가 친구가 되었습니다.", friends[i].name, ConsoleColor.Green);
                     InputAct.EnterKeyInput();
                 }
