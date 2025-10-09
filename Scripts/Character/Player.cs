@@ -328,6 +328,16 @@ public class Player : Character
     {
         int remainAmount = potion.amount;
 
+        if (job == Job.Doctor)
+        {
+            if (new Random().NextDouble() >= 0.5f)
+            {
+                remainAmount =(int)(remainAmount * 1.5f);
+                Print.WriteLine("닥터의 힘으로 회복량이 1.5배 증가하였습니다");
+                InputAct.EnterKeyInput();
+            }
+        }
+
         int nowHealAmount = this.maxHp - this.hp > remainAmount ? remainAmount : remainAmount - (this.maxHp - this.hp);
 
         this.Heal(nowHealAmount);
