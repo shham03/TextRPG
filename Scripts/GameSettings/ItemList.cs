@@ -3,7 +3,7 @@ public static class ItemList
 {
     static readonly List<Equipment> armors = new()
     {
-        new Armor("앞치마", "예쁜 🪷꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.", 100,2),
+        new Armor("앞치마", "예쁜 꽃무늬 앞치마. 먼지가 묻는 건 누구든 싫다.", 100,2),
         new Armor("가죽 앞치마","튼튼한 가죽으로 된 앞치마. 기본 앞치마보다 투박하다.", 500,3),
         new Armor("호랑이 가죽 셔츠","호랑이 가죽으로 만들어져 튼튼하다.",700,5),
         new Armor("데님 점프 슈트","상의와 하의가 이어진 옷이다. 재질이 질겨보인다.", 1500,7),

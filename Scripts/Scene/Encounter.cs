@@ -270,6 +270,7 @@ public class Encounter
                     {
                         Print.OutputRandomDialogueOnceSubject(encounterFriend.name, friendDialogue["PattingFail"]);
                     }
+                    InputAct.EnterKeyInput();
                 }
                 break;
                 

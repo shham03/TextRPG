@@ -181,6 +181,7 @@ public static class Print
         Console.Write("(은)는 레벨 ");
         ColorText(level.ToString(), ConsoleColor.Green, false);
         Console.Write("(이)가 되었다.");
+        Console.WriteLine();
     }
 
     public static void FriendList(Player player)
