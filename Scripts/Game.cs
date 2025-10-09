@@ -51,8 +51,6 @@ public class Game
 
     public void SaveGame()
     {
-        SaveData saveData = new SaveData();
-
         var options = new JsonSerializerSettings
         {
             Formatting           = Formatting.Indented,
