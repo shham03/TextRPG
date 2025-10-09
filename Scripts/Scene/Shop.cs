@@ -186,7 +186,7 @@ public class Shop
         {
             int aType = typeOrder.IndexOf(a.GetType());
             int bType = typeOrder.IndexOf(b.GetType());
-            return bType.CompareTo(aType);
+            return aType.CompareTo(bType);
         });
         
     }

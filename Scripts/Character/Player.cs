@@ -341,6 +341,9 @@ public class Player : Character
         int nowHealAmount = this.maxHp - this.hp > remainAmount ? remainAmount : remainAmount - (this.maxHp - this.hp);
 
         this.Heal(nowHealAmount);
+        Print.ColorText($"{name}의 HP가 @ 회복 되었습니다.", nowHealAmount.ToString(), ConsoleColor.Green, false);
+        Print.WriteLine($"{name}의 현재 HP : {hp}/{maxHp}", false);
+        
         remainAmount -= nowHealAmount;
 
         if (nowHealAmount > 0)

@@ -117,8 +117,7 @@ public class Friend : Character
         
         hp = (hp += heal) > maxHp ? maxHp : hp;
         
-        Print.ColorText($"{name}의 HP가 @ 회복 되었습니다.", heal.ToString(),
-            ConsoleColor.Green, false);
+        Print.ColorText($"{name}의 HP가 @ 회복 되었습니다.", heal.ToString(), ConsoleColor.Green, false);
         Print.WriteLine($"현재 HP : {hp}/{maxHp}", false);
         InputAct.EnterKeyInput();
     }

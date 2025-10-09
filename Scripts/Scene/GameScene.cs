@@ -552,7 +552,7 @@
             else
             {
                 // 포션 번호 잘 눌렀을 때
-                player.inventory.UsePotion(player, potions[inputKey - 1]);
+                player.UsePotion(potions[inputKey - 1]);
                 //
                 // Print.ColorText($"{player.name}의 HP가 @ 회복 되었습니다.", potions[inputKey - 1].amount.ToString(),
                 //     ConsoleColor.Green, false);
