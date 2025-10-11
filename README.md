@@ -1,2 +1,1 @@
-# TextRPG
-
+# Friends! friends!
