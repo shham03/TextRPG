@@ -520,9 +520,9 @@ public static class Print
         if (player.GetEquipSpeed() > 0)
         {
             Console.Write($" + ({player.GetEquipSpeed()})");
-            Console.WriteLine();
         }
 
+        Console.WriteLine();
         DoubleLine();
     }
 
@@ -587,7 +587,7 @@ public static class Print
     {
         ColorText("[총 전투력] @", $" {player.name}(과)와 친구들의 전투력의 합", ConsoleColor.DarkGray, false);
         Console.WriteLine(
-            $"던전 레벨 척도: {player.GetAverageLevel()} | 총 공격력 : {player.GetTotalAtk()} | 총 방어력 : {player.GetTotalDef()}");
+            $"{player.name}의 레벨 : {player.level} | 총 공격력 : {player.GetTotalAtk()} | 총 방어력 : {player.GetTotalDef()}");
     }
 
     public static void Damage(Character attacker, Character defender, int damage)

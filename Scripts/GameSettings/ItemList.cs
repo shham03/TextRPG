@@ -57,11 +57,11 @@ public static class ItemList
 
     static readonly List<Equipment> necklaces = new()
     {
-        new Necklace("방울달린 목걸이", "딸랑딸랑 거린다.", 100, 1),
-        new Necklace("주렁주렁 진주목걸이", "이거 진짜예요?", 800, 3),
-        new Necklace("에메랄드 목걸이", "누구든 홀릴 수 있을 것 같은 목걸이", 2000, 7),
-        new Necklace("두 줄 목걸이", "겹겹이 달린 목걸이가 패셔너블한 느낌이다.", 4000, 15),
-        new Necklace("곡옥 목걸이", "마음의 자물쇠가 보인다.", 8000, 30)
+        new Necklace("방울달린 목걸이", "딸랑딸랑 거린다.", 100, 10),
+        new Necklace("주렁주렁 진주목걸이", "이거 진짜예요?", 800, 15),
+        new Necklace("에메랄드 목걸이", "누구든 홀릴 수 있을 것 같은 목걸이", 2000, 20),
+        new Necklace("두 줄 목걸이", "겹겹이 달린 목걸이가 패셔너블한 느낌이다.", 4000, 30),
+        new Necklace("곡옥 목걸이", "마음의 자물쇠가 보인다.", 8000, 50)
     };
     
     static readonly List<Potion> potions = new()

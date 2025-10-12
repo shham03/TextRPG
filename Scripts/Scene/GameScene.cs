@@ -283,7 +283,7 @@
     // 친구(몬스터) 조우 Scene
     public static Friend EncounterScene(Game game, bool isDungeon = false, DungeonType dungeonType = DungeonType.Easy)
     {
-        Friend encounterFriend = FriendList.MakeFriend(isDungeon ? game.player.GetAverageLevel() : game.player.level,
+        Friend encounterFriend = FriendList.MakeFriend(game.player.level,
             isDungeon, dungeonType);
 
         Print.ColorText("@(이)가 나타났다!", encounterFriend.name, ConsoleColor.Red, !isDungeon);

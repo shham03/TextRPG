@@ -54,6 +54,10 @@ public class Inventory
 
     public void UsePotion(Potion potion)
     {
+        if (potion.Use() == 0)
+        {
+            RemoveItem(potion);
+        }
     }
 
     public List<T> GetList<T>() where T : Item

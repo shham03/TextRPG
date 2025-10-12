@@ -252,7 +252,7 @@ public class Player : Character
 
     public int GetAverageLevel()
     {
-        int level = GetTotalLevel() / (int)((friends.Count + 1) * 0.8f);
+        int level = GetTotalLevel() / (friends.Count + 1);
         return level;
     }
 
@@ -339,15 +339,18 @@ public class Player : Character
             }
         }
 
-        int nowHealAmount = this.maxHp - this.hp > remainAmount ? remainAmount : remainAmount - (this.maxHp - this.hp);
+        int nowHealAmount = this.maxHp - this.hp > remainAmount ? remainAmount : this.maxHp - this.hp;
 
-        this.Heal(nowHealAmount);
-        Print.ColorText($"{name}의 HP가 @ 회복 되었습니다.", nowHealAmount.ToString(), ConsoleColor.Green, false);
-        Print.WriteLine($"{name}의 현재 HP : {hp}/{maxHp}", false);
-        
-        remainAmount -= nowHealAmount;
+        if (hp < maxHp)
+        {
+            this.Heal(nowHealAmount);
+            Print.ColorText($"{name}의 HP가 @ 회복 되었습니다.", nowHealAmount.ToString(), ConsoleColor.Green, false);
+            Print.WriteLine($"{name}의 현재 HP : {hp}/{maxHp}", false);
+            remainAmount -= nowHealAmount;
+            InputAct.EnterKeyInput();    
+        }
 
-        if (nowHealAmount > 0)
+        if (remainAmount > 0)
         {
             for (int i = 0; i < friends.Count; ++i)
             {

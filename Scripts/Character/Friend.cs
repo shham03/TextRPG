@@ -6,8 +6,8 @@ public class Friend : Character
     // 호감도
     public int likeability { get; protected set; }
 
-    private int defaultAtk;
-    private int defaultDef;
+    public int defaultAtk { get;  protected set; }
+    public int defaultDef { get; protected set; }
 
     public Friend() : base()
     {
@@ -19,7 +19,7 @@ public class Friend : Character
         level = new Random().Next(_level - 5 < 1 ? 1 : _level - 5, level + 5);
 
         // 스탯 설정 // 일단 모두 레벨에 맞게 설정
-        exp = level * new Random().Next(2, 5);
+        exp = level * new Random().Next(2, 3);
 
         maxHp = hp = level * 10;
 
@@ -38,14 +38,14 @@ public class Friend : Character
     {
         // 스탯 설정 // 일단 모두 레벨에 맞게 설정
         Random rnd = new Random();
-        
-        level = rnd.Next(_level - 3 < 1 ? 1 : _level - 2, level + 3);
+
+        level = rnd.Next(_level - 3 < 1 ? 1 : _level - 3, _level + 3);
         exp   = level * rnd.Next(2, 3);
         
         maxHp = hp = level * 10;
 
         atk        = defaultAtk = DefaultSettings.defaultAtk + (int)(level * 0.2f);
-        def        = defaultDef = DefaultSettings.defaultDef + (int)((level * 0.2f) * rnd.Next(1, 10));
+        def        = defaultDef = DefaultSettings.defaultDef + (int)((level * 0.2f) * rnd.Next(1, 5));
         speed      = level * 5;
         maxStamina = stamina = DefaultSettings.defaultMaxStamina;
 
@@ -66,14 +66,14 @@ public class Friend : Character
                 break;
             case DungeonType.Normal:
                 exp  = exp * 3;
-                atk  = defaultAtk = defaultAtk * 5;
-                def  = defaultDef = defaultDef * 5;
+                atk  = defaultAtk = defaultAtk * 4;
+                def  = defaultDef = defaultDef * 4;
                 gold = (int)(gold * 2.5f);
                 fp   = fp * 0.8f;
                 break;
             case DungeonType.Hard:
                 exp  = exp * 5;
-                atk  = defaultAtk = defaultAtk * 10;
+                atk  = defaultAtk = defaultAtk * 7;
                 def  = defaultDef = defaultDef * 10;
                 gold = gold * 3;
                 exp  = exp * 2;
