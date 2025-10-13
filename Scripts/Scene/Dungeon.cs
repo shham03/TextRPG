@@ -128,6 +128,8 @@ public class Dungeon
             else
                 remainMoveCount -= 1;
 
+            prePlayerPos = playerPos;
+            
             Console.Clear();
             Print.Dungeon(this);
             
