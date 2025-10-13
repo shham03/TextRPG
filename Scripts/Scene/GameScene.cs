@@ -578,6 +578,8 @@
         // }
 
         int lossGold = 100;
+        
+        
         if (game.player.gold >= lossGold)
         {
             game.player.Rest();
@@ -604,8 +606,24 @@
         }
         else
         {
-            Print.OutputRandomDialogueOnce(innNpcName, innDialogue[innNpcName]["FailBuying"]);
-            InputAct.EnterKeyInput();
+            if (game.player.stamina < DefaultSettings.townPatrolStamina)
+            {
+                Print.WriteLine("여관에 묵을 돈도");
+                InputAct.EnterKeyInput();
+                Print.WriteLine("더 이상 행동을 할 힘도");
+                InputAct.EnterKeyInput();
+                Print.WriteLine("없다...");
+                InputAct.EnterKeyInput();
+                Print.WriteLine("노숙을 했다...", true,ConsoleColor.Red);
+                InputAct.EnterKeyInput();
+
+                game.player.AddStamina(10);
+            }
+            else
+            {
+                Print.OutputRandomDialogueOnce(innNpcName, innDialogue[innNpcName]["FailBuying"]);
+                InputAct.EnterKeyInput();
+            }
         }
     }
 

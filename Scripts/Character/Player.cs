@@ -127,15 +127,7 @@ public class Player : Character
         }
 
         friend.AddExp(-friendExp);
-
-        switch (job)
-        {
-            case Job.Doctor:
-                friend.MaxHeal();
-                Print.WriteLine($"닥터의 손길로 {friend.name}의 체력이 회복 됩니다.");
-                InputAct.EnterKeyInput();
-                break;
-        }
+        
     }
 
     public void KillFriend(Friend friend)
