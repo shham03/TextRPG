@@ -28,3 +28,11 @@ C# 콘솔 기반으로 제작된 텍스트 RPG입니다.
   <img src="https://github.com/sooroora/TextRPG/blob/main/screenshots/screenshot_move.png?raw=true" width="300">
   <img src="https://github.com/sooroora/TextRPG/blob/main/screenshots/screenshot_dungeonEntrance.png?raw=true" width="300">
 </div>
+
+
+---
+
+## 💕Tip
+- 등장하는 친구들은 플레이어에 대한 호감도를 가지고 있습니다. 첫 호감도를 확인하여 행동을 정해 보세요.
+- 던전에서 등장하는 친구들은 강합니다. 친구(동료)가 되는 것이 어려울 수 있으나, 된다면 큰 전력이 됩니다.
+- 던전에서 등장한 친구(적)는 플레이어 또는 친구(동료)들을 공격합니다. 플레이어만 쓰러지지 않는다면 전투를 이어나갈 수 있습니다.
