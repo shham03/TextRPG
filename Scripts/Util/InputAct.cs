@@ -82,7 +82,6 @@ public static class InputAct
                 inputKey == ConsoleKey.RightArrow)
                 return inputKey;
         }   
-        
     }
 
     // 현재 가능한 input menu list

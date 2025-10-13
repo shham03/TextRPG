@@ -23,7 +23,7 @@ public class Player : Character
 
         fp              = DefaultSettings.defaultFp;
         friendlyAbility = DefaultSettings.defaultFriendlyAbility;
-        ;
+        
     }
 
     public void SetJob(int _job)
@@ -197,7 +197,7 @@ public class Player : Character
     {
         base.LevelUp();
 
-        fp              = (DefaultSettings.defaultFp + (level * 0.2f)) * (job == Job.Trainer ? 2.0f : 1.0f);
+        fp              = (DefaultSettings.defaultFp + (level * 0.2f)) * (job == Job.Artist ? 2.0f : 1.0f);
         friendlyAbility = (DefaultSettings.defaultFriendlyAbility + (int)(level * 0.2f)) * (job == Job.Artist ? 2 : 1);
         ;
 
